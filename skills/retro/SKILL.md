@@ -11,7 +11,7 @@ argument-hint: "[session-ref]"
 
 ## 步骤
 
-1. **读写作风格指南。** 调用 `writing-for-agents` skill,取它的写作风格与审计方法论——候选建议的措辞按它写。完成判据:已调用并拿到该 skill 的内容。
+1. **读 steering 文件写作指南。** 调用 `writing-for-agents` skill,取它对 steering 文件的写作规范——候选建议落到 steering 文件时按它写。完成判据:已调用并拿到该 skill 的内容。
 
 2. **读 primary sources。** 读用户指定的那次会话的原始记录(本机 session 日志:turn、工具调用、文件读写、失败与重试),不用记忆里的摘要代替。用户没指定就默认当前会话。完成判据:已读到原始记录,并能点出其中的具体 turn / 命令 / 文件。
 
@@ -61,7 +61,7 @@ argument-hint: "[session-ref]"
 
 ## 与其他 skill 的关系
 
-- `writing-for-agents`:第 1 步调用,取写作风格与审计方法论;候选建议的措辞按它写。
+- `writing-for-agents`:第 1 步调用,取 steering 文件写作规范。
 - `issue-manager`:候选里属于缺陷的(该修而非该改环境的),交给它登记进 `KNOWN_ISSUES.md`。
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) — retro skill.

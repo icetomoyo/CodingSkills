@@ -6,7 +6,7 @@ argument-hint: "[fixed-point-ref]"
 
 # Code Review(代码评审)
 
-对自某个固定点以来的 diff 做评审。评审分两条**互不污染**的轴,各自独立给出发现:
+对自某个固定点以来的改动做评审。评审分两条**互不污染**的轴,各自独立给出发现:
 
 - **Standards(规范轴)**——diff 是否遵循仓库的编码规范?外加一个 Fowler 坏味道基线(12 条固定 code smell,见 `SMELL-BASELINE.md`)。
 - **Spec(需求轴)**——diff 是否忠实实现了它的来源需求(originating issue / spec / feature 设计块)?
@@ -15,7 +15,7 @@ argument-hint: "[fixed-point-ref]"
 
 ## 工作流
 
-1. **钉住固定点。** 确认 ref(commit / branch / tag)有效、`git diff <fixed-point>...HEAD` 非空。在并行前就失败,别等评审跑完才发现没 diff。完成判据:fixed-point ref 有效且 git diff 非空。
+1. **钉住固定点。** 确认 ref(commit / branch / tag)有效(`git rev-parse <fixed-point>`)。改动范围由两条命令构成:`git diff --merge-base <fixed-point>`(覆盖已提交与未提交的工作区改动)与 `git ls-files --others --exclude-standard`(未跟踪文件);commit 列表用 `git log <fixed-point>..HEAD --oneline`。先确认两项改动之和非空再派子代理,避免在并行子代理里才因坏 ref 或空 diff 失败。完成判据:fixed-point ref 有效,且 merge-base diff 或未跟踪文件至少一项非空。
 2. **识别 spec 来源(按此顺序搜,不得跳序)。**
    1. commit message 里的 issue / spec 引用(`#123`、`Closes #45`、GitLab `!67` 等形式);
    2. 用户作为参数传入的路径;
@@ -26,7 +26,7 @@ argument-hint: "[fixed-point-ref]"
    - **仓库成文规范优先**:仓库规范明确认可的写法,即使基线会标出来,也**压制**对应 smell 报告。
    - **永远是判断题**:每条 smell 只是贴了标签的启发式("可能是 Feature Envy"),**不是硬违反**;工具已强制检查的内容跳过不报。
    完成判据:已列出规范来源文件清单(可以为空——仓库无成文规范时只剩基线,这不算缺步骤)。
-4. **双轴并行派子代理。** 两个子代理调用**一起在前台发出**,拿到报告后再聚合;两轴各起一个独立子代理(互不污染上下文),两个 brief 各含:diff 命令 + commit 列表,输出**400 字以内**。
+4. **双轴并行派子代理。** 两个子代理调用**一起在前台发出**,拿到报告后再聚合;两轴各起一个独立子代理(互不污染上下文),两个 brief 各含:**两条 diff 命令**(`git diff --merge-base <fixed-point>` + `git ls-files --others --exclude-standard`)与 commit 列表,输出**400 字以内**。
    - **Standards 子代理**:brief 里额外粘上仓库规范文件清单,**并把 `SMELL-BASELINE.md` 那 12 条基线原文整段粘进去**(子代理没有其他途径拿到它)。brief 要求:"逐文件/逐 hunk 报告 (a) diff 违反成文规范之处:引用规范(文件 + 条款);(b) 发现的基线 smell:点名并引用对应 hunk。区分硬违反与判断题:违反成文规范可以是硬违反,基线 smell 永远是判断题,且仓库成文规范覆盖基线。工具已强制的跳过。400 字以内。"
    - **Spec 子代理**:brief 里附上 spec 的路径或抓取到的正文。brief 要求:"报告 (a) spec 要了但缺失或只做了一半的需求;(b) diff 里没被要求的行为(scope creep);(c) 看起来实现了但实现方式可能错了的需求。**每条 finding 附上 spec 原文引用。** 400 字以内。"
    spec 确实缺失时跳过 Spec 子代理,并在最终报告里注明原因(须是步骤 2 里用户确认过的"没有",不是你未搜到)。

@@ -19,7 +19,7 @@ CodingSkills 的 skill 导航中心。说出你想做什么,我指向对应的 s
 1. `feature-manager`(add)—— 自动触发,登记 FEATURE_LIST.md + 建设计块
 2. `/to-spec` —— 综合 spec → 设计块 Part B
 3. `/to-tickets` —— 拆票 → 设计块实现步骤
-4. `/implement` —— 构建(调 tdd + code-review)→ 提交
+4. `/implement` —— 构建(tdd → 提交 → code-review)
 5. `/human-test-guide`(可选)—— 生成测试指导
 6. `feature-manager`(complete)—— 更新状态
 7. `/smart-release` —— 发布
@@ -27,7 +27,7 @@ CodingSkills 的 skill 导航中心。说出你想做什么,我指向对应的 s
 ### 我要修一个 bug
 1. `issue-manager`(add)—— 自动触发,登记 KNOWN_ISSUES.md + 分类
 2. hard bug: `/diagnosing-bugs` —— 定位根因
-3. `/implement` —— 修复(调 tdd + code-review)→ 提交
+3. `/implement` —— 修复(tdd → 提交 → code-review)
 4. `issue-manager`(resolve)—— 更新状态
 
 ### 我要调研一个主题
@@ -81,7 +81,7 @@ CodingSkills 的 skill 导航中心。说出你想做什么,我指向对应的 s
 | **User-invoked(人敲 /name)** | | |
 | to-spec | user | 综合 spec → 设计块 Part B |
 | to-tickets | user | 拆票 → 设计块实现步骤 |
-| implement | user | 构建(调 tdd + code-review + 提交) |
+| implement | user | 构建(tdd → 提交 → code-review) |
 | smart-release | user | 管 CHANGELOG.md + 发布 |
 | human-test-guide | user | 人工测试指导生成 |
 | grill-me | user | ad-hoc 质询入口 |

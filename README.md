@@ -2,7 +2,7 @@
 
 借鉴 [mattpocock/skills](https://github.com/mattpocock/skills) 的两层架构 + 人驱动构建链 + tracker 文件持久化。
 
-**当前版本：v0.6.0**
+**当前版本：v0.6.1**
 
 ## 设计理念
 
@@ -13,7 +13,7 @@
 
 ## 致谢
 
-本仓库的 `implement`、`diagnosing-bugs`、`domain-modeling`、`code-review`、`grilling`、`grill-me`、`handoff`、`tdd`、`to-spec`、`to-tickets`、`research`、`pr`、`retro` skill 改编自 [mattpocock/skills](https://github.com/mattpocock/skills)(MIT License)。感谢 Matt Pocock 的工程纪律启发。
+本仓库的 `implement`、`diagnosing-bugs`、`domain-modeling`、`code-review`、`grilling`、`grill-me`、`handoff`、`tdd`、`to-spec`、`to-tickets`、`research`、`pr`、`retro`、`writing-for-agents` skill 改编自 [mattpocock/skills](https://github.com/mattpocock/skills)(MIT License)。感谢 Matt Pocock 的工程纪律启发。
 
 ## Skill 清单(19 个)
 
@@ -38,7 +38,7 @@
 |------|------|
 | to-spec | 综合 spec → 写入设计块 Part B |
 | to-tickets | 拆 tracer-bullet 垂直切片票 → 写入设计块实现步骤 |
-| implement | 构建(调 tdd + code-review + 提交) |
+| implement | 构建(tdd → 提交 → code-review → 追加修复提交) |
 | smart-release | 管 CHANGELOG.md + 版本发布 |
 | human-test-guide | 人工测试指导生成 |
 | grill-me | ad-hoc 质询入口(薄委托 grilling) |
@@ -50,7 +50,7 @@
 
 ```
 FEATURE: feature-manager(add) → 建设计块
-  → /to-spec → /to-tickets → /implement(tdd + code-review) → 提交
+  → /to-spec → /to-tickets → /implement(tdd → 提交 → code-review)
   → pr(可选,走 PR 时) → /human-test-guide(可选) → feature-manager(complete) → /smart-release
 
 ISSUE:   issue-manager(add) → diagnosing-bugs(hard bug,自动触发) → /implement → issue-manager(resolve)
@@ -129,6 +129,7 @@ cp -r skills/* ~/.claude/skills/
 - [x] v0.5.1 同步上游:grilling 轮次模型 / code-review 坏味道基线 / diagnosing-bugs 脱敏,新增 research + resolving-merge-conflicts
 - [x] v0.5.2 同步上游:CONTEXT→GLOSSARY 改名 / writing-for-agents 重构 / 6 skill 补丁 / 删除 resolving-merge-conflicts
 - [x] v0.6.0 新增 pr + retro,writing-for-agents 改 model-invoked
+- [x] v0.6.1 同步上游至 `5da0a43`:code-review 覆盖未提交改动 / implement 先提交再评审并抓关联 spec / domain-modeling 术语关系与 ADR 演进删旧 / retro 收窄规范范围
 - [ ] 持续按 writing-for-agents 方法论审计
 - [ ] 添加自定义 agents
 - [ ] 添加项目特定的 rules

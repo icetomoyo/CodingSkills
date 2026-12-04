@@ -96,7 +96,7 @@ FEATURE_LIST.md 超过阈值时归档(阈值与规则见 `REFERENCE.md`)。归�
 本 skill **不自动跑构建链**。Start 登记后,人逐个敲:
 
 ```
-/to-spec → /to-tickets → /implement(tdd + code-review) → 提交
+/to-spec → /to-tickets → /implement(tdd → 提交 → code-review)
 → /human-test-guide(可选) → /feature-manager(complete) → /smart-release
 ```
 

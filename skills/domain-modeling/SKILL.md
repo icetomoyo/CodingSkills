@@ -9,7 +9,7 @@ description: Build and sharpen a project's domain model. Use when discussing cod
 
 ## 文件结构
 
-大多数仓库只有一个上下文:
+大多数仓库只有一个 DDD 意义上的[限界上下文(bounded context)](https://martinfowler.com/bliki/BoundedContext.html):
 
 ```
 /

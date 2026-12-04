@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.6.1] - 2026-12-04
+
+同步上游 [mattpocock/skills](https://github.com/mattpocock/skills) 至 `5da0a43`(2026-12-04)。
+
+### Changed
+- **code-review**:diff 范围从 `git diff <ref>...HEAD` 改为 `git diff --merge-base <ref>` + `git ls-files --others --exclude-standard`,同时评审未提交的工作区改动与未跟踪文件;双轴子代理 brief 同步传入两条 diff 命令(对齐上游 `#1532`)
+- **implement**:流程调整为**先提交构建改动,再调用 `code-review`,修复作为追加提交**(对齐上游 `#1478`);传入票引用时同步抓取关联 spec 并报出标题(对齐上游 `#1548`)
+- **domain-modeling**:
+  - `GLOSSARY-FORMAT.md`:定义内**加粗引用其他术语**表达概念关系(对齐上游 `#1485`);明确按**限界上下文**而非 package 数量决定是否拆 `GLOSSARY-MAP.md`(对齐上游 `#1552`)
+  - `ADR-FORMAT.md`:移除可选 `Status` frontmatter,新增「当决策变化时」规则——代码演进偏离旧 ADR 时写新 ADR(旧方案记入 Considered Options)并删除旧 ADR,由 Git 留史(对齐上游 `#1507`)
+  - `SKILL.md`:明确单上下文对应 DDD Bounded Context 并附 Fowler 参考链接(对齐上游 `#1551`)
+- **retro**:步骤 1 收窄为调用 `writing-for-agents` 获取 **steering 文件**的写作规范(对齐上游 `#1547`)
+- **README / which-skill / feature-manager**:更新链路顺序表述,并在 `README.md` 致谢中补齐 `writing-for-agents`
+
+---
+
 ## [0.6.0] - 2026-11-09
 
 ### Added
@@ -279,7 +295,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/icetomoyo/CodingSkills/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/icetomoyo/CodingSkills/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/icetomoyo/CodingSkills/compare/v0.6.0...v0.6.1
+[0.6.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.5.2...v0.6.0
+[0.5.2]: https://github.com/icetomoyo/CodingSkills/compare/v0.5.1...v0.5.2
+[0.5.1]: https://github.com/icetomoyo/CodingSkills/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.3.0...v0.5.0
 [0.3.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.2.10...v0.3.0
 [0.2.10]: https://github.com/icetomuyo/CodingSkills/compare/v0.2.9...v0.2.10
