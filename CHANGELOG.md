@@ -9,6 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.7.0] - 2026-12-05
+
+基于上游 [mattpocock/skills](https://github.com/mattpocock/skills)(`5da0a43`)按需增补并本地化改编 6 个 skill(总计 19 → 25 个:12 model-invoked + 13 user-invoked)。
+
+### Added
+- **codebase-design skill**(model-invoked):深模块架构设计共享词汇表与原则(8 个锚词:**Module / Interface / Implementation / Depth / Seam / Adapter / Leverage / Locality** + Deletion Test),含披露参考 `DEEPENING.md`(四类依赖与"替换而非叠加"测试策略)与 `DESIGN-IT-TWICE.md`(3+ 独立全新上下文子代理并行探索接口)
+- **improve-codebase-architecture skill**(user-invoked):存量架构治理入口——按 `git log` 热点定界扫描浅模块,在系统临时目录生成可视化自包含 HTML 报告(含 `HTML-REPORT.md` 脚手架,兼容 Windows/macOS/Linux 自动打开),对选中候选启动 `grilling` + `domain-modeling` 闭环并可选接入 `feature-manager` / `/to-spec`
+- **prototype skill**(model-invoked,收紧触发边界):代码库内抛弃式原型工具,含 `LOGIC.md`(零依赖双击即开单 HTML + 可抬出纯逻辑模块)与 `UI.md`(优先挂现有真实页面用 `?variant=` 对比 3 套结构级变体 + 悬浮切换条);结论沉淀改落设计块 Part B 或 `docs/research/`
+- **grill-with-docs skill**(user-invoked):薄委托 `grilling` + `domain-modeling`,边质询需求/设计边实时沉淀 `GLOSSARY.md` 与 `docs/adr/`
+- **implement-spec skill**(user-invoked):消费 feature 设计块 Part B + 实现步骤 DAG 的多票编排器——**每票派独立全新上下文子代理**跑 `tdd` 并提交,本地化改造为**默认单条集成分支按 frontier 串行**(零合并冲突、跨平台稳定),多 worktree 并行保留为显式可选分支;全票完成后统一 `code-review` 并集中修复
+- **wait-what skill**(user-invoked):没听懂时的沟通复位开关——改为**严格沿用当前对话语言**(不强制切换英文),先用 1–2 句锚定当前处境,再用简明直白句式 + `GLOSSARY.md` 术语重讲
+
+### Changed
+- **domain-modeling (`GLOSSARY-FORMAT.md`)**:补充"沿用项目与对话语言"规则,防止英文示例诱发语言切换
+- **to-spec / tdd / implement / feature-manager**:补齐与 `codebase-design`、`prototype`、`implement-spec` 的协作指针与分工边界
+- **README / which-skill**:更新 25 个 skill 的全景清单、链路图、场景路由与致谢
+
+---
+
 ## [0.6.1] - 2026-12-04
 
 同步上游 [mattpocock/skills](https://github.com/mattpocock/skills) 至 `5da0a43`(2026-12-04)。
@@ -295,7 +314,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/icetomoyo/CodingSkills/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/icetomoyo/CodingSkills/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/icetomoyo/CodingSkills/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.5.2...v0.6.0
 [0.5.2]: https://github.com/icetomoyo/CodingSkills/compare/v0.5.1...v0.5.2

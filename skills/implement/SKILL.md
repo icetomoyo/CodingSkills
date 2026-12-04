@@ -34,6 +34,7 @@ argument-hint: "[ticket-ref | feature-id]"
 - `code-review`:构建提交后调用,双轴评审
 - `pr`:交付走 PR 时,构建完成后调用它写 PR 正文
 - `to-spec` / `to-tickets`:产出本 skill 消费的 spec 和票
+- `implement-spec`:多票 DAG 大 feature 的编排替代(每票独立全新上下文子代理);单票、小 feature 或 bug 修复用本 skill
 - `feature-manager`:构建链的上一步(Start 指向本 skill),下一步(Complete)
 - `issue-manager`:修复链中本 skill 负责构建修复
 

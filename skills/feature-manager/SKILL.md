@@ -70,7 +70,7 @@ Planned ──────► InProgress ──────► Completed
 **Phase 3 - Point to Build Chain**:
 
 设计块就绪后,告诉用户按构建链逐个敲:
-`/to-spec` → `/to-tickets` → `/implement` → `/human-test-guide`(可选)
+`/to-spec` → `/to-tickets` → `/implement`(或多票大 feature 用 `/implement-spec`) → `/human-test-guide`(可选)
 
 **完成判据**: 设计块已就绪(Case A/B/C 处理完毕);用户已被告知构建链步骤。
 
@@ -96,7 +96,7 @@ FEATURE_LIST.md 超过阈值时归档(阈值与规则见 `REFERENCE.md`)。归�
 本 skill **不自动跑构建链**。Start 登记后,人逐个敲:
 
 ```
-/to-spec → /to-tickets → /implement(tdd → 提交 → code-review)
+/to-spec → /to-tickets → /implement(或 /implement-spec)
 → /human-test-guide(可选) → /feature-manager(complete) → /smart-release
 ```
 

@@ -17,12 +17,13 @@ CodingSkills 的 skill 导航中心。说出你想做什么,我指向对应的 s
 ### 我要开发一个新功能
 人驱动构建链:
 1. `feature-manager`(add)—— 自动触发,登记 FEATURE_LIST.md + 建设计块
-2. `/to-spec` —— 综合 spec → 设计块 Part B
-3. `/to-tickets` —— 拆票 → 设计块实现步骤
-4. `/implement` —— 构建(tdd → 提交 → code-review)
-5. `/human-test-guide`(可选)—— 生成测试指导
-6. `feature-manager`(complete)—— 更新状态
-7. `/smart-release` —— 发布
+2. `prototype`(可选)—— 文字聊不清状态手感或 UI 结构时,先做抛弃式原型验题
+3. `/to-spec` —— 综合 spec → 设计块 Part B
+4. `/to-tickets` —— 拆票 → 设计块实现步骤
+5. `/implement`(小 feature/单票:tdd → 提交 → code-review)或 `/implement-spec`(多票 DAG:每票全新上下文子代理编排)
+6. `/human-test-guide`(可选)—— 生成测试指导
+7. `feature-manager`(complete)—— 更新状态
+8. `/smart-release` —— 发布
 
 ### 我要修一个 bug
 1. `issue-manager`(add)—— 自动触发,登记 KNOWN_ISSUES.md + 分类
@@ -34,7 +35,18 @@ CodingSkills 的 skill 导航中心。说出你想做什么,我指向对应的 s
 `research` —— 派后台 agent 读 primary sources,产出带引用笔记(自然语言触发)
 
 ### 我要对齐需求 / 理清思路
-`/grill-me` —— ad-hoc 质询(脱离 feature 流程)
+- `/grill-me` —— 纯对话无状态质询(不写文档)
+- `/grill-with-docs` —— 边质询边实时沉淀 `GLOSSARY.md` 与 `docs/adr/`
+
+### 我想先做个抛弃式原型验一下手感或结构
+`prototype` —— 单文件逻辑/状态机 demo,或现有页面的 `?variant=` 多结构 UI 对比(自然语言触发)
+
+### 我想治理存量代码架构 / 找重构机会
+- `codebase-design` —— 深模块架构设计共享词汇与原则(自然语言触发,含 `DEEPENING.md` 与 `DESIGN-IT-TWICE.md`)
+- `/improve-codebase-architecture` —— 热点扫描浅模块 → 生成可视化 HTML 报告 → 选中质询与领域建模
+
+### 刚才那段回复没听懂
+`/wait-what` —— 沿用当前对话语言,先锚定背景再用简明直白句式 + `GLOSSARY.md` 术语重讲
 
 ### 我要评审代码改动
 `code-review` —— 双轴评审(Standards + Spec)(自然语言触发)
@@ -73,6 +85,8 @@ CodingSkills 的 skill 导航中心。说出你想做什么,我指向对应的 s
 | code-review | model | 双轴代码评审 |
 | diagnosing-bugs | model | 诊断原语(反馈循环→复现→假设→修) |
 | domain-modeling | model | 领域建模原语(术语,GLOSSARY.md / ADR) |
+| codebase-design | model | 深模块架构设计共享词汇与原则 |
+| prototype | model | 抛弃式原型(逻辑单页 demo / 现有页 ?variant= UI 对比) |
 | feature-manager | model | 管 FEATURE_LIST.md + feature 生命周期 |
 | issue-manager | model | 管 KNOWN_ISSUES.md + issue 生命周期 |
 | research | model | primary sources 调研,带引用笔记 |
@@ -81,10 +95,14 @@ CodingSkills 的 skill 导航中心。说出你想做什么,我指向对应的 s
 | **User-invoked(人敲 /name)** | | |
 | to-spec | user | 综合 spec → 设计块 Part B |
 | to-tickets | user | 拆票 → 设计块实现步骤 |
-| implement | user | 构建(tdd → 提交 → code-review) |
+| implement | user | 构建(单票/小功能:tdd → 提交 → code-review) |
+| implement-spec | user | 多票 DAG 编排构建(每票全新上下文子代理) |
+| improve-codebase-architecture | user | 存量架构热点扫描 + HTML 报告 + 质询 |
 | smart-release | user | 管 CHANGELOG.md + 发布 |
 | human-test-guide | user | 人工测试指导生成 |
-| grill-me | user | ad-hoc 质询入口 |
+| grill-me | user | 无状态质询入口(纯对话) |
+| grill-with-docs | user | 边质询边沉淀 GLOSSARY.md / ADR |
+| wait-what | user | 没听懂时沿用当前语言简明重讲 |
 | handoff | user | 会话交接 |
 | which-skill | user | 本 skill,导航 |
 | retro | user | 会话复盘,环境改进候选 |

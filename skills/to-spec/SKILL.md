@@ -71,6 +71,8 @@ spec 综合完毕的标志(全部满足):
 ## 与其他 skill 的关系
 
 - `grilling`:spec 中的关键决策点调用 grilling 确认,事实自查、决策才问人。
+- `codebase-design`:需要规划深模块接口或决定 seam 落点时,参考其深模块词汇与原则。
+- `prototype`:文字聊不清状态手感或 UI 结构时,先跑抛弃式原型再把精炼决策收进 Implementation Decisions。
 - `tdd`:Testing Decisions 涉及的 seam 概念,以 tdd skill 的定义为准。
 - `to-tickets`:把 spec 进一步拆成可执行的追踪弹票。
-- `implement`:消费 spec + tickets 作为构建依据。
+- `implement` / `implement-spec`:消费 spec + tickets 作为构建依据(单票/小功能用 `implement`,多票 DAG 用 `implement-spec`)。

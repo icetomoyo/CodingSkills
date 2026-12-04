@@ -36,5 +36,6 @@ TDD 是 red → green 循环。本 skill 是让这个循环产出"值得保留�
 
 ## 与其他 skill 的关系
 
-- `implement`:构建/修复时在 pre-agreed seams 上调用本 skill,测试先行。
+- `implement` / `implement-spec`:构建/修复时在 pre-agreed seams 上调用本 skill,测试先行。
+- `codebase-design`:深模块"接口即测试面"与 seam 选址原则同源。
 - `code-review`:重构产出的评审由 code-review 负责,不在 TDD 循环内做。
