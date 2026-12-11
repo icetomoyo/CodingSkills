@@ -2,7 +2,7 @@
 
 借鉴 [mattpocock/skills](https://github.com/mattpocock/skills) 的两层架构 + 人驱动构建链 + tracker 文件持久化。
 
-**当前版本：v0.7.0**
+**当前版本：v0.7.1**
 
 ## 设计理念
 
@@ -145,6 +145,7 @@ cp -r skills/* ~/.claude/skills/
 - [x] v0.6.0 新增 pr + retro,writing-for-agents 改 model-invoked
 - [x] v0.6.1 同步上游至 `5da0a43`:code-review 覆盖未提交改动 / implement 先提交再评审并抓关联 spec / domain-modeling 术语关系与 ADR 演进删旧 / retro 收窄规范范围
 - [x] v0.7.0 新增 6 个 skill(19 → 25):`codebase-design`、`improve-codebase-architecture`、`prototype`、`grill-with-docs`、`implement-spec`、`wait-what`
+- [x] v0.7.1 同步上游至 `de544d8`:grilling 删查证抢问并补齐事实查清判据 / handoff 标日期时间与过期核对警示 / implement-spec 明确所有动手工作(含调试)委派全新上下文子代理
 - [ ] 持续按 writing-for-agents 方法论审计
 - [ ] 添加自定义 agents
 - [ ] 添加项目特定的 rules

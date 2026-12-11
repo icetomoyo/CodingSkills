@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.7.1] - 2026-12-11
+
+同步上游 [mattpocock/skills](https://github.com/mattpocock/skills) 至 `de544d8`(2026-12-10)。
+
+### Changed
+- **grilling**:删除"查证不阻塞整轮"(子代理探索事实期间不再抢先向用户提问,对齐上游 `#1553`);收尾判据新增**每项事实均已查证**(对齐上游 `#1574`);补充对 `grill-with-docs` / `improve-codebase-architecture` 的协作关系
+- **handoff**:要求文档开头标注撰写日期时间并附过期状态核对警示(动手前先核对分支、PR、issue、文件现状,对齐上游 `#1554`),同步更新完成判据
+- **implement-spec**:明确将**所有动手工作(包括排查失败与调试)**全部委派给全新上下文子代理,防止主会话编排器下场调试污染上下文(对齐上游 `#1556`)
+
+---
+
 ## [0.7.0] - 2026-12-05
 
 基于上游 [mattpocock/skills](https://github.com/mattpocock/skills)(`5da0a43`)按需增补并本地化改编 6 个 skill(总计 19 → 25 个:12 model-invoked + 13 user-invoked)。
@@ -314,7 +325,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/icetomoyo/CodingSkills/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/icetomoyo/CodingSkills/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/icetomoyo/CodingSkills/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/icetomoyo/CodingSkills/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.5.2...v0.6.0
