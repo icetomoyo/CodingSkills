@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.7.2] - 2026-12-27
+
+同步上游 [mattpocock/skills](https://github.com/mattpocock/skills) 至 `c00d736`(2026-12-27)。
+
+### Changed
+- **tdd**:反模式新增 **Mock 漂移(mock drift)**——边界 mock 行为同样必须来自独立真值(录制响应、依赖文档/类型或契约测试),防止测试对着不存在的依赖行为通过(对齐上游 `#1580`)
+- **code-review**:移除双轴子代理报告的 400 字上限,避免大 diff 或较多 finding 时被迫截断漏报(对齐上游 `#1605`)
+- **implement**:明确步骤 5 调用 `code-review` 审查**本次会话产生的全部提交**,防止多票多次提交时漏审早期 commit(对齐上游 `#1608`)
+- **domain-modeling**:新增「限定通用名词」规则——同一上下文内出现二义性的通用名词用所属概念限定(如 **Message Action**),跨上下文保持裸词(对齐上游 `#1642`)
+
+---
+
 ## [0.7.1] - 2026-12-11
 
 同步上游 [mattpocock/skills](https://github.com/mattpocock/skills) 至 `de544d8`(2026-12-10)。
@@ -325,7 +337,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/icetomoyo/CodingSkills/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/icetomoyo/CodingSkills/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/icetomoyo/CodingSkills/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/icetomoyo/CodingSkills/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/icetomoyo/CodingSkills/compare/v0.6.0...v0.6.1

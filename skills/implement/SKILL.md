@@ -18,7 +18,7 @@ argument-hint: "[ticket-ref | feature-id]"
    一张票做完再做下一张(work the frontier——推进无阻塞的前沿票)。
 3. **收尾全量测试**——全部票做完后,跑一次完整测试套件 + typecheck + lint + build,确保全绿。
 4. **提交**——将本次构建改动提交到当前分支。
-5. **代码评审与修复**——调用 `code-review`,对本次改动做双轴评审(Standards + Spec);针对采纳的 finding 做修复并追加提交到当前分支。
+5. **代码评审与修复**——调用 `code-review`,对**本次会话产生的全部提交**做双轴评审(Standards + Spec);针对采纳的 finding 做修复并追加提交到当前分支。
 6. **PR(可选)**——交付走 PR 时,调用 `pr` 写正文。
 
 ## 完成判据

@@ -33,6 +33,10 @@ description: Build and sharpen a project's domain model. Use when discussing cod
 
 用户使用模糊或重载的词时,提出精确的规范术语:"你说 'account'——指 Customer 还是 User?这是两个不同的东西。"
 
+### 限定通用名词
+
+当通用名词(action、event、status、type)在**同一上下文内**会指代两种含义时,用所属概念**限定**它:**Message Action**,而非裸写 **Action**。跨不同上下文时保留裸词——上下文边界本身已经限定了它。
+
 ### 讨论具体场景
 
 领域关系被讨论时,用具体场景压力测试——构造探查边界的场景,逼用户精确表述概念之间的分界。
