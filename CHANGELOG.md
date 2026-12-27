@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.8.0] - 2026-12-27
+
+新增 **`agent-fetch`**（24 渠道零安装国内外只读抓取引擎与 skill，总计 25 → 26 个：13 model-invoked + 13 user-invoked），并完成中英文 GitHub 主页与编辑级示意图重构。
+
+### Added
+- **agent-fetch skill**（model-invoked）：自包含、零外部依赖的纯 Python 3.10+ 标准库抓取引擎（[`skills/agent-fetch/scripts/fetch.py`](skills/agent-fetch/scripts/fetch.py)），按 `writing-for-agents` 渐进披露拆分为 `SKILL.md` + 3 份参考文档（`channels-cn.md` / `channels-global.md` / `auth-and-tools.md`）
+  - **24 个国内外渠道**：国内特色增量 10 个（微信公众号单篇 `#js_content` 清洗 + 搜狗搜索、知乎热榜/专栏/问答、掘金热榜/全文、CSDN/博客园/思否/少数派去广告正文、语雀/飞书/腾讯文档公开页、Gitee REST v5、36氪/华尔街见闻/虎嗅/IT之家实时快讯、豆瓣书影音、微博热搜/单帖、抖音分享页），对齐并增强 Agent-Reach 14 个渠道（B站新增免登热评、V2EX、雪球腾讯免登实时行情、小红书、Boss直聘薪资编码防护、小宇宙免 Key Shownotes、GitHub、YouTube oEmbed 保底、Reddit `.json`、X/Twitter FxTwitter 单帖免登、LinkedIn/Instagram/Facebook、本地清洗优先的通用 Web）
+  - **工程护栏**：SSRF 内网拦截、每后端熔断冷却、严格错误码状态机（遇 `PLATFORM_BLOCKED` / `NEED_LOGIN` / `RATE_LIMITED` 即停不循环重试）、`completeness` 完整度诚实标注、JSON/Markdown 双模输出与 `batch` 并发抓取，附 16 项离线单元测试与实网烟测
+- **中英文 README 与编辑级示意图**：新增英文主页 [README.en.md](README.en.md) 并重构 [README.md](README.md)；建立 `.vismith/contract.json`（`tangerine-craft` 暖石焦橘工作室风）与 `.diagsmith/contract.json`，绘制并导出中英文 Hero 横幅与 6 张 2x 高清架构/链路/抓取管线示意图（全部通过 Diagsmith 静态几何 `DG-01~DG-14` 与 Chrome CDP 真实 `getBBox()` `DV-01~DV-08` 零告警校验）
+
+### Changed
+- **which-skill**：新增 `agent-fetch` 场景路由与速查条目
+- **.gitignore**：补充忽略 Python 字节码（`__pycache__/`、`*.py[cod]`）
+
+---
+
 ## [0.7.2] - 2026-12-27
 
 同步上游 [mattpocock/skills](https://github.com/mattpocock/skills) 至 `c00d736`(2026-12-27)。
