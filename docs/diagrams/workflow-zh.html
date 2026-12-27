@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodingSkills 人驱动端到端工程交付链</title>
+<style>
+  :root {
+    --ds-paper: #f7f6f2;
+    --ds-paper2: #FFFFFF;
+    --ds-ink: #1f2430;
+    --ds-muted: #525b6c;
+    --ds-rule: rgba(31, 30, 26, 0.12);
+    --ds-accent: #c44108;
+    --ds-accent-tint: #f9ece6;
+    --ds-link: #1f5b8f;
+    --ds-font-title: "Noto Serif SC", "Songti SC", Georgia, serif;
+    --ds-font-sans: "PingFang SC", "Microsoft YaHei", Inter, system-ui, sans-serif;
+    --ds-font-mono: "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 24px; background: var(--ds-paper); color: var(--ds-ink); font-family: var(--ds-font-sans); }
+  .diagram-shell { max-width: 920px; margin: 0 auto; }
+  .eyebrow { font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ds-muted); margin: 0 0 6px; }
+  h1 { font-family: var(--ds-font-title); font-size: 22px; font-weight: 600; margin: 0 0 16px; }
+  .svg-frame { overflow-x: auto; border: 1px solid var(--ds-rule); border-radius: 6px; background: var(--ds-paper2); padding: 12px; }
+  .svg-frame svg { display: block; min-width: 880px; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+  <main class="diagram-shell">
+    <p class="eyebrow">WORKFLOW · HUMAN-DRIVEN DELIVERY CHAIN</p>
+    <h1>从需求登记、规格拆票到独立子代理交付的完整链路</h1>
+    <div class="svg-frame">
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 880 440"
+           role="img"
+           aria-labelledby="wf-zh-title wf-zh-desc">
+        <title id="wf-zh-title">CodingSkills 端到端工程交付链路图</title>
+        <desc id="wf-zh-desc">展示 Feature 主链五阶段与底部的调研抓取支路、缺陷诊断支路如何汇入规格设计与实现验证环节。</desc>
+        <defs>
+          <marker id="wf-zh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#525b6c" />
+          </marker>
+          <marker id="wf-zh-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#c44108" />
+          </marker>
+          <marker id="wf-zh-arrow-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f5b8f" />
+          </marker>
+        </defs>
+
+        <!-- Background -->
+        <rect x="0" y="0" width="880" height="440" fill="#f7f6f2" />
+
+        <!-- Layer 1: Zones -->
+        <rect x="24" y="24" width="832" height="164" rx="4" fill="#FFFFFF" stroke="rgba(31,30,26,0.16)" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="36" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#c44108" letter-spacing="0.06em">FEATURE MAIN CHAIN · 人逐步敲命令推进，每步落盘设计块</text>
+
+        <rect x="24" y="216" width="400" height="144" rx="4" fill="#FFFFFF" stroke="rgba(31,91,143,0.28)" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="36" y="236" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f5b8f" letter-spacing="0.06em">RESEARCH &amp; FETCH · 一手事实输入</text>
+
+        <rect x="456" y="216" width="400" height="144" rx="4" fill="#FFFFFF" stroke="rgba(31,30,26,0.16)" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="468" y="236" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">ISSUE &amp; DIAGNOSIS · 缺陷定位闭环</text>
+
+        <!-- Layer 2: Connectors -->
+        <!-- Feature chain horizontal arrows -->
+        <path d="M 180 112 L 208 112" fill="none" stroke="#c44108" stroke-width="1.5" marker-end="url(#wf-zh-arrow-accent)" />
+        <path d="M 340 112 L 368 112" fill="none" stroke="#c44108" stroke-width="1.5" marker-end="url(#wf-zh-arrow-accent)" />
+        <path d="M 500 112 L 528 112" fill="none" stroke="#c44108" stroke-width="1.5" marker-end="url(#wf-zh-arrow-accent)" />
+        <path d="M 684 112 L 712 112" fill="none" stroke="#525b6c" stroke-width="1.5" marker-end="url(#wf-zh-arrow)" />
+
+        <!-- Research branch: agent-fetch -> research -> /to-spec -->
+        <path d="M 200 296 L 236 296" fill="none" stroke="#1f5b8f" stroke-width="1.5" marker-end="url(#wf-zh-arrow-link)" />
+        <path d="M 324 256 L 324 204 Q 324 196 316 196 L 284 196 Q 276 196 276 188 L 276 156" fill="none" stroke="#1f5b8f" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#wf-zh-arrow-link)" />
+
+        <!-- Issue branch: issue-manager -> diagnosing-bugs -> /implement -->
+        <path d="M 628 296 L 664 296" fill="none" stroke="#525b6c" stroke-width="1.5" marker-end="url(#wf-zh-arrow)" />
+        <path d="M 752 256 L 752 204 Q 752 196 744 196 L 616 196 Q 608 196 608 188 L 608 156" fill="none" stroke="#525b6c" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#wf-zh-arrow)" />
+
+        <!-- Layer 3: Arrow Label Masks & Labels -->
+        <rect x="228" y="188" width="100" height="16" rx="2" fill="#f7f6f2" />
+        <text x="278" y="200" text-anchor="middle" font-size="11" fill="#1f5b8f">引用喂给规格</text>
+
+        <rect x="632" y="188" width="100" height="16" rx="2" fill="#f7f6f2" />
+        <text x="682" y="200" text-anchor="middle" font-size="11" fill="#525b6c">根因转入修复</text>
+
+        <!-- Layer 4: Nodes -->
+        <!-- Main Chain (5 nodes) -->
+        <rect x="40" y="72" width="140" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="110" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">1. 登记建块</text>
+        <text x="110" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">feature-manager</text>
+        <text x="110" y="136" text-anchor="middle" font-size="11" fill="#525b6c">prototype 可选验题</text>
+
+        <rect x="212" y="72" width="128" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="276" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">2. 质询写规格</text>
+        <text x="276" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/to-spec</text>
+        <text x="276" y="136" text-anchor="middle" font-size="11" fill="#525b6c">grilling + 建模</text>
+
+        <rect x="372" y="72" width="128" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="436" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">3. 垂直拆票</text>
+        <text x="436" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/to-tickets</text>
+        <text x="436" y="136" text-anchor="middle" font-size="11" fill="#525b6c">Tracer-Bullet DAG</text>
+
+        <rect x="532" y="72" width="152" height="80" rx="4" fill="#f9ece6" stroke="#c44108" stroke-width="1.5" />
+        <text x="608" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#9e3305">4. 构建与双轴评审</text>
+        <text x="608" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">/implement(-spec)</text>
+        <text x="608" y="136" text-anchor="middle" font-size="11" fill="#525b6c">TDD · 全新子代理 · CR</text>
+
+        <rect x="716" y="72" width="124" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="778" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">5. 验收发布</text>
+        <text x="778" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/smart-release</text>
+        <text x="778" y="136" text-anchor="middle" font-size="11" fill="#525b6c">pr · 测试指导</text>
+
+        <!-- Bottom Left: Research & Fetch (2 nodes) -->
+        <rect x="40" y="256" width="160" height="80" rx="4" fill="#f9ece6" stroke="#c44108" stroke-width="1.5" />
+        <text x="120" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#9e3305">agent-fetch</text>
+        <text x="120" y="304" text-anchor="middle" font-size="11" fill="#1f2430">24 渠道国内外抓取</text>
+        <text x="120" y="322" text-anchor="middle" font-size="11" fill="#525b6c">微信/知乎/掘金/B站/GH</text>
+
+        <rect x="240" y="256" width="168" height="80" rx="4" fill="#FFFFFF" stroke="#1f5b8f" stroke-width="1.2" />
+        <text x="324" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">research</text>
+        <text x="324" y="304" text-anchor="middle" font-size="11" fill="#525b6c">后台子代理读一手源</text>
+        <text x="324" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">docs/research/*.md</text>
+
+        <!-- Bottom Right: Issue & Diagnosis (2 nodes) -->
+        <rect x="472" y="256" width="156" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="550" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">issue-manager</text>
+        <text x="550" y="304" text-anchor="middle" font-size="11" fill="#525b6c">问题登记与归档</text>
+        <text x="550" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">KNOWN_ISSUES.md</text>
+
+        <rect x="668" y="256" width="168" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="752" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">diagnosing-bugs</text>
+        <text x="752" y="304" text-anchor="middle" font-size="11" fill="#525b6c">复现 → 假设 → 探针</text>
+        <text x="752" y="322" text-anchor="middle" font-size="11" fill="#525b6c">硬故障闭环定位</text>
+
+        <!-- Layer 5: Legend Strip -->
+        <line x1="24" y1="384" x2="856" y2="384" stroke="rgba(31,30,26,0.12)" stroke-width="1" />
+        <rect x="24" y="400" width="14" height="14" rx="2" fill="#f9ece6" stroke="#c44108" stroke-width="1.5" />
+        <text x="46" y="411" font-size="12" fill="#525b6c">关键能力亮点（DAG 独立构建 / 24 渠道抓取）</text>
+
+        <line x1="344" y1="407" x2="372" y2="407" stroke="#c44108" stroke-width="1.5" />
+        <text x="380" y="411" font-size="12" fill="#525b6c">主交付顺序</text>
+
+        <line x1="472" y1="407" x2="500" y2="407" stroke="#1f5b8f" stroke-width="1.5" stroke-dasharray="5,4" />
+        <text x="508" y="411" font-size="12" fill="#525b6c">跨链路输入</text>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>

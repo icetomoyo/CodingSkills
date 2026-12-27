@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodingSkills Two-Layer Architecture &amp; Persistent Memory</title>
+<style>
+  :root {
+    --ds-paper: #f7f6f2;
+    --ds-paper2: #FFFFFF;
+    --ds-ink: #1f2430;
+    --ds-muted: #525b6c;
+    --ds-rule: rgba(31, 30, 26, 0.12);
+    --ds-accent: #c44108;
+    --ds-accent-tint: #f9ece6;
+    --ds-link: #1f5b8f;
+    --ds-font-title: Georgia, "Times New Roman", serif;
+    --ds-font-sans: Inter, system-ui, -apple-system, sans-serif;
+    --ds-font-mono: "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 24px; background: var(--ds-paper); color: var(--ds-ink); font-family: var(--ds-font-sans); }
+  .diagram-shell { max-width: 920px; margin: 0 auto; }
+  .eyebrow { font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ds-muted); margin: 0 0 6px; }
+  h1 { font-family: var(--ds-font-title); font-size: 22px; font-weight: 600; margin: 0 0 16px; }
+  .svg-frame { overflow-x: auto; border: 1px solid var(--ds-rule); border-radius: 6px; background: var(--ds-paper2); padding: 12px; }
+  .svg-frame svg { display: block; min-width: 880px; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+  <main class="diagram-shell">
+    <p class="eyebrow">ARCHITECTURE · TWO-LAYER INVOCATION</p>
+    <h1>Two-Layer Skill Invocation &amp; Persistent Tracker Memory</h1>
+    <div class="svg-frame">
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 880 440"
+           role="img"
+           aria-labelledby="arch-en-title arch-en-desc">
+        <title id="arch-en-title">CodingSkills Two-Layer Invocation Architecture</title>
+        <desc id="arch-en-desc">Shows how human-triggered user-invoked slash workflows orchestrate natural-language model primitives and persist state into repository tracker files.</desc>
+        <defs>
+          <marker id="arch-en-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#525b6c" />
+          </marker>
+          <marker id="arch-en-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#c44108" />
+          </marker>
+          <marker id="arch-en-arrow-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f5b8f" />
+          </marker>
+        </defs>
+
+        <!-- Background -->
+        <rect x="0" y="0" width="880" height="440" fill="#f7f6f2" />
+
+        <!-- Layer 1: Zones -->
+        <rect x="24" y="24" width="232" height="336" rx="4" fill="#FFFFFF" stroke="rgba(31,30,26,0.16)" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="36" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">01 · USER-INVOKED (13)</text>
+
+        <rect x="312" y="24" width="256" height="336" rx="4" fill="#FFFFFF" stroke="rgba(196,65,8,0.32)" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="324" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#c44108" letter-spacing="0.06em">02 · MODEL PRIMITIVES (13)</text>
+
+        <rect x="624" y="24" width="232" height="336" rx="4" fill="#FFFFFF" stroke="rgba(31,30,26,0.16)" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="636" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">03 · TRACKER MEMORY</text>
+
+        <!-- Layer 2: Connectors -->
+        <path d="M 240 104 L 324 104" fill="none" stroke="#c44108" stroke-width="1.5" marker-end="url(#arch-en-arrow-accent)" />
+        <path d="M 240 268 L 284 268 Q 292 268 292 260 L 292 216 Q 292 208 300 208 L 324 208" fill="none" stroke="#525b6c" stroke-width="1.5" marker-end="url(#arch-en-arrow)" />
+        <path d="M 240 124 L 272 124 Q 280 124 280 132 L 280 180 Q 280 188 288 188 L 324 188" fill="none" stroke="#1f5b8f" stroke-width="1.5" marker-end="url(#arch-en-arrow-link)" />
+        <path d="M 552 104 L 636 104" fill="none" stroke="#c44108" stroke-width="1.5" marker-end="url(#arch-en-arrow-accent)" />
+        <path d="M 552 196 L 636 196" fill="none" stroke="#1f5b8f" stroke-width="1.5" marker-end="url(#arch-en-arrow-link)" />
+        <path d="M 552 296 L 636 296" fill="none" stroke="#525b6c" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arch-en-arrow)" />
+
+        <!-- Layer 3: Arrow Label Masks & Labels -->
+        <rect x="256" y="84" width="56" height="16" rx="2" fill="#f7f6f2" />
+        <text x="284" y="96" text-anchor="middle" font-size="11" fill="#c44108">delegates</text>
+
+        <rect x="568" y="84" width="56" height="16" rx="2" fill="#f7f6f2" />
+        <text x="596" y="96" text-anchor="middle" font-size="11" fill="#c44108">writes spec</text>
+
+        <rect x="568" y="176" width="56" height="16" rx="2" fill="#f7f6f2" />
+        <text x="596" y="188" text-anchor="middle" font-size="11" fill="#1f5b8f">citations</text>
+
+        <rect x="568" y="276" width="56" height="16" rx="2" fill="#f7f6f2" />
+        <text x="596" y="288" text-anchor="middle" font-size="11" fill="#525b6c">sync logs</text>
+
+        <!-- Layer 4: Nodes -->
+        <rect x="40" y="68" width="200" height="84" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="140" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Human Build Chain</text>
+        <text x="140" y="116" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/to-spec · /to-tickets</text>
+        <text x="140" y="134" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/implement · /implement-spec</text>
+
+        <rect x="40" y="224" width="200" height="84" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="140" y="252" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Governance &amp; Ops</text>
+        <text x="140" y="272" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/grill-me · /which-skill</text>
+        <text x="140" y="290" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/handoff · /retro · /release</text>
+
+        <text x="140" y="340" text-anchor="middle" font-size="11" fill="#525b6c">Zero standing context · /name only</text>
+
+        <rect x="328" y="64" width="224" height="80" rx="4" fill="#f9ece6" stroke="#c44108" stroke-width="1.5" />
+        <text x="440" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#9e3305">Engineering Primitives</text>
+        <text x="440" y="112" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">grilling · tdd · code-review</text>
+        <text x="440" y="130" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">diagnosing-bugs · design</text>
+
+        <rect x="328" y="160" width="224" height="76" rx="4" fill="#f9ece6" stroke="#c44108" stroke-width="1.5" />
+        <text x="440" y="186" text-anchor="middle" font-size="13" font-weight="600" fill="#9e3305">Fetch &amp; Research Layer</text>
+        <text x="440" y="206" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">agent-fetch (24 channels)</text>
+        <text x="440" y="224" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">research · prototype · domain</text>
+
+        <rect x="328" y="256" width="224" height="76" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="440" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Lifecycle &amp; Meta Skills</text>
+        <text x="440" y="304" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">feature-manager · issue-mgr</text>
+        <text x="440" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">pr · writing-for-agents</text>
+
+        <rect x="640" y="68" width="200" height="72" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="740" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Specs &amp; Design Blocks</text>
+        <text x="740" y="116" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">FEATURE_LIST.md · features/</text>
+
+        <rect x="640" y="160" width="200" height="72" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="740" y="188" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Knowledge &amp; Domain</text>
+        <text x="740" y="208" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">docs/research/ · GLOSSARY.md</text>
+
+        <rect x="640" y="256" width="200" height="76" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="740" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Issues, Handoff &amp; Release</text>
+        <text x="740" y="304" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">KNOWN_ISSUES.md · CHANGELOG</text>
+        <text x="740" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">.agent/handoff/HANDOFF.md</text>
+
+        <!-- Layer 5: Legend Strip -->
+        <line x1="24" y1="384" x2="856" y2="384" stroke="rgba(31,30,26,0.12)" stroke-width="1" />
+        <rect x="24" y="400" width="14" height="14" rx="2" fill="#f9ece6" stroke="#c44108" stroke-width="1.5" />
+        <text x="46" y="411" font-size="12" fill="#525b6c">Core Primitives (auto-triggered)</text>
+
+        <line x1="276" y1="407" x2="304" y2="407" stroke="#c44108" stroke-width="1.5" />
+        <text x="312" y="411" font-size="12" fill="#525b6c">Delivery Flow</text>
+
+        <line x1="420" y1="407" x2="448" y2="407" stroke="#1f5b8f" stroke-width="1.5" />
+        <text x="456" y="411" font-size="12" fill="#525b6c">Primary Sources</text>
+
+        <line x1="588" y1="407" x2="616" y2="407" stroke="#525b6c" stroke-width="1.5" stroke-dasharray="5,4" />
+        <text x="624" y="411" font-size="12" fill="#525b6c">Tracker Sync</text>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 880 440"
+           role="img"
+           aria-labelledby="arch-zh-title arch-zh-desc">
+        <title id="arch-zh-title">CodingSkills 双层调用架构与持久化状态图</title>
+        <desc id="arch-zh-desc">展示人驱动的用户调用技能层、自然语言触发的模型原语核心层以及本地持久化追踪文件三者之间的调用与读写关系。</desc>
+        <defs>
+<style><![CDATA[
+  :root, svg { --ds-paper: #f7f6f2; --ds-paper2: #FFFFFF; --ds-ink: #1f2430; --ds-muted: #525b6c; --ds-rule: rgba(31, 30, 26, 0.12); --ds-accent: #c44108; --ds-accent-tint: #f9ece6; --ds-link: #1f5b8f; --ds-font-title: "Noto Serif SC", "Songti SC", Georgia, serif; --ds-font-sans: "PingFang SC", "Microsoft YaHei", Inter, system-ui, sans-serif; --ds-font-mono: "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+]]></style>
+          <marker id="arch-zh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#525b6c" />
+          </marker>
+          <marker id="arch-zh-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#c44108" />
+          </marker>
+          <marker id="arch-zh-arrow-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f5b8f" />
+          </marker>
+        </defs>
+
+        <!-- Background -->
+        <rect x="0" y="0" width="880" height="440" fill="#f7f6f2" />
+
+        <!-- Layer 1: Zones -->
+        <rect x="24" y="24" width="232" height="336" rx="4" fill="#FFFFFF" stroke="rgba(31,30,26,0.16)" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="36" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">01 · USER-INVOKED (13)</text>
+
+        <rect x="312" y="24" width="256" height="336" rx="4" fill="#FFFFFF" stroke="rgba(196,65,8,0.32)" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="324" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#c44108" letter-spacing="0.06em">02 · MODEL PRIMITIVES (13)</text>
+
+        <rect x="624" y="24" width="232" height="336" rx="4" fill="#FFFFFF" stroke="rgba(31,30,26,0.16)" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="636" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">03 · TRACKER MEMORY</text>
+
+        <!-- Layer 2: Connectors (Orthogonal Only) -->
+        <!-- N1 (x=240, y=104) -> N3 (x=328, y=104) -->
+        <path d="M 240 104 L 324 104" fill="none" stroke="#c44108" stroke-width="1.5" marker-end="url(#arch-zh-arrow-accent)" />
+        <!-- N2 (x=240, y=268) -> N4 (x=328, y=208) orthogonal -->
+        <path d="M 240 268 L 284 268 Q 292 268 292 260 L 292 216 Q 292 208 300 208 L 324 208" fill="none" stroke="#525b6c" stroke-width="1.5" marker-end="url(#arch-zh-arrow)" />
+        <!-- N1 -> N4 (down from N1 right port y=124 to N4 y=188) -->
+        <path d="M 240 124 L 272 124 Q 280 124 280 132 L 280 180 Q 280 188 288 188 L 324 188" fill="none" stroke="#1f5b8f" stroke-width="1.5" marker-end="url(#arch-zh-arrow-link)" />
+        <!-- N3 (x=552, y=104) -> N6 (x=640, y=104) -->
+        <path d="M 552 104 L 636 104" fill="none" stroke="#c44108" stroke-width="1.5" marker-end="url(#arch-zh-arrow-accent)" />
+        <!-- N4 (x=552, y=196) -> N7 (x=640, y=196) -->
+        <path d="M 552 196 L 636 196" fill="none" stroke="#1f5b8f" stroke-width="1.5" marker-end="url(#arch-zh-arrow-link)" />
+        <!-- N5 (x=552, y=296) -> N8 (x=640, y=296) -->
+        <path d="M 552 296 L 636 296" fill="none" stroke="#525b6c" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arch-zh-arrow)" />
+
+        <!-- Layer 3: Arrow Label Masks & Labels -->
+        <rect x="260" y="84" width="48" height="16" rx="2" fill="#f7f6f2" />
+        <text x="284" y="96" text-anchor="middle" font-size="11" fill="#c44108">编排调用</text>
+
+        <rect x="572" y="84" width="48" height="16" rx="2" fill="#f7f6f2" />
+        <text x="596" y="96" text-anchor="middle" font-size="11" fill="#c44108">写入规格</text>
+
+        <rect x="572" y="176" width="48" height="16" rx="2" fill="#f7f6f2" />
+        <text x="596" y="188" text-anchor="middle" font-size="11" fill="#1f5b8f">沉淀引用</text>
+
+        <rect x="572" y="276" width="48" height="16" rx="2" fill="#f7f6f2" />
+        <text x="596" y="288" text-anchor="middle" font-size="11" fill="#525b6c">更新日志</text>
+
+        <!-- Layer 4: Nodes -->
+        <!-- Col 1: User-Invoked -->
+        <rect x="40" y="68" width="200" height="84" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="140" y="96" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">人驱动构建链</text>
+        <text x="140" y="116" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/to-spec · /to-tickets</text>
+        <text x="140" y="134" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/implement · /implement-spec</text>
+
+        <rect x="40" y="224" width="200" height="84" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="140" y="252" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">治理与协作入口</text>
+        <text x="140" y="272" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/grill-me · /which-skill</text>
+        <text x="140" y="290" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/handoff · /retro · /release</text>
+
+        <text x="140" y="340" text-anchor="middle" font-size="11" fill="#525b6c">零常驻上下文负载 · 敲 /name 触发</text>
+
+        <!-- Col 2: Model-Invoked Primitives (Focal) -->
+        <rect x="328" y="64" width="224" height="80" rx="4" fill="#f9ece6" stroke="#c44108" stroke-width="1.5" />
+        <text x="440" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#9e3305">核心工程原语</text>
+        <text x="440" y="112" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">grilling · tdd · code-review</text>
+        <text x="440" y="130" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">diagnosing-bugs · design</text>
+
+        <rect x="328" y="160" width="224" height="76" rx="4" fill="#f9ece6" stroke="#c44108" stroke-width="1.5" />
+        <text x="440" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#9e3305">信息抓取与调研原语</text>
+        <text x="440" y="206" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">agent-fetch (24 渠道零安装)</text>
+        <text x="440" y="224" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">research · prototype · domain</text>
+
+        <rect x="328" y="256" width="224" height="76" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="440" y="284" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">生命周期与元工具</text>
+        <text x="440" y="304" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">feature-manager · issue-manager</text>
+        <text x="440" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">pr · writing-for-agents</text>
+
+        <!-- Col 3: Persistent Tracker Memory -->
+        <rect x="640" y="68" width="200" height="72" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="740" y="96" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">需求与设计块</text>
+        <text x="740" y="116" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">FEATURE_LIST.md · features/</text>
+
+        <rect x="640" y="160" width="200" height="72" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="740" y="188" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">知识与领域资产</text>
+        <text x="740" y="208" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">docs/research/ · GLOSSARY.md</text>
+
+        <rect x="640" y="256" width="200" height="76" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="740" y="284" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">缺陷、交接与发布</text>
+        <text x="740" y="304" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">KNOWN_ISSUES.md · CHANGELOG</text>
+        <text x="740" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">.agent/handoff/HANDOFF.md</text>
+
+        <!-- Layer 5: Legend Strip -->
+        <line x1="24" y1="384" x2="856" y2="384" stroke="rgba(31,30,26,0.12)" stroke-width="1" />
+        <rect x="24" y="400" width="14" height="14" rx="2" fill="#f9ece6" stroke="#c44108" stroke-width="1.5" />
+        <text x="46" y="411" font-size="12" fill="#525b6c">核心原语焦点（自然语言与命令双触发）</text>
+
+        <line x1="304" y1="407" x2="332" y2="407" stroke="#c44108" stroke-width="1.5" />
+        <text x="340" y="411" font-size="12" fill="#525b6c">主交付流</text>
+
+        <line x1="424" y1="407" x2="452" y2="407" stroke="#1f5b8f" stroke-width="1.5" />
+        <text x="460" y="411" font-size="12" fill="#525b6c">一手信息与调研输入</text>
+
+        <line x1="608" y1="407" x2="636" y2="407" stroke="#525b6c" stroke-width="1.5" stroke-dasharray="5,4" />
+        <text x="644" y="411" font-size="12" fill="#525b6c">状态归档与日志同步</text>
+      </svg>

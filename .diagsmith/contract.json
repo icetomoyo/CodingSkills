@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "project": "CodingSkills",
+  "source": {
+    "kind": "vismith",
+    "ref": ".vismith/contract.json"
+  },
+  "palette": {
+    "id": "vismith-light",
+    "tone": "light",
+    "paper": "#f7f6f2",
+    "paper2": "#FFFFFF",
+    "ink": "#1f2430",
+    "muted": "#525b6c",
+    "soft": "#717986",
+    "rule": "rgba(31, 30, 26, 0.10)",
+    "accent": "#c44108",
+    "accentTint": "#f9ece6",
+    "link": "#1f5b8f"
+  },
+  "typography": {
+    "title": "\"Noto Serif SC\", \"Songti SC\", Georgia, \"Times New Roman\", serif",
+    "sans": "Inter, system-ui, sans-serif",
+    "mono": "\"Cascadia Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace",
+    "fontSource": "system"
+  },
+  "layout": {
+    "grid": 4,
+    "maxNodes": 9,
+    "maxArrows": 12,
+    "maxFocal": 2,
+    "defaultPreset": "doc-inline"
+  },
+  "invariants": [
+    "no-shadows",
+    "orthogonal-connectors-only",
+    "max-2-focal-elements",
+    "accessible-svg-title-desc",
+    "offline-self-contained"
+  ]
+}

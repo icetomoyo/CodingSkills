@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "meta": {
+    "product_type": "marketing-site",
+    "audience": "",
+    "scenarios": []
+  },
+  "brand": {
+    "personality": [],
+    "references": []
+  },
+  "style": {
+    "direction": "",
+    "do_not": [
+      "玻璃拟态",
+      "大面积渐变"
+    ]
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#C44108",
+      "success": "#166534",
+      "danger": "#B91C1C",
+      "neutrals": [
+        "#1F1E1A",
+        "#3B3933",
+        "#55534B",
+        "#66635A"
+      ],
+      "surface": "#FFFFFF",
+      "text_on_primary": "#FFFFFF",
+      "surface_page": "#F8F7F3",
+      "surface_raised": "#FFFFFF",
+      "surface_subtle": "#EFECE5",
+      "border": "rgba(31, 30, 26, 0.10)",
+      "border_soft": "rgba(31, 30, 26, 0.06)",
+      "accent": "#C44108",
+      "text_on_accent": "#FFFFFF",
+      "warning": "#92400E",
+      "chart_series": [
+        "#C44108",
+        "#1F1E1A",
+        "#1D4ED8",
+        "#0F766E"
+      ]
+    },
+    "typography": {
+      "body": "Inter, system-ui, sans-serif",
+      "display": "",
+      "mono": "\"Cascadia Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace",
+      "scale": [
+        12,
+        14,
+        16,
+        20,
+        24,
+        32
+      ]
+    },
+    "spacing": {
+      "base": 4,
+      "scale": [
+        4,
+        8,
+        12,
+        16,
+        24,
+        32,
+        48
+      ]
+    },
+    "radius": {
+      "sm": 6,
+      "md": 8,
+      "lg": 12
+    },
+    "shadow": {
+      "card": "0 1px 2px rgba(31,30,26,0.05), 0 4px 12px rgba(31,30,26,0.03)"
+    }
+  },
+  "components": {
+    "button": {
+      "height": 32,
+      "radius": "md",
+      "rules": [
+        "主操作唯一",
+        "危险操作需二次确认"
+      ]
+    },
+    "table": {
+      "density": "compact",
+      "rules": [
+        "数字右对齐",
+        "禁用斑马纹"
+      ]
+    }
+  },
+  "layout": {
+    "breakpoints": {
+      "sm": 640,
+      "md": 768,
+      "lg": 1024,
+      "xl": 1280
+    },
+    "density": "compact"
+  },
+  "a11y": {
+    "min_contrast_normal_text": 4.5,
+    "focus_visible": "required",
+    "keyboard": "required"
+  },
+  "invariants": [
+    {
+      "id": "INV-001",
+      "type": "functional",
+      "description": "示例：顶部全局搜索必须保留且可键盘访问（按项目实际改写）"
+    }
+  ],
+  "constraints": {
+    "project": [
+      "不改技术栈",
+      "不引入新字体文件"
+    ],
+    "pages": {}
+  },
+  "precedence": [
+    "invariants",
+    "a11y_hard",
+    "project_constraints",
+    "tokens",
+    "style_preferences"
+  ],
+  "provenance": {
+    "created": "2026-12-27",
+    "updated": "2026-12-27",
+    "decisions": ".vismith/decisions.log.md",
+    "note": "init with product-type marketing-site + palette tangerine-craft (暖石焦橘工作室)"
+  }
+}

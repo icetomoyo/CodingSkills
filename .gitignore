@@ -25,3 +25,7 @@ npm-debug.log*
 
 # KodaX agent session data
 .agent/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
