@@ -7,13 +7,13 @@
         <desc id="af-zh-desc">展示 agent-fetch 如何将 URL 或查询经由 SSRF 安全路由器优先分发至国内免登直连引擎，按需降级至可选浏览器或公网搜索，最终输出带完整度标注的统一信封。</desc>
         <defs>
 <style><![CDATA[
-  :root, svg { --ds-paper: #f7f6f2; --ds-paper2: #FFFFFF; --ds-ink: #1f2430; --ds-muted: #525b6c; --ds-rule: rgba(31, 30, 26, 0.12); --ds-accent: #c44108; --ds-accent-tint: #f9ece6; --ds-link: #1f5b8f; --ds-font-title: "Noto Serif SC", "Songti SC", Georgia, serif; --ds-font-sans: "PingFang SC", "Microsoft YaHei", Inter, system-ui, sans-serif; --ds-font-mono: "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+  :root, svg { --ds-paper: #f7f6f2; --ds-paper2: #FDFDFC; --ds-ink: #1f2430; --ds-muted: #525b6c; --ds-rule: rgba(24, 24, 27, 0.12); --ds-accent: #1d3b8b; --ds-accent-tint: #e7eaf1; --ds-link: #1f5b8f; --ds-font-title: "Noto Serif SC", "Songti SC", Georgia, serif; --ds-font-sans: "PingFang SC", "Microsoft YaHei", Inter, system-ui, sans-serif; --ds-font-mono: "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
 ]]></style>
           <marker id="af-zh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#525b6c" />
           </marker>
           <marker id="af-zh-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#c44108" />
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d3b8b" />
           </marker>
           <marker id="af-zh-arrow-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f5b8f" />
@@ -24,26 +24,26 @@
         <rect x="0" y="0" width="880" height="440" fill="#f7f6f2" />
 
         <!-- Layer 1: Zones -->
-        <rect x="24" y="24" width="208" height="336" rx="4" fill="#FFFFFF" stroke="rgba(31,30,26,0.16)" stroke-width="1" stroke-dasharray="4,3" />
+        <rect x="24" y="24" width="208" height="336" rx="4" fill="#FDFDFC" stroke="rgba(24,24,27,0.16)" stroke-width="1" stroke-dasharray="4,3" />
         <text x="36" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">INPUT &amp; GUARD</text>
 
-        <rect x="280" y="24" width="320" height="336" rx="4" fill="#FFFFFF" stroke="rgba(196,65,8,0.32)" stroke-width="1" stroke-dasharray="4,3" />
-        <text x="292" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#c44108" letter-spacing="0.06em">DUAL-LAYER CHANNELS (24)</text>
+        <rect x="280" y="24" width="320" height="336" rx="4" fill="#FDFDFC" stroke="rgba(29,59,139,0.34)" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="292" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b" letter-spacing="0.06em">DUAL-LAYER CHANNELS (24)</text>
 
-        <rect x="648" y="24" width="208" height="336" rx="4" fill="#FFFFFF" stroke="rgba(31,30,26,0.16)" stroke-width="1" stroke-dasharray="4,3" />
+        <rect x="648" y="24" width="208" height="336" rx="4" fill="#FDFDFC" stroke="rgba(24,24,27,0.16)" stroke-width="1" stroke-dasharray="4,3" />
         <text x="660" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">ENVELOPE &amp; SAFETY</text>
 
         <!-- Layer 2: Connectors -->
         <!-- Input -> Router -->
         <path d="M 128 152 L 128 200" fill="none" stroke="#1f2430" stroke-width="1.5" marker-end="url(#af-zh-arrow)" />
         <!-- Router -> Layer 1 Direct (top) -->
-        <path d="M 216 232 L 248 232 Q 256 232 256 224 L 256 124 Q 256 116 264 116 L 292 116" fill="none" stroke="#c44108" stroke-width="1.5" marker-end="url(#af-zh-arrow-accent)" />
+        <path d="M 216 232 L 248 232 Q 256 232 256 224 L 256 124 Q 256 116 264 116 L 292 116" fill="none" stroke="#1d3b8b" stroke-width="1.5" marker-end="url(#af-zh-arrow-accent)" />
         <!-- Router -> Layer 2 Browser/Fallback (bottom) -->
         <path d="M 216 268 L 292 268" fill="none" stroke="#525b6c" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#af-zh-arrow)" />
         <!-- Layer 1 -> Layer 2 fallback -->
         <path d="M 440 168 L 440 208" fill="none" stroke="#525b6c" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#af-zh-arrow)" />
         <!-- Layer 1 -> Envelope -->
-        <path d="M 584 116 L 660 116" fill="none" stroke="#c44108" stroke-width="1.5" marker-end="url(#af-zh-arrow-accent)" />
+        <path d="M 584 116 L 660 116" fill="none" stroke="#1d3b8b" stroke-width="1.5" marker-end="url(#af-zh-arrow-accent)" />
         <!-- Layer 2 -> Envelope -->
         <path d="M 584 268 L 616 268 Q 624 268 624 260 L 624 148 Q 624 140 632 140 L 660 140" fill="none" stroke="#1f5b8f" stroke-width="1.5" marker-end="url(#af-zh-arrow-link)" />
         <!-- Envelope -> Output -->
@@ -54,7 +54,7 @@
         <text x="508" y="192" text-anchor="middle" font-size="11" fill="#525b6c">失败熔断自动降级</text>
 
         <rect x="604" y="96" width="44" height="16" rx="2" fill="#f7f6f2" />
-        <text x="626" y="108" text-anchor="middle" font-size="11" fill="#c44108">直连输出</text>
+        <text x="626" y="108" text-anchor="middle" font-size="11" fill="#1d3b8b">直连输出</text>
 
         <!-- Layer 4: Nodes -->
         <!-- Left Col -->
@@ -70,8 +70,8 @@
         <text x="128" y="288" text-anchor="middle" font-size="11" fill="#525b6c">严格只读 · 零密码接触</text>
 
         <!-- Center Col -->
-        <rect x="296" y="64" width="288" height="104" rx="4" fill="#f9ece6" stroke="#c44108" stroke-width="1.5" />
-        <text x="440" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#9e3305">Layer 1 · 国内免登直连与本地清洗</text>
+        <rect x="296" y="64" width="288" height="104" rx="4" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
+        <text x="440" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#1d3b8b">Layer 1 · 国内免登直连与本地清洗</text>
         <text x="440" y="112" text-anchor="middle" font-size="12" fill="#1f2430">微信单篇 · 掘金 · 知乎 · B站 · V2EX · 雪球</text>
         <text x="440" y="132" text-anchor="middle" font-size="12" fill="#1f2430">CSDN/博客园/少数派 · 语雀 · 36氪/见闻</text>
         <text x="440" y="152" text-anchor="middle" font-size="11" fill="#525b6c">Gitee · 豆瓣 · 微博 · 小宇宙 · GitHub/Reddit/X</text>
@@ -86,7 +86,7 @@
         <rect x="664" y="72" width="176" height="100" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="752" y="100" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">统一信封与状态机</text>
         <text x="752" y="120" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">ok · completeness</text>
-        <text x="752" y="138" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#c44108">BLOCKED / LOGIN 即停</text>
+        <text x="752" y="138" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">BLOCKED / LOGIN 即停</text>
         <text x="752" y="156" text-anchor="middle" font-size="11" fill="#525b6c">诚实区分全文/摘要/壳</text>
 
         <rect x="664" y="216" width="176" height="96" rx="4" fill="#FFFFFF" stroke="#1f5b8f" stroke-width="1.2" />
@@ -96,11 +96,11 @@
         <text x="752" y="302" text-anchor="middle" font-size="11" fill="#525b6c">每条附可核对来源 URL</text>
 
         <!-- Layer 5: Legend Strip -->
-        <line x1="24" y1="384" x2="856" y2="384" stroke="rgba(31,30,26,0.12)" stroke-width="1" />
-        <rect x="24" y="400" width="14" height="14" rx="2" fill="#f9ece6" stroke="#c44108" stroke-width="1.5" />
+        <line x1="24" y1="384" x2="856" y2="384" stroke="rgba(24,24,27,0.12)" stroke-width="1" />
+        <rect x="24" y="400" width="14" height="14" rx="2" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
         <text x="46" y="411" font-size="12" fill="#525b6c">零安装免登首选路径</text>
 
-        <line x1="208" y1="407" x2="236" y2="407" stroke="#c44108" stroke-width="1.5" />
+        <line x1="208" y1="407" x2="236" y2="407" stroke="#1d3b8b" stroke-width="1.5" />
         <text x="244" y="411" font-size="12" fill="#525b6c">优先直连链路</text>
 
         <line x1="360" y1="407" x2="388" y2="407" stroke="#525b6c" stroke-width="1.5" stroke-dasharray="5,4" />

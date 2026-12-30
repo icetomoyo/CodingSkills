@@ -3,3 +3,8 @@
 - **2026-12-27**: Inherited `.diagsmith/contract.json` from `.vismith/contract.json` (`doc-inline` 880x440, 4px grid, orthogonal connectors only, zero shadows, max 2 focal accents).
 - **2026-12-27**: Generated 6 bilingual editorial diagrams (`architecture`, `workflow`, `agent-fetch` in `zh` and `en`) under `docs/diagrams/` and exported 2x Retina PNG + standalone SVG assets into `docs/assets/`. All 6 passed `checks.mjs --strict` (DG-01~DG-14) and Chrome CDP `render.mjs --strict` (DV-01~DV-08) with `0 error, 0 warning`, followed by six-dimension visual inspection.
 - **2026-12-27**: Chose 2x CDP-exported PNGs as primary GitHub README embeds (while keeping standalone SVGs alongside) so CJK typography renders identically across macOS, Linux, Windows, and GitHub Mobile regardless of viewer system fonts.
+
+## 2026-12-30 — v0.9.0 Diagram Refresh (29 Skills, `archival-ink`)
+- Inherited updated `archival-ink` tokens from `.vismith/contract.json`.
+- Added self-contained `docs/diagrams/hero-zh.html` & `hero-en.html` sources and refreshed `architecture`, `workflow`, and `agent-fetch` diagrams for 29 Skills (`14 Model Primitives + 15 User Commands`, highlighting `verify`, `/interrogate`, `/deslop`).
+- Verified all 8 HTML+SVG diagrams at 0 error / 0 warning on both `checks.mjs --strict` (DG-01~DG-14) and Chrome CDP `render.mjs --strict` (DV-01~DV-08) with visual inspection of exported 2x PNGs.

@@ -9,6 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.9.0] - 2026-12-30
+
+围绕“人对齐方向 × 机实证真伪 × 审写分离去敷衍 × 极简克制不降智”完成架构融合（总计 26 → 29 个：14 model-invoked + 15 user-invoked），同步完成 6 个既有膨胀 skill 瘦身、多模型盲评验证，以及 `archival-ink` 双语视觉与文档精修。
+
+### Added
+- **verify skill**（model-invoked，14 个原语之一，17 行）：真实运行面核验与原始取证原语，拒绝以编译通过或 mock 单测替代用户可见运行面；与 `implement`、`implement-spec`、`diagnosing-bugs` 衔接
+- **/interrogate skill**（user-invoked，零常驻负载，19 行）：只读实证拷问——整合内部对抗破拆（独立全新上下文子代理尝试跑挂真实代码 + 父代理重跑复验）与外溢影响面实证（越过 grep 核验核心安全事实），分区报告已复现缺陷与未即时复现的深层风险
+- **/deslop skill**（user-invoked，零常驻负载，23 行）：审写分离的行为等价削脂清理——默认代码模式先派只读子代理按自包含 `COMMENT-AUDIT.md` 审注释/压制符，再清分支新增冗余防御、类型逃逸与调试残留并重跑测试；`--prose` 模式按 `PROSE-RULES.md` 清工程文档套话
+- **diagnosing-bugs 性能核对披露参考**：新增 `skills/diagnosing-bugs/PERF-CHECKLIST.md`（仅性能分支按需加载）
+- **Layer 1 静态卫生单测 & `verify` 多模型盲评**：新增 `benchmark/skills-hygiene.test.ts`（自动核验 29 个 skill frontmatter、目录内链接自包含、`/which-skill` 索引零漂移与安全/精简不变量）与 `benchmark/verify-primitive.eval.ts`（6 模型 56 组有效盲评全部正向：触发 12/12、零劫持 24/24、CLI 假绿拦截 10/10）
+
+### Changed
+- **现有膨胀 skill 全面瘦身（回归极简，去除规则填表负担）**：精简 `grill-me`（26→8 行）、`grill-with-docs`（24→8 行）、`implement`（41→18 行，同步上游 `#1654` 改行为前先调 `tdd` + 实证有效的 `+7 字` 超时纪律 + 收尾 `verify`）、`research`（43→12 行，去 4 格模板并纳入本仓 `git`/`PR` 历史考古）、`handoff`（48→18 行，去 7 项固定必填模板）、`human-test-guide`（49→14 行，删除强制凑 7 种测试类型的机械配额）
+- **微创增强**：`to-spec` 移除“一长串”偏置修饰；`implement-spec` Step 5 衔接 `verify`（Step 4 保持极简不动）；`diagnosing-bugs` Phase 3 增 1 句无数字阈值的隐含前提证伪引导；`retro` 补半句“新检查替代旧文档时标出可删条款”；`improve-codebase-architecture/HTML-REPORT.md` 同步上游 `#1652` 移除 Mermaid `securityLevel: "loose"`
+- **which-skill 重构**：借鉴 `ask-matt` 重构为 L0–L3 情景快选 + 高频单点导航 + 29 个 skill 权威映射表
+- **视觉体系与双语 README 换代**：`.vismith/contract.json` 与 `.diagsmith/contract.json` 升级至 `archival-ink`（印版宣石与群青），重绘并导出 8 张中英文 2x PNG/SVG 横幅与示意图（`DG-01~DG-14` & Chrome CDP `DV-01~DV-08` 全部 0 error / 0 warning）；建立 `.wordsmith/contract.json` 精修中英文 README（`aiScore` 均降至 `0/100`）
+
+---
+
 ## [0.8.0] - 2026-12-27
 
 新增 **`agent-fetch`**（24 渠道零安装国内外只读抓取引擎与 skill，总计 25 → 26 个：13 model-invoked + 13 user-invoked），并完成中英文 GitHub 主页与编辑级示意图重构。

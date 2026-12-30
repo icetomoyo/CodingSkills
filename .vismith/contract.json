@@ -18,30 +18,30 @@
   },
   "tokens": {
     "colors": {
-      "primary": "#C44108",
+      "primary": "#1D3B8B",
       "success": "#166534",
-      "danger": "#B91C1C",
+      "danger": "#991B1B",
       "neutrals": [
-        "#1F1E1A",
-        "#3B3933",
-        "#55534B",
-        "#66635A"
+        "#18181B",
+        "#323238",
+        "#52525B",
+        "#61616B"
       ],
-      "surface": "#FFFFFF",
+      "surface": "#FDFDFC",
       "text_on_primary": "#FFFFFF",
-      "surface_page": "#F8F7F3",
+      "surface_page": "#F5F5F3",
       "surface_raised": "#FFFFFF",
-      "surface_subtle": "#EFECE5",
-      "border": "rgba(31, 30, 26, 0.10)",
-      "border_soft": "rgba(31, 30, 26, 0.06)",
-      "accent": "#C44108",
+      "surface_subtle": "#EBEBE7",
+      "border": "rgba(24, 24, 27, 0.10)",
+      "border_soft": "rgba(24, 24, 27, 0.06)",
+      "accent": "#1D3B8B",
       "text_on_accent": "#FFFFFF",
-      "warning": "#92400E",
+      "warning": "#854D0E",
       "chart_series": [
-        "#C44108",
-        "#1F1E1A",
-        "#1D4ED8",
-        "#0F766E"
+        "#1D3B8B",
+        "#0F766E",
+        "#71717A",
+        "#9A3412"
       ]
     },
     "typography": {
@@ -70,12 +70,12 @@
       ]
     },
     "radius": {
-      "sm": 6,
-      "md": 8,
-      "lg": 12
+      "sm": 4,
+      "md": 6,
+      "lg": 10
     },
     "shadow": {
-      "card": "0 1px 2px rgba(31,30,26,0.05), 0 4px 12px rgba(31,30,26,0.03)"
+      "card": "0 1px 2px rgba(24,24,27,0.04)"
     }
   },
   "components": {
@@ -131,9 +131,9 @@
     "style_preferences"
   ],
   "provenance": {
-    "created": "2026-12-27",
-    "updated": "2026-12-27",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
     "decisions": ".vismith/decisions.log.md",
-    "note": "init with product-type marketing-site + palette tangerine-craft (暖石焦橘工作室)"
+    "note": "init with product-type marketing-site + palette archival-ink (印版宣石与群青)"
   }
 }

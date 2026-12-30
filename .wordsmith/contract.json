@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "project": "CodingSkills",
+  "language": "bilingual",
+  "register": "tech-doc",
+  "voice": {
+    "audience": "engineers",
+    "tone": "克制、直接、结论前置、动词精准、不煽情",
+    "firstPerson": "auto",
+    "sampleNotes": "面向开发者与开源读者的工程文档，少用营销腔与排比套话，用具体机制和实测数据说话。"
+  },
+  "protect": {
+    "glossary": [
+      "CodingSkills",
+      "agent-fetch",
+      "verify",
+      "/interrogate",
+      "/deslop",
+      "/which-skill",
+      "FEATURE_LIST.md",
+      "KNOWN_ISSUES.md",
+      "GLOSSARY.md",
+      "HANDOFF.md",
+      "CHANGELOG.md",
+      "PERF-CHECKLIST.md"
+    ],
+    "allowWords": [],
+    "banWords": []
+  },
+  "thresholds": {
+    "maxScore": 20,
+    "maxDashPer500Chars": 2.5
+  },
+  "invariants": [
+    "preserve-direct-quotes-verbatim",
+    "preserve-numbers-and-dates",
+    "preserve-code-and-urls",
+    "zero-chatbot-residue"
+  ]
+}

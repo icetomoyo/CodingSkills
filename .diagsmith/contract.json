@@ -9,13 +9,13 @@
     "id": "vismith-light",
     "tone": "light",
     "paper": "#f7f6f2",
-    "paper2": "#FFFFFF",
+    "paper2": "#FDFDFC",
     "ink": "#1f2430",
     "muted": "#525b6c",
-    "soft": "#717986",
-    "rule": "rgba(31, 30, 26, 0.10)",
-    "accent": "#c44108",
-    "accentTint": "#f9ece6",
+    "soft": "#717886",
+    "rule": "rgba(24, 24, 27, 0.10)",
+    "accent": "#1d3b8b",
+    "accentTint": "#e7eaf1",
     "link": "#1f5b8f"
   },
   "typography": {

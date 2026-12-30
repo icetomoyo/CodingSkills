@@ -34,8 +34,8 @@ argument-hint: "[feature-id | spec-path]"
    *(可选并行分支:仅当用户显式要求加速、前沿多张票无文件重叠且宿主支持隔离 worktree 时,可为每张前沿票各开一个基于集成分支的 worktree 并行跑 implementer 子代理,完成后按序合回集成分支、确认全绿再清理 worktree。)*
    完成判据:DAG 中全部票均已由独立新上下文子代理完成并提交到集成分支,设计块进度已更新。
 
-5. **全量验证与双轴代码评审。** 全部票合齐后,跑一次全量测试套件 + typecheck + lint + build;确认全绿后,调用 `code-review` 以第 3 步记录的基线为固定点做双轴评审(Standards + Spec)。
-   完成判据:全量验证全绿,且已拿到 `code-review` 双轴报告。
+5. **全量验证与双轴代码评审。** 全部票合齐后,跑一次全量测试套件 + typecheck + lint + build;若 spec 涉及用户可见运行面,调用 `verify` 原语在真实面核验;确认通过后,调用 `code-review` 以第 3 步记录的基线为固定点做双轴评审(Standards + Spec)。
+   完成判据:全量验证(含适用的真实面核验)通过,且已拿到 `code-review` 双轴报告。
 
 6. **集中修复与收尾。** 若 `code-review` 存在需修复的 finding,派**单个全新上下文的 implementer 子代理**集中修复、跑通全量验证并追加提交到集成分支。随后:
    - 若本次走 PR 交付,调用 `pr` 生成正文(可附评审摘要);

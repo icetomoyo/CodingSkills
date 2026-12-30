@@ -97,6 +97,8 @@ Phase 1 完成当循环 **tight** 且**能 red**:你能说出**一条命令**—
 
 **把排序列表给用户看再测试。** 他们常有领域知识能即时重排("我们刚部署了 #3 的改动"),或知道已排除的假设。便宜的 checkpoint,大的时间节省。用户 AFK 就按你的排序继续。
 
+若多次尝试沿同一隐含前提仍未按预测生效,先将该前提写成一句话并直接证伪,再继续下一个修复。
+
 ## Phase 4 — 探针(Instrument)
 
 每条探针必须映射到 Phase 3 的一个具体预测。**一次只改一个变量。**
@@ -109,7 +111,7 @@ Phase 1 完成当循环 **tight** 且**能 red**:你能说出**一条命令**—
 
 **给每条调试日志打唯一前缀标签**,如 `[DEBUG-a4f2]`。结尾清理变成一次 grep。无标签的日志会存活;有标签的会死。
 
-**性能分支。** 对性能回归,日志通常是错的。改用:建立基线测量(timing harness、`performance.now()`、profiler、query plan),再二分。先量后修。
+**性能分支。** 对性能回归,日志通常是错的。改用:建立基线测量(timing harness、`performance.now()`、profiler、query plan),再二分。先量后修;汇报或采信性能数字前,按需核对 [PERF-CHECKLIST.md](PERF-CHECKLIST.md)。
 
 ## Phase 5 — 修 + 回归测试(Fix + regression test)
 
