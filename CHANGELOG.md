@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **质询收口与契约解耦**：`grilling` 成为唯一零跳质询入口（默认纯对话不写盘，收敛硬决策时提议调 `adr`），上游 `to-spec` / `to-tickets` / `improve-codebase-architecture` 附极短行为微锚点；`implement`、`implement-spec`、`code-review` 解耦上游输入，直接消费 `/arena` 等已确认方案与切片；`retro` 补 `docs/adr/` 巡检
 - **自研双技能精修**：`feature-manager` 100% 保留 `FEATURE_LIST.md` 与 `docs/features/` 双层落地机制，Part B 6 节与 `to-spec` 1:1 对齐并补 `/arena` 快轨；`smart-release` 功能零删减，模板与 Monorepo 参考下沉至 `REFERENCE.md`（主 `SKILL.md` 269→51 行）
-- **deslop / code-review / retro / tdd**：`deslop` 补充内联单调用方薄包装与多余抽象层；`code-review` 汇总前对照真实 `file:line` 复核高危项；`retro` 支持确认后直接落地确定性检查并用违规样例证真；`tdd` 反模式补充宁用 `verify` 跑真实面也不写只测 mock 的浅单测
+- **deslop / code-review / retro / tdd**：`deslop` 补充内联单调用方薄包装与多余抽象层；`code-review` 汇总前对照真实 `file:line` 复核高危项，且无正式 spec 文档时自动回落到对话需求/commit 或先出 Standards 报告并在 `## Spec` 明示（不再卡起跑线反问“spec 在哪”）；`retro` 支持确认后直接落地确定性检查并用违规样例证真；`tdd` 反模式补充宁用 `verify` 跑真实面也不写只测 mock 的浅单测
 - **which-skill / README / 图示 / 卫生单测**：全量收敛至 **28 个 skill**（14 原语 + 14 命令），`benchmark/skills-hygiene.test.ts` 新增下线技能孤儿引用守门
 
 ### Removed
