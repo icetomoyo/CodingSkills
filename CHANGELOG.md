@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **/council skill**（user-invoked，零常驻负载，16 行，跨宿主自包含）：通用多视角并行深挖与交叉对抗讨论——按互补切面或对抗立场并发派发全新上下文子代理独立查证一手证据，存在分歧或高风险断言时交叉送交对立视角/复核代理做对抗质证（高度收敛时不空转），最终输出站住脚的共识、被证伪假设、需人拍板的残余分歧与下一步建议；与单路 `research` 及同题竞标 `/arena` 三者严格正交
+
+### Changed
+- **which-skill / README / 图示 / playbook.html / 卫生单测**：同步纳入 `/council`（总计 29 个 skill：14 原语 + 15 命令）
+
 ---
 
 ## [0.10.0] - 2026-12-31

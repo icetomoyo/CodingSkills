@@ -163,7 +163,7 @@ describe('CodingSkills Layer 1 static hygiene', () => {
     for (const retired of ['grill-me', 'grill-with-docs', 'domain-modeling', 'wait-what']) {
       assert.ok(!byName.has(retired), `Retired skill "${retired}" must not exist under skills/`);
     }
-    for (const concise of ['verify', 'interrogate', 'deslop', 'arena', 'adr', 'glossary', 'grilling']) {
+    for (const concise of ['verify', 'interrogate', 'deslop', 'arena', 'council', 'adr', 'glossary', 'grilling']) {
       const s = byName.get(concise);
       assert.ok(s, `Expected skill "${concise}" to exist`);
       assert.ok(s.lines <= 55, `Skill "${concise}" should stay concise <= 55 lines (got ${s.lines})`);

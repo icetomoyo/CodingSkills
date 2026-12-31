@@ -23,7 +23,8 @@ disable-model-invocation: true
 
 ## 高频单点场景
 
-- **高锁定成本核心改动或多种架构路线拿不准，想并行试做、盲评挑底座并嫁接亮点** → `/arena`（覆盖纸面接口打擂与真代码 worktree 打擂）
+- **复杂问题视角易有盲区，想多路并行深挖、交叉验证并做对抗讨论**（调研、决策、排障、风险评审皆可）→ `/council`
+- **高锁定成本核心改动或多种架构路线拿不准，想同题竞标、盲评挑底座并嫁接亮点** → `/arena`（覆盖纸面接口打擂与真代码 worktree 打擂）
 - **想确认功能真修好了、拿真实运行证据** → `verify`（自然语言自动触发）
 - **写完不太放心，想实跑抓真 Bug 或查会不会炸外围** → `/interrogate`（只读实证拷问，不改代码）
 - **觉得分支代码/文档臃肿、过度封装或 AI 味重，想削薄清理** → `/deslop`（动手削脂，行为等价；文档用 `/deslop --prose`）
@@ -35,7 +36,7 @@ disable-model-invocation: true
 - **会话太长换窗口 / 会话结束改环境** → `/handoff` · `/retro`
 - **生成人工验收清单 / 写 PR / 发版本** → `/human-test-guide` · `pr` · `/smart-release`
 
-## 权威 Skill 速查表（28 个）
+## 权威 Skill 速查表（29 个）
 
 | skill | 调用 | 一句话 |
 |---|---|---|
@@ -54,7 +55,8 @@ disable-model-invocation: true
 | agent-fetch | model | 24 渠道多平台只读抓取（国内站深度覆盖，零安装引擎） |
 | pr | model | PR 正文（Summary / Evidence / Merge Danger） |
 | writing-for-agents | model | 写与审计 agent 消费的文档 |
-| **User-invoked（14 个，人敲 `/name`，零常驻负载）** | | |
+| **User-invoked（15 个，人敲 `/name`，零常驻负载）** | | |
+| council | user | 多视角并行深挖与交叉对抗讨论（分角取证 + 互相质证 + 证据收敛） |
 | arena | user | 多候选实战打擂台（纸面接口/真代码盲评挑底座 + 手工嫁接 + 直通执行/交付） |
 | to-spec | user | 综合对话与代码理解，写入设计块 Part B（跨会话/需留档时使用） |
 | to-tickets | user | 拆成 tracer-bullet 垂直切片票与依赖 DAG |

@@ -5,17 +5,17 @@
 [简体中文](README.md) &ensp;·&ensp; **English**
 
 ![Version v0.10.0](https://img.shields.io/badge/Version-v0.10.0-1d3b8b?style=flat-square)
-![28 Skills](https://img.shields.io/badge/Skills-28%20(14%20Primitives%20%2B%2014%20Cmds)-1f2430?style=flat-square)
+![29 Skills](https://img.shields.io/badge/Skills-29%20(14%20Primitives%20%2B%2015%20Cmds)-1f2430?style=flat-square)
 ![agent-fetch 24 Channels](https://img.shields.io/badge/agent--fetch-24%20Channels%20Zero--Install-1f5b8f?style=flat-square)
 ![MIT License](https://img.shields.io/badge/License-MIT-525b6c?style=flat-square)
 
-[Interactive Playbook](docs/playbook.html) &ensp;·&ensp; [Philosophy](#why-codingskills) &ensp;·&ensp; [Architecture](#two-layer-architecture--persistent-memory) &ensp;·&ensp; [Workflow](#end-to-end-delivery--level-routing) &ensp;·&ensp; [agent-fetch](#flagship-engine-agent-fetch-24-channels) &ensp;·&ensp; [All 28 Skills](#complete-28-skill-catalog) &ensp;·&ensp; [Quick Start](#quick-start)
+[Interactive Playbook](docs/playbook.html) &ensp;·&ensp; [Philosophy](#why-codingskills) &ensp;·&ensp; [Architecture](#two-layer-architecture--persistent-memory) &ensp;·&ensp; [Workflow](#end-to-end-delivery--level-routing) &ensp;·&ensp; [agent-fetch](#flagship-engine-agent-fetch-24-channels) &ensp;·&ensp; [All 29 Skills](#complete-29-skill-catalog) &ensp;·&ensp; [Quick Start](#quick-start)
 
 </div>
 
 ---
 
-AI coding agents fail in two predictable ways: coding before alignment, or calling a task done after one mocked unit test passes. **CodingSkills** ships 28 self-contained Markdown skills that guard both ends — humans steer scope and decisions, agents prove changes on real surfaces, and living state stays in Git across sessions. For an interactive L0–L3 workflow router and methodology guide, open [docs/playbook.html](docs/playbook.html).
+AI coding agents fail in two predictable ways: coding before alignment, or calling a task done after one mocked unit test passes. **CodingSkills** ships 29 self-contained Markdown skills that guard both ends — humans steer scope and decisions, agents prove changes on real surfaces, and living state stays in Git across sessions. For an interactive L0–L3 workflow router and methodology guide, open [docs/playbook.html](docs/playbook.html).
 
 ## Why CodingSkills?
 
@@ -23,7 +23,7 @@ Stuffing rigid rulebooks into system prompts burns context and degrades reasonin
 
 | Failure Mode | How CodingSkills Addresses It |
 |---|---|
-| Prompt bloat eats the context window | **Two-layer invocation**: 14 primitives trigger via natural language; 14 workflow and specialist commands set `disable-model-invocation: true` for zero standing context cost until invoked with `/name`. |
+| Prompt bloat eats the context window | **Two-layer invocation**: 14 primitives trigger via natural language; 15 workflow and specialist commands set `disable-model-invocation: true` for zero standing context cost until invoked with `/name`. |
 | Agents build in the wrong direction | **Right-sized routing**: small fixes enter straight at `/implement`; high-lock-in competing paths run `/arena` straight into execution; multi-session work steps through `/to-spec` → `/to-tickets` → `/implement-spec`. |
 | Mocked tests pass while real behavior breaks or gathers AI slop | **Separate proof and cleanup**: a 17-line [`verify`](skills/verify/SKILL.md) primitive checks changes on real surfaces; [`/interrogate`](skills/interrogate/SKILL.md) runs read-only adversarial repros and blast-radius checks; [`/deslop`](skills/deslop/SKILL.md) strips redundant code and comments in a separate pass. |
 | Compaction drops context and agents miss Chinese primary sources | **Git trackers + zero-install fetching**: living state resides in `FEATURE_LIST.md`, `KNOWN_ISSUES.md`, `docs/adr/`, and `HANDOFF.md` (with optional `/glossary`); the stdlib Python [`agent-fetch`](skills/agent-fetch/SKILL.md) CLI reads 24 Chinese and global platforms. |
@@ -38,7 +38,7 @@ Stuffing rigid rulebooks into system prompts burns context and degrades reasonin
 
 The repository splits into three non-overlapping layers:
 
-1. **User-Invoked Commands (14)**: Explicitly called via `/name` (`/arena`, `/to-spec`, `/implement-spec`, `/interrogate`, `/deslop`, `/glossary`, `/handoff`, etc.) with zero standing context load.
+1. **User-Invoked Commands (15)**: Explicitly called via `/name` (`/council`, `/arena`, `/to-spec`, `/implement-spec`, `/interrogate`, `/deslop`, `/glossary`, `/handoff`, etc.) with zero standing context load.
 2. **Model-Invoked Primitives (14)**: `grilling`, `adr`, `tdd`, `verify`, `code-review`, `diagnosing-bugs`, `agent-fetch`, and peers recruited automatically by natural language or higher-level workflows.
 3. **Tracker Memory (Single Source of Truth)**: Design blocks, issue logs, anti-regression ADRs, cited notes, and on-demand glossaries stay inside the target repository. Every skill follows [`writing-for-agents`](skills/writing-for-agents/SKILL.md) and is checked automatically by [`benchmark/skills-hygiene.test.ts`](benchmark/skills-hygiene.test.ts).
 
@@ -50,7 +50,7 @@ The repository splits into three non-overlapping layers:
   <img src="docs/assets/workflow-en.png" alt="CodingSkills End-to-End Delivery Workflow" width="100%" />
 </p>
 
-You do not need to memorize 28 skills — **remember `/which-skill`** and describe where you are in one sentence. Work routes across four levels by certainty and blast radius:
+You do not need to memorize 29 skills — **remember `/which-skill`** and describe where you are in one sentence. Work routes across four levels by certainty and blast radius:
 
 | Situation | Recommended Path |
 |---|---|
@@ -58,6 +58,7 @@ You do not need to memorize 28 skills — **remember `/which-skill`** and descri
 | **L1 · Standard feature or hard bug** | Feature: align with `grilling` (optional `prototype`) → `/implement` for single-session work, or `feature-manager` → `/to-spec` → `/implement`. Bug: `issue-manager` → `diagnosing-bugs` → `/implement`. |
 | **L2 · Core refactor or high-lock-in change** | Run `/arena` when competing paths carry high lock-in (plan/slices feed straight into `/implement` or `/implement-spec`; code bakeoffs go straight to `code-review`); multi-session work uses `/to-spec` → `/to-tickets` → `/implement-spec` → `/interrogate` → `/deslop` → `pr` → `/smart-release` → `/retro`. |
 | **L3 · Greenfield 0→1 start** | Align boundaries with `grilling` and lock initial anti-regression choices in `adr` → build the thinnest end-to-end vertical slice → transition to L1/L2, run `/glossary` only if terms collide, and harden guardrails via `/retro`. |
+| **Multi-angle debate & cross-verification** | Run `/council` for complex decisions, incident diagnosis, risk reviews, or wide analysis (parallel perspectives + adversarial cross-check + evidence synthesis); follow with `/arena` if competing implementations need a bakeoff. |
 | **Primary-source research & git archaeology** | `agent-fetch` grabs WeChat/Zhihu/Juejin/Bilibili/GitHub originals → `research` background agent checks official docs or repo git/PR history into `docs/research/*.md`. |
 
 ---
@@ -105,7 +106,7 @@ python skills/agent-fetch/scripts/fetch.py bilibili comments BV1xx411c7mD --limi
 
 ---
 
-## Complete 28-Skill Catalog
+## Complete 29-Skill Catalog
 
 ### Model-Invoked Primitives (14 — auto-triggered by natural language)
 
@@ -126,10 +127,11 @@ python skills/agent-fetch/scripts/fetch.py bilibili comments BV1xx411c7mD --limi
 | [`pr`](skills/pr/SKILL.md) | 3-part PR body (Summary visual + Evidence before/after + Merge Danger) | [`EXAMPLES.md`](skills/pr/EXAMPLES.md) |
 | [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | Methodology for writing & auditing agent-consumed docs and skills | [`SKILL-MECHANICS.md`](skills/writing-for-agents/SKILL-MECHANICS.md) |
 
-### User-Invoked Commands (14 — triggered via `/name`, zero standing context cost)
+### User-Invoked Commands (15 — triggered via `/name`, zero standing context cost)
 
 | Skill | Purpose |
 |---|---|
+| [`/council`](skills/council/SKILL.md) | Parallel multi-perspective deep dive & adversarial cross-examination grounded in primary evidence |
 | [`/arena`](skills/arena/SKILL.md) | Parallel candidate bakeoff for high-lock-in designs or code (blind pick + graft + direct handoff) |
 | [`/to-spec`](skills/to-spec/SKILL.md) | Synthesize grilling & research outputs into Design Block Part B specs (for multi-session work) |
 | [`/to-tickets`](skills/to-tickets/SKILL.md) | Slice specs into vertical tracer-bullet tickets with an explicit DAG |
@@ -177,7 +179,7 @@ python skills/agent-fetch/scripts/fetch.py github search Agent-Reach --limit 3 -
 
 ```text
 CodingSkills/
-├── skills/                   # 28 self-contained skills (incl. zero-dep agent-fetch engine)
+├── skills/                   # 29 self-contained skills (incl. zero-dep agent-fetch engine)
 ├── docs/
 │   ├── playbook.html         # Offline interactive methodology & workflow playbook
 │   ├── assets/               # Hero banners & Diagsmith-exported 2x PNG/SVG diagrams

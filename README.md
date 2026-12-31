@@ -5,17 +5,17 @@
 **简体中文** &ensp;·&ensp; [English](README.en.md)
 
 ![Version v0.10.0](https://img.shields.io/badge/Version-v0.10.0-1d3b8b?style=flat-square)
-![28 Skills](https://img.shields.io/badge/Skills-28%20(14%20Primitives%20%2B%2014%20Cmds)-1f2430?style=flat-square)
+![29 Skills](https://img.shields.io/badge/Skills-29%20(14%20Primitives%20%2B%2015%20Cmds)-1f2430?style=flat-square)
 ![agent-fetch 24 Channels](https://img.shields.io/badge/agent--fetch-24%20Channels%20Zero--Install-1f5b8f?style=flat-square)
 ![MIT License](https://img.shields.io/badge/License-MIT-525b6c?style=flat-square)
 
-[交互式最佳实践手册](docs/playbook.html) &ensp;·&ensp; [设计理念](#为什么是-codingskills) &ensp;·&ensp; [架构与记忆](#双层架构与持久化记忆) &ensp;·&ensp; [工作流与级别路由](#端到端交付与处境路由) &ensp;·&ensp; [agent-fetch](#特色引擎agent-fetch24-渠道国内外只读抓取) &ensp;·&ensp; [28 个 Skill 清单](#28-个-skill-全景清单) &ensp;·&ensp; [快速安装](#快速开始)
+[交互式最佳实践手册](docs/playbook.html) &ensp;·&ensp; [设计理念](#为什么是-codingskills) &ensp;·&ensp; [架构与记忆](#双层架构与持久化记忆) &ensp;·&ensp; [工作流与级别路由](#端到端交付与处境路由) &ensp;·&ensp; [agent-fetch](#特色引擎agent-fetch24-渠道国内外只读抓取) &ensp;·&ensp; [29 个 Skill 清单](#29-个-skill-全景清单) &ensp;·&ensp; [快速安装](#快速开始)
 
 </div>
 
 ---
 
-AI 编程代理写代码常见的翻车方式只有两种：没对齐方向就埋头乱写，或者跑了个 mock 单测就宣称“修好了”。**CodingSkills** 用 28 个自包含 Markdown Skill 管住这两头——方向与边界由人拍板，运行真伪靠机器举证，状态留在 Git 仓库里跨会话续接。想交互式体验方法论与 L0–L3 风险路由器，可直接打开离线版 [最佳实践手册](docs/playbook.html)。
+AI 编程代理写代码常见的翻车方式只有两种：没对齐方向就埋头乱写，或者跑了个 mock 单测就宣称“修好了”。**CodingSkills** 用 29 个自包含 Markdown Skill 管住这两头——方向与边界由人拍板，运行真伪靠机器举证，状态留在 Git 仓库里跨会话续接。想交互式体验方法论与 L0–L3 风险路由器，可直接打开离线版 [最佳实践手册](docs/playbook.html)。
 
 ## 为什么是 CodingSkills？
 
@@ -23,7 +23,7 @@ AI 编程代理写代码常见的翻车方式只有两种：没对齐方向就�
 
 | 常见痛点 | CodingSkills 的做法 |
 |---|---|
-| 提示词过长，每轮对话白烧上下文 | **调用二分**：14 个高频原语由自然语言触发；14 个流程与专项命令设 `disable-model-invocation: true`，平时零上下文成本，人敲 `/name` 才加载。 |
+| 提示词过长，每轮对话白烧上下文 | **调用二分**：14 个高频原语由自然语言触发；15 个流程与专项命令设 `disable-model-invocation: true`，平时零上下文成本，人敲 `/name` 才加载。 |
 | 代理埋头写完，返工才发现跑偏 | **按处境分流**：小改动直走 `/implement`；高锁定成本多路线先跑 `/arena` 并直通执行；跨多会话工程再走 `/to-spec` → `/to-tickets` → `/implement-spec`。 |
 | 单测绿了，实际运行却坏着或带一堆 AI 敷衍味 | **实证与削脂分离**：17 行 [`verify`](skills/verify/SKILL.md) 原语在真实运行面取证；高风险交付前用只读 [`/interrogate`](skills/interrogate/SKILL.md) 实跑破拆并查外溢影响，用 [`/deslop`](skills/deslop/SKILL.md) 审写分离削薄冗余代码与废话注释。 |
 | 长会话压缩丢记忆，国内一手资料抓不到 | **仓库级持久化 + 零安装抓取**：状态存在 `FEATURE_LIST.md`、`KNOWN_ISSUES.md`、`docs/adr/` 与 `HANDOFF.md`（按需用 `/glossary` 管 `GLOSSARY.md`）；内置纯 Python 标准库 [`agent-fetch`](skills/agent-fetch/SKILL.md) 覆盖 24 个国内外高频站点。 |
@@ -38,7 +38,7 @@ AI 编程代理写代码常见的翻车方式只有两种：没对齐方向就�
 
 整套 Skill 分为三层，彼此职责不交叉：
 
-1. **User-Invoked（14 个命令）**：人敲 `/arena`、`/to-spec`、`/implement-spec`、`/interrogate`、`/deslop`、`/glossary`、`/handoff` 等触发，平时不占任何对话 token。
+1. **User-Invoked（15 个命令）**：人敲 `/council`、`/arena`、`/to-spec`、`/implement-spec`、`/interrogate`、`/deslop`、`/glossary`、`/handoff` 等触发，平时不占任何对话 token。
 2. **Model Primitives（14 个原语）**：`grilling`、`adr`、`tdd`、`verify`、`code-review`、`diagnosing-bugs`、`agent-fetch` 等由自然语言或上层命令自动调起。
 3. **Tracker Memory（单一事实源）**：需求设计块、缺陷清单、防误改 ADR、调研笔记与按需词汇表全部留在 Git 仓库里，所有 Skill 均按 [`writing-for-agents`](skills/writing-for-agents/SKILL.md) 压短去重，并由 [`benchmark/skills-hygiene.test.ts`](benchmark/skills-hygiene.test.ts) 自动守门。
 
@@ -50,7 +50,7 @@ AI 编程代理写代码常见的翻车方式只有两种：没对齐方向就�
   <img src="docs/assets/workflow-zh.png" alt="CodingSkills 端到端工程交付与实证链路图" width="100%" />
 </p>
 
-平时不需要背下 28 个名字——**只需记住 `/which-skill`**，把你此刻的处境一句话丢给它。按改动确定性与风险面，常见路径分成四档：
+平时不需要背下 29 个名字——**只需记住 `/which-skill`**，把你此刻的处境一句话丢给它。按改动确定性与风险面，常见路径分成四档：
 
 | 处境 | 推荐路径 |
 |---|---|
@@ -58,6 +58,7 @@ AI 编程代理写代码常见的翻车方式只有两种：没对齐方向就�
 | **L1 · 常规功能 / 疑难 Bug** | 功能先 `grilling` 对齐（按需 `prototype`），单会话直走 `/implement`，需留档再走 `feature-manager` → `/to-spec` → `/implement`；硬 Bug 走 `issue-manager` → `diagnosing-bugs` → `/implement` |
 | **L2 · 核心模块重构 / 多路线高风险改动** | 多路线难定夺先跑 `/arena`（方案/切片直接进 `/implement` 或 `/implement-spec`，真代码打擂验真后直通 `code-review`）；跨多会话大工程走 `/to-spec` → `/to-tickets` → `/implement-spec` → 按需 `/interrogate` → `/deslop` → `pr` → `/smart-release` → `/retro` |
 | **L3 · 0→1 新项目启航** | `grilling` 对齐边界并用 `adr` 锁首批防误改决策 → 先跑通最窄端到端垂直骨架 → 随迭代转 L1/L2，遇命名打架按需跑 `/glossary` 并用 `/retro` 沉淀确定性护栏 |
+| **复杂分析 / 对抗讨论** | 跨模块决策、疑难排障、风险评审或广度调研易有单线程盲区时跑 `/council`（多视角并行深挖 + 交叉对抗质证 + 证据收敛），需多套完整实现再接 `/arena` |
 | **一手资料调研 / 查历史动因** | `agent-fetch` 抓取微信/知乎/掘金/B站/GitHub 原文 → `research` 后台子代理查官方文档或本仓 `git`/`PR` 历史产出 `docs/research/*.md` |
 
 ---
@@ -105,7 +106,7 @@ python skills/agent-fetch/scripts/fetch.py bilibili comments BV1xx411c7mD --limi
 
 ---
 
-## 28 个 Skill 全景清单
+## 29 个 Skill 全景清单
 
 ### Model-Invoked 原语（14 个，自然语言自动触发）
 
@@ -126,10 +127,11 @@ python skills/agent-fetch/scripts/fetch.py bilibili comments BV1xx411c7mD --limi
 | [`pr`](skills/pr/SKILL.md) | 三段式 PR 正文（Summary 可视化 + Evidence + Merge Danger） | [`EXAMPLES.md`](skills/pr/EXAMPLES.md) |
 | [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | 撰写与审计 Agent 文档的方法论（完成判据 / 锚词 / 反蔓生） | [`SKILL-MECHANICS.md`](skills/writing-for-agents/SKILL-MECHANICS.md) |
 
-### User-Invoked 命令（14 个，人敲 `/name` 触发，零常驻负载）
+### User-Invoked 命令（15 个，人敲 `/name` 触发，零常驻负载）
 
 | Skill | 一句话定位 |
 |---|---|
+| [`/council`](skills/council/SKILL.md) | 多视角并行深挖与交叉对抗讨论（分角取证 + 互相质证纠偏 + 基于一手证据收敛共识与分歧） |
 | [`/arena`](skills/arena/SKILL.md) | 多候选实战打擂台（纸面接口/真代码盲评挑底座 + 手工嫁接 + 直通执行/交付） |
 | [`/to-spec`](skills/to-spec/SKILL.md) | 综合质询与调研结果，写入设计块 Part B（跨会话/需留档时使用） |
 | [`/to-tickets`](skills/to-tickets/SKILL.md) | 将规格拆解为 Tracer-Bullet 垂直切片票与依赖 DAG |
@@ -177,7 +179,7 @@ python skills/agent-fetch/scripts/fetch.py juejin hot --limit 5 --format md
 
 ```text
 CodingSkills/
-├── skills/                   # 28 个自包含 skill（含 agent-fetch 零依赖引擎）
+├── skills/                   # 29 个自包含 skill（含 agent-fetch 零依赖引擎）
 ├── docs/
 │   ├── playbook.html         # 离线交互式最佳实践手册（Vismith warm-studio）
 │   ├── assets/               # README 横幅与 Diagsmith 导出的 2x PNG/SVG 示意图
