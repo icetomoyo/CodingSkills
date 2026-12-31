@@ -52,6 +52,7 @@ argument-hint: "[session-ref]"
 - `docs/KNOWN_ISSUES.md`:会话里踩到的坑是否已登记;没登记的坑下次会话还要再栽一次,那是**信息获取**或**导航**候选。
 - `docs/features/v{VERSION}.md` 设计块:Part A / Part B 是否还描述真实接口,还是已和实现漂移。
 - `.agent/handoff/HANDOFF.md`:上次交接的"下一步 / 避坑墓碑"这次是否真被用上;完全没读到它,是**导航**候选。
+- `docs/adr/`:会话中是否因隐性防线缺失导致 AI 误改；若有，提议用 `adr` 补 1 条短 ADR（配代码行内指针）。
 - `AGENTS.md` / `CLAUDE.md`:是否在膨胀;有没有该下沉到 `CODING_STANDARDS.md`、docs 或 skill 的内容。
 
 ## 完成判据
@@ -64,6 +65,7 @@ argument-hint: "[session-ref]"
 ## 与其他 skill 的关系
 
 - `writing-for-agents`:第 1 步调用,取 steering 文件写作规范。
+- `adr`:复盘发现防误改背景缺失时,提议用其补记短 ADR。
 - `issue-manager`:候选里属于缺陷的(该修而非该改环境的),交给它登记进 `KNOWN_ISSUES.md`。
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) — retro skill.

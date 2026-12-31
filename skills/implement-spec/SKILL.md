@@ -1,13 +1,13 @@
 ---
 name: implement-spec
-description: 按 spec 与票图 DAG 编排整份需求的实现:每张票派全新上下文子代理跑 tdd 并提交,全票完成后统一 code-review 与修复。
+description: 按已确认的多切片方案、spec 或票图 DAG 编排构建:每片/票派全新上下文子代理跑 tdd 并提交,全量完成后统一 code-review 与修复。
 disable-model-invocation: true
-argument-hint: "[feature-id | spec-path]"
+argument-hint: "[plan-path | feature-id | spec-path]"
 ---
 
-# Implement Spec(多票 DAG 编排构建)
+# Implement Spec(多票/多切片 DAG 编排构建)
 
-消费 `/to-spec` 与 `/to-tickets` 产出的 spec 和追踪弹票图(DAG),由主会话担任轻量**编排器**,把每张票交给**独立全新上下文窗口的 implementer 子代理**执行,避免长链路多票构建导致上下文膨胀腐烂。
+消费 `/to-spec` + `/to-tickets` 产出的设计块，或任意已确认的带分期切片方案（如 `/arena` 合成计划），由主会话担任轻量**编排器**，把每张票/每个切片交给**独立全新上下文窗口的 implementer 子代理**执行，避免长链路构建导致上下文膨胀腐烂。
 
 ## 核心纪律
 
@@ -18,8 +18,8 @@ argument-hint: "[feature-id | spec-path]"
 
 ## 流程
 
-1. **读 spec 与票图。** 定位对应 feature 设计块(Part B spec 与实现步骤 DAG,格式见 `feature-manager/DESIGN-BLOCK-FORMAT.md`)或用户指定的 spec/票路径,梳理出阻塞边与初始前沿票,向用户简要报出票数、前沿顺序及执行分支。
-   完成判据:spec、全量票与阻塞 DAG 已解析清晰,并向用户确认开工范围。
+1. **读方案/spec 与票图。** 定位对应 feature 设计块(Part B spec 与实现步骤 DAG,格式见 `feature-manager/DESIGN-BLOCK-FORMAT.md`)或用户指定的已确认方案/切片路径(如 `/arena` 产出),梳理出切片/阻塞边与初始前沿,向用户简要报出数量、前沿顺序及执行分支。
+   完成判据:方案/spec、全量票或切片与依赖顺序已解析清晰,并向用户确认开工范围。
 
 2. **前置探索(可选)。** 若多张票共用陌生的代码区域或外部文档,先派一个全新上下文的探索子代理做一次只读摸底,把精炼的发现笔记写到临时/scratch 路径供后续子代理按指针读取,省去每票重复探索。
    完成判据:无需探索,或探索笔记路径已产出。

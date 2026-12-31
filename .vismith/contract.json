@@ -2,51 +2,58 @@
   "version": 1,
   "meta": {
     "product_type": "marketing-site",
-    "audience": "",
-    "scenarios": []
+    "audience": "使用 AI 编程代理（Claude Code / Codex / Cursor / Antigravity 等）的软件工程师与研发团队",
+    "scenarios": [
+      "30 秒看懂 CodingSkills 核心工程方法论与四条铁律",
+      "按任务复杂度（L0–L3）实时定位最短不翻车工作流与命令组合",
+      "按需检索 30 个自包含技能的调用方式与实战组合拳"
+    ]
   },
   "brand": {
-    "personality": [],
-    "references": []
+    "personality": ["克制", "实证", "工程严谨"],
+    "references": ["CodingSkills 30-skill 架构", "建筑总平面图纸"]
   },
   "style": {
-    "direction": "",
+    "direction": "Product：让 AI 编程工程团队在 30 秒内看懂 CodingSkills 核心方法论，并按 L0–L3 风险档位直接拿到最短不翻车工作流。\nCharacter：严谨 = 1px 建筑制图分栏线；克制 = 温润浅石纸面(#F7F6F3)配单信号深松绿(#0F5C4D)；实证 = 带真实盲评刻度与可复制命令序列的图纸面板。\nWorld：建筑总平面图与工程验收规范栏——浅石底、纯白图幅、炭灰标尺线与深松绿定位焦点，明确划清人拍板与机举证的边界。\nMoments：1) 首屏双轨分水岭总图与 L0–L3 实时风险路由器；2) 7 模型盲评对照刻度与先 interrogate 后 deslop 审写分离解剖。\nSignature：首屏可交互的 L0–L3 风险分轨制图台，点击处境即重绘人/机职责轨道与起手命令。",
     "do_not": [
       "玻璃拟态",
-      "大面积渐变"
+      "大面积渐变",
+      "卡片套卡片",
+      "左侧粗彩条",
+      "等宽字体用于导航与按钮"
     ]
   },
   "tokens": {
     "colors": {
-      "primary": "#1D3B8B",
+      "primary": "#0F5C4D",
       "success": "#166534",
-      "danger": "#991B1B",
+      "danger": "#B91C1C",
       "neutrals": [
-        "#18181B",
-        "#323238",
-        "#52525B",
-        "#61616B"
+        "#262522",
+        "#3F3D38",
+        "#57534E",
+        "#65605A"
       ],
-      "surface": "#FDFDFC",
+      "surface": "#FFFFFF",
       "text_on_primary": "#FFFFFF",
-      "surface_page": "#F5F5F3",
+      "surface_page": "#F7F6F3",
       "surface_raised": "#FFFFFF",
-      "surface_subtle": "#EBEBE7",
-      "border": "rgba(24, 24, 27, 0.10)",
-      "border_soft": "rgba(24, 24, 27, 0.06)",
-      "accent": "#1D3B8B",
+      "surface_subtle": "#EFECE6",
+      "border": "rgba(38, 37, 34, 0.09)",
+      "border_soft": "rgba(38, 37, 34, 0.05)",
+      "accent": "#0F5C4D",
       "text_on_accent": "#FFFFFF",
-      "warning": "#854D0E",
+      "warning": "#92400E",
       "chart_series": [
-        "#1D3B8B",
-        "#0F766E",
-        "#71717A",
-        "#9A3412"
+        "#0F5C4D",
+        "#262522",
+        "#1D4ED8",
+        "#78716C"
       ]
     },
     "typography": {
-      "body": "Inter, system-ui, sans-serif",
-      "display": "",
+      "body": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", system-ui, sans-serif",
+      "display": "\"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
       "mono": "\"Cascadia Mono\", \"SFMono-Regular\", Menlo, Consolas, monospace",
       "scale": [
         12,
@@ -54,7 +61,7 @@
         16,
         20,
         24,
-        32
+        36
       ]
     },
     "spacing": {
@@ -64,18 +71,21 @@
         8,
         12,
         16,
+        20,
         24,
         32,
-        48
+        48,
+        64,
+        72
       ]
     },
     "radius": {
-      "sm": 4,
-      "md": 6,
-      "lg": 10
+      "sm": 6,
+      "md": 8,
+      "lg": 12
     },
     "shadow": {
-      "card": "0 1px 2px rgba(24,24,27,0.04)"
+      "card": "0 1px 2px rgba(38,37,34,0.04), 0 4px 10px rgba(38,37,34,0.03)"
     }
   },
   "components": {
@@ -113,7 +123,12 @@
     {
       "id": "INV-001",
       "type": "functional",
-      "description": "示例：顶部全局搜索必须保留且可键盘访问（按项目实际改写）"
+      "description": "首屏 L0–L3 风险路由器必须支持键盘与点击切换，且所有技能数与 benchmark 实证数字与仓库真实状态一致"
+    },
+    {
+      "id": "INV-002",
+      "type": "behavior",
+      "description": "docs/playbook.html 必须单文件零外链离线可用，不引入远程字体或 CDN 脚本"
     }
   ],
   "constraints": {
@@ -131,9 +146,9 @@
     "style_preferences"
   ],
   "provenance": {
-    "created": "2026-12-30",
-    "updated": "2026-12-30",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
     "decisions": ".vismith/decisions.log.md",
-    "note": "init with product-type marketing-site + palette archival-ink (印版宣石与群青)"
+    "note": "init with product-type marketing-site + palette warm-studio (温润浅石工作区)"
   }
 }

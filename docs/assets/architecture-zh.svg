@@ -4,7 +4,7 @@
            role="img"
            aria-labelledby="arch-zh-title arch-zh-desc">
         <title id="arch-zh-title">CodingSkills 双层调用架构与持久化状态图</title>
-        <desc id="arch-zh-desc">展示 16 个零常驻负载的用户调用命令、14 个自动触发的模型原语核心层以及仓库本地 Markdown 持久化记忆之间的调用与读写关系。</desc>
+        <desc id="arch-zh-desc">展示 14 个零常驻负载的用户调用命令、14 个自动触发的模型原语核心层以及仓库本地 Markdown 持久化记忆之间的调用与读写关系。</desc>
         <defs>
 <style><![CDATA[
   :root, svg { --ds-paper: #f7f6f2; --ds-paper2: #FDFDFC; --ds-ink: #1f2430; --ds-muted: #525b6c; --ds-rule: rgba(24, 24, 27, 0.12); --ds-accent: #1d3b8b; --ds-accent-tint: #e7eaf1; --ds-link: #1f5b8f; --ds-font-title: "Noto Serif SC", "Songti SC", Georgia, serif; --ds-font-sans: "PingFang SC", "Microsoft YaHei", Inter, system-ui, sans-serif; --ds-font-mono: "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
@@ -25,7 +25,7 @@
 
         <!-- Layer 1: Zones -->
         <rect x="24" y="24" width="232" height="336" rx="4" fill="#FDFDFC" stroke="rgba(24,24,27,0.16)" stroke-width="1" stroke-dasharray="4,3" />
-        <text x="36" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">01 · USER-INVOKED (16)</text>
+        <text x="36" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">01 · USER-INVOKED (14)</text>
 
         <rect x="312" y="24" width="256" height="336" rx="4" fill="#FDFDFC" stroke="rgba(29,59,139,0.34)" stroke-width="1" stroke-dasharray="4,3" />
         <text x="324" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b" letter-spacing="0.06em">02 · MODEL PRIMITIVES (14)</text>
@@ -71,7 +71,7 @@
 
         <rect x="40" y="256" width="200" height="76" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="140" y="284" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">导航、交接与复盘</text>
-        <text x="140" y="304" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/which-skill · /grill-me</text>
+        <text x="140" y="304" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/which-skill · /glossary</text>
         <text x="140" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/handoff · /retro · /release</text>
 
         <!-- Col 2: Model-Invoked Primitives (Focal 2) -->
@@ -83,7 +83,7 @@
         <rect x="328" y="160" width="224" height="80" rx="4" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
         <text x="440" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#1d3b8b">抓取、调研与设计原语</text>
         <text x="440" y="206" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">agent-fetch (24 渠道零安装)</text>
-        <text x="440" y="224" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">research · design · domain</text>
+        <text x="440" y="224" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">research · design · adr</text>
 
         <rect x="328" y="256" width="224" height="76" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="440" y="284" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">生命周期与元工具</text>
@@ -97,7 +97,7 @@
 
         <rect x="640" y="160" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="740" y="192" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">知识与领域资产</text>
-        <text x="740" y="212" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">docs/research/ · GLOSSARY.md</text>
+        <text x="740" y="212" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">docs/research/ · docs/adr/</text>
 
         <rect x="640" y="256" width="200" height="76" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="740" y="284" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">缺陷、交接与发布</text>

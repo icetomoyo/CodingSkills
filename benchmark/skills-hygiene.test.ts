@@ -160,14 +160,31 @@ describe('CodingSkills Layer 1 static hygiene', () => {
     );
 
     const byName = new Map(skills.map((s) => [s.dirName, s]));
-    for (const thin of ['grill-me', 'grill-with-docs']) {
-      const s = byName.get(thin);
-      assert.ok(s && s.lines <= 15, `Thin wrapper "${thin}" should stay <= 15 lines (got ${s?.lines})`);
+    for (const retired of ['grill-me', 'grill-with-docs', 'domain-modeling', 'wait-what']) {
+      assert.ok(!byName.has(retired), `Retired skill "${retired}" must not exist under skills/`);
     }
-    for (const added of ['verify', 'interrogate', 'deslop', 'arena']) {
-      const s = byName.get(added);
-      assert.ok(s, `Expected new skill "${added}" to exist`);
-      assert.ok(s.lines <= 55, `New skill "${added}" should stay concise <= 55 lines (got ${s.lines})`);
+    for (const concise of ['verify', 'interrogate', 'deslop', 'arena', 'adr', 'glossary', 'grilling']) {
+      const s = byName.get(concise);
+      assert.ok(s, `Expected skill "${concise}" to exist`);
+      assert.ok(s.lines <= 55, `Skill "${concise}" should stay concise <= 55 lines (got ${s.lines})`);
+    }
+    const smartRelease = byName.get('smart-release');
+    assert.ok(smartRelease && smartRelease.lines <= 75, `smart-release SKILL.md should stay slim <= 75 lines (got ${smartRelease?.lines})`);
+
+    // Ensure no orphan references to retired skills or DESIGN-IT-TWICE.md remain inside skills/
+    const orphanRe = /\b(grill-me|grill-with-docs|domain-modeling|wait-what)\b|DESIGN-IT-TWICE\.md/;
+    const mdFiles: string[] = [];
+    (function walk(dir: string) {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.name.endsWith('.md')) mdFiles.push(full);
+      }
+    })(SKILLS_DIR);
+    for (const file of mdFiles) {
+      const text = fs.readFileSync(file, 'utf8').replace(/^>\s*Adapted from .*$/gm, '');
+      const hit = text.match(orphanRe);
+      assert.ok(!hit, `Orphan reference "${hit?.[0]}" in ${path.relative(REPO_ROOT, file)}`);
     }
   });
 });

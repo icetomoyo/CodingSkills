@@ -1,11 +1,11 @@
 ---
 name: implement
-description: 按 spec、tickets 或 issue 构建实现，测试先行、真实运行面核验，提交后双轴 code-review 并追加修复提交。
+description: 按已确认的计划/切片、spec、tickets 或 issue 构建实现，测试先行、真实运行面核验，提交后双轴 code-review 并追加修复提交。
 disable-model-invocation: true
-argument-hint: "[ticket-ref | feature-id]"
+argument-hint: "[plan | ticket-ref | feature-id]"
 ---
 
-按用户指定的 spec、tickets 或 issue（来自 feature 设计块 Part B 或 issue 详情）构建代码。
+按用户指定的已确认计划/切片（来自当前对话、`/arena` 合成方案、feature 设计块 Part B 或 issue 详情）构建代码。
 
 用户传入票引用时，先抓取该票及其关联 spec（若有）并报出标题再开始；引用有歧义就问。
 

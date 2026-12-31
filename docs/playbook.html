@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodingSkills 最佳实践方法论与交互式工作流手册</title>
+<style>
+  :root {
+    --surface-page: #F7F6F3;
+    --surface-main: #FFFFFF;
+    --surface-subtle: #EFECE6;
+    --ink-strong: #262522;
+    --ink-body: #3F3D38;
+    --ink-muted: #57534E;
+    --border-hairline: rgba(38, 37, 34, 0.11);
+    --border-soft: rgba(38, 37, 34, 0.06);
+    --border-control: #78736A;
+    --accent: #0F5C4D;
+    --accent-hover: #0B463B;
+    --accent-tint: #E4EFEA;
+    --accent-ink: #0B463B;
+    --text-on-accent: #FFFFFF;
+    --human-tint: #F3EFE4;
+    --human-ink: #5B4316;
+    --human-dot: #8B6520;
+    --machine-tint: #E4EFEA;
+    --machine-ink: #0B463B;
+    --warn-ink: #92400E;
+    --danger-ink: #991B1B;
+    --header-glass: rgba(247, 246, 243, 0.94);
+    --shadow-sheet: 0 1px 2px rgba(38, 37, 34, 0.04), 0 4px 12px rgba(38, 37, 34, 0.03);
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    --font-mono: "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--surface-page);
+    color: var(--ink-strong);
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-body);
+    background: var(--surface-page);
+    line-break: strict;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--accent-tint);
+    color: var(--accent-ink);
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  code, .cmd {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* 顶部导航栏 */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--header-glass);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    text-decoration: none;
+    color: var(--ink-strong);
+    font-weight: 600;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-tag {
+    color: var(--ink-muted);
+    font-weight: 400;
+    font-size: 14px;
+    padding-left: 12px;
+    border-left: 1px solid var(--border-hairline);
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .site-nav a {
+    color: var(--ink-body);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 12px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-sm);
+    transition: background-color 140ms ease, color 140ms ease;
+    white-space: nowrap;
+  }
+
+  .site-nav a:hover {
+    background: var(--surface-subtle);
+    color: var(--ink-strong);
+  }
+
+  /* 主容器 */
+  .page-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* 首屏：建筑总平面非对称双栏 + 实时风险路由器 */
+  .hero {
+    padding: 48px 0 64px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .hero-copy {
+    padding-top: 4px;
+  }
+
+  .hero-title {
+    margin: 0 0 16px;
+    font-size: 36px;
+    line-height: 1.22;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink-strong);
+    text-wrap: balance;
+  }
+
+  .hero-lead {
+    margin: 0 0 24px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink-body);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--text-on-accent);
+    border: 1px solid var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-secondary {
+    background: var(--surface-main);
+    color: var(--ink-strong);
+    border: 1px solid var(--border-control);
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface-subtle);
+  }
+
+  /* 实证刻度带（无盒卡，1px 淡线分栏） */
+  .evidence-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--border-hairline);
+    padding-top: 20px;
+    gap: 16px;
+  }
+
+  .metric-cell {
+    padding-right: 12px;
+    border-right: 1px solid var(--border-soft);
+  }
+
+  .metric-cell:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .metric-val {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink-strong);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 4px;
+  }
+
+  .metric-label {
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  /* 签名交互组件：建筑总图 L0-L3 风险分轨制图台 */
+  .blueprint-sheet {
+    background: var(--surface-main);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sheet);
+    padding: 20px 24px;
+  }
+
+  .sheet-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .sheet-heading {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .legend-inline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .dot-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .dot-human { background: var(--human-dot); }
+  .dot-machine { background: var(--accent); }
+  .dot-gate { background: var(--ink-muted); }
+
+  .level-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .level-tab {
+    appearance: none;
+    background: var(--surface-page);
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    min-height: 44px;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    color: var(--ink-body);
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .level-tab:hover {
+    background: var(--surface-subtle);
+    color: var(--ink-strong);
+  }
+
+  .level-tab[aria-selected="true"] {
+    background: var(--accent-tint);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .level-code {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .level-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-top: 4px;
+  }
+
+  .route-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+  }
+
+  .route-when {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-strong);
+    font-weight: 500;
+  }
+
+  .route-cost {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* 建筑标尺式横排轨道列表：零孤儿行、无盒中盒、命令不断行 */
+  .track-well {
+    background: var(--surface-page);
+    border-radius: var(--radius-md);
+    padding: 4px 16px;
+    margin-bottom: 12px;
+  }
+
+  .track-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .track-step {
+    display: grid;
+    grid-template-columns: 76px minmax(156px, 210px) minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 8px 0;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .track-step:first-child {
+    border-top: none;
+  }
+
+  .step-owner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .owner-human {
+    background: var(--human-tint);
+    color: var(--human-ink);
+  }
+
+  .owner-machine {
+    background: var(--machine-tint);
+    color: var(--machine-ink);
+  }
+
+  .owner-gate {
+    background: var(--surface-subtle);
+    color: var(--ink-strong);
+  }
+
+  .step-skill {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-strong);
+    word-break: break-word;
+  }
+
+  .step-note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-body);
+  }
+
+  .route-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .cmd-preview {
+    flex: 1 1 280px;
+    margin: 0;
+    font-size: 12px;
+    color: var(--ink-body);
+  }
+
+  .cmd-preview code {
+    color: var(--accent-ink);
+    background: var(--surface-subtle);
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+
+  .btn-copy {
+    appearance: none;
+    background: var(--surface-main);
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-sm);
+    color: var(--ink-strong);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 44px;
+    padding: 0 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .btn-copy:hover {
+    background: var(--surface-subtle);
+  }
+
+  .route-guard {
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  .route-guard strong {
+    color: var(--ink-strong);
+    font-weight: 600;
+  }
+
+  /* 通用章节节奏 */
+  .section {
+    padding: 72px 0 0;
+  }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px;
+    align-items: end;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-hairline);
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink-strong);
+    text-wrap: balance;
+  }
+
+  .section-desc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+
+  /* 四大工程铁律：2x2 印刷分栏栅格，1px 淡线无套盒 */
+  .laws-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: var(--surface-main);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sheet);
+  }
+
+  .law-item {
+    padding: 24px;
+    border-bottom: 1px solid var(--border-soft);
+    border-right: 1px solid var(--border-soft);
+  }
+
+  .law-item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .law-item:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+
+  .law-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent-ink);
+    margin-bottom: 8px;
+  }
+
+  .law-item h3 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .law-item p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-body);
+  }
+
+  .law-proof {
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .law-proof strong {
+    color: var(--ink-strong);
+    font-weight: 600;
+  }
+
+  /* 实证解剖图：SVG + 双轨对照 */
+  .anatomy-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .panel-sheet {
+    background: var(--surface-main);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sheet);
+    padding: 24px;
+  }
+
+  .panel-title {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .panel-sub {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+
+  .diagram-svg-wrap {
+    background: var(--surface-page);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    overflow-x: auto;
+  }
+
+  .diagram-svg-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .bench-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .bench-row {
+    padding: 12px 0;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .bench-row:first-child {
+    border-top: none;
+    padding-top: 4px;
+  }
+
+  .bench-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .bench-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .bench-stat {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .bench-bar-track {
+    height: 6px;
+    background: var(--surface-subtle);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .bench-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+  }
+
+  .bench-bar-warn {
+    background: var(--human-dot);
+  }
+
+  .bench-caption {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* 实战组合拳：双栏问题诊断表 */
+  .combo-table {
+    background: var(--surface-main);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sheet);
+    overflow: hidden;
+  }
+
+  .combo-row {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr);
+    gap: 20px;
+    padding: 20px 24px;
+    border-top: 1px solid var(--border-soft);
+    align-items: start;
+  }
+
+  .combo-row:first-child {
+    border-top: none;
+  }
+
+  .combo-head {
+    background: var(--surface-subtle);
+    padding: 12px 24px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .combo-symptom {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink-strong);
+    margin: 0 0 4px;
+  }
+
+  .combo-sub {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .combo-seq {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-chip {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--surface-subtle);
+    color: var(--ink-strong);
+  }
+
+  .skill-chip-accent {
+    background: var(--accent-tint);
+    color: var(--accent-ink);
+  }
+
+  .arrow-sep {
+    color: var(--ink-muted);
+    font-size: 12px;
+  }
+
+  .combo-why {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-body);
+  }
+
+  /* 30 技能交互式全景图谱 */
+  .catalog-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    appearance: none;
+    background: var(--surface-main);
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-sm);
+    min-height: 44px;
+    padding: 0 16px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-body);
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .filter-btn:hover {
+    background: var(--surface-subtle);
+    color: var(--ink-strong);
+  }
+
+  .filter-btn[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--text-on-accent);
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 0 1 280px;
+    width: 100%;
+  }
+
+  .search-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-control);
+    background: var(--surface-main);
+    color: var(--ink-strong);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    caret-color: var(--accent);
+  }
+
+  .search-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .catalog-sheet {
+    background: var(--surface-main);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sheet);
+  }
+
+  .catalog-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .skill-cell {
+    padding: 16px 20px;
+    border-right: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .skill-cell:nth-child(3n) {
+    border-right: none;
+  }
+
+  .skill-cell-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .skill-name {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .mode-badge {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .mode-model {
+    background: var(--machine-tint);
+    color: var(--machine-ink);
+  }
+
+  .mode-user {
+    background: var(--surface-subtle);
+    color: var(--ink-strong);
+  }
+
+  .skill-desc {
+    margin: 0 0 8px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-body);
+  }
+
+  .skill-stage {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .empty-state {
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .empty-state p {
+    margin: 0 0 16px;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+
+  /* 页脚与安装指令条 */
+  .install-band {
+    margin-top: 72px;
+    background: var(--surface-main);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sheet);
+    padding: 24px 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px;
+    align-items: center;
+  }
+
+  .install-band h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .install-band p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+
+  .install-code {
+    background: var(--surface-page);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.75;
+    color: var(--ink-strong);
+    margin: 0;
+  }
+
+  .site-footer {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* 响应式断点 */
+  @media (max-width: 960px) {
+    .hero-grid,
+    .section-head,
+    .anatomy-grid,
+    .install-band {
+      grid-template-columns: 1fr;
+    }
+
+    .laws-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .law-item {
+      border-right: none;
+    }
+
+    .law-item:nth-last-child(-n+2) {
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .law-item:last-child {
+      border-bottom: none;
+    }
+
+    .combo-row {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .combo-head {
+      display: none;
+    }
+
+    .skill-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skill-cell:nth-child(3n) {
+      border-right: 1px solid var(--border-soft);
+    }
+
+    .skill-cell:nth-child(2n) {
+      border-right: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .header-inner {
+      padding: 8px 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      display: none;
+    }
+
+    .site-nav {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .site-nav a {
+      min-height: 44px;
+      padding: 0 12px;
+    }
+
+    .page-wrap {
+      padding: 0 16px 64px;
+    }
+
+    .hero {
+      padding: 24px 0 32px;
+    }
+
+    .hero-title {
+      font-size: 24px;
+    }
+
+    .section {
+      padding-top: 48px;
+    }
+
+    .section-title {
+      font-size: 20px;
+    }
+
+    .blueprint-sheet,
+    .panel-sheet,
+    .install-band {
+      padding: 16px;
+    }
+
+    .track-step {
+      grid-template-columns: 1fr;
+      gap: 4px;
+      padding: 12px 0;
+    }
+
+    .track-step .step-owner {
+      justify-self: start;
+    }
+
+    .level-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .evidence-strip {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .metric-cell {
+      border-right: none;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0 0 12px;
+    }
+
+    .metric-cell:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .skill-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .skill-cell {
+      border-right: none !important;
+    }
+
+    .search-wrap {
+      flex: 1 1 100%;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="4" stroke="#262522" stroke-width="1.5"/>
+            <line x1="2" y1="12" x2="22" y2="12" stroke="#57534E" stroke-width="1.25"/>
+            <line x1="12" y1="2" x2="12" y2="22" stroke="#57534E" stroke-width="1.25"/>
+            <rect x="14" y="4" width="6" height="6" rx="1.5" fill="#0F5C4D"/>
+          </svg>
+        </span>
+        <span>CodingSkills</span>
+        <span class="brand-tag">最佳实践手册</span>
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#laws">四大铁律</a>
+        <a href="#proof">实证解剖</a>
+        <a href="#combos">实战组合拳</a>
+        <a href="#catalog">28 技能图谱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="page-wrap">
+    <!-- 首屏：宣言 + 签名交互风险路由器 -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-heading" class="hero-title">把方向还给人，把真伪交给机器。</h1>
+          <p class="hero-lead">AI 写代码翻车，大多只有两种原因：还没对齐边界就埋头狂写，或者跑了个 mock 单测就宣称修好。CodingSkills 用 28 个自包含 Markdown 技能划清分水岭——人定方向与取舍，机器在真实运行面举证，状态留在 Git 仓库跨会话续接。</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#combos">查看高频实战组合拳</a>
+            <a class="btn-secondary" href="#install">复制 3 行安装命令</a>
+          </div>
+          <div class="evidence-strip" aria-label="仓库实证刻度">
+            <div class="metric-cell">
+              <span class="metric-val">14 + 14</span>
+              <span class="metric-label">14 个常驻原语配 14 个零负载命令，按需加载</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">6 / 6</span>
+              <span class="metric-label">多模型盲评中 17 行 verify 原语全胜</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">+7 字</span>
+              <span class="metric-label">精炼锚点 7 模型全胜，55 字细则反掉点</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 签名交互组件：建筑总平面 L0-L3 风险分轨制图台 -->
+        <section class="blueprint-sheet" aria-label="L0 到 L3 风险分轨工作流路由器">
+          <div class="sheet-top">
+            <h2 class="sheet-heading">工程总平面 · 按风险档位选择最短不翻车路径</h2>
+            <div class="legend-inline">
+              <span class="dot-item"><span class="dot dot-human" aria-hidden="true"></span>人拍板</span>
+              <span class="dot-item"><span class="dot dot-machine" aria-hidden="true"></span>机实证</span>
+              <span class="dot-item"><span class="dot dot-gate" aria-hidden="true"></span>审写分离</span>
+            </div>
+          </div>
+
+          <div class="level-tabs" role="tablist" aria-label="任务风险档位">
+            <button type="button" class="level-tab" role="tab" id="tab-l0" aria-selected="false" aria-controls="route-panel" data-level="l0">
+              <span class="level-code">L0</span>
+              <span class="level-name">明确小改</span>
+            </button>
+            <button type="button" class="level-tab" role="tab" id="tab-l1" aria-selected="false" aria-controls="route-panel" data-level="l1">
+              <span class="level-code">L1</span>
+              <span class="level-name">常规功能</span>
+            </button>
+            <button type="button" class="level-tab" role="tab" id="tab-l2" aria-selected="true" aria-controls="route-panel" data-level="l2">
+              <span class="level-code">L2</span>
+              <span class="level-name">跨模块重构</span>
+            </button>
+            <button type="button" class="level-tab" role="tab" id="tab-l3" aria-selected="false" aria-controls="route-panel" data-level="l3">
+              <span class="level-code">L3</span>
+              <span class="level-name">从零启航</span>
+            </button>
+          </div>
+
+          <div id="route-panel" role="tabpanel" aria-labelledby="tab-l2">
+            <div class="route-summary">
+              <p class="route-when" id="route-when"></p>
+              <span class="route-cost" id="route-cost"></span>
+            </div>
+
+            <div class="track-well">
+              <ol class="track-steps" id="route-steps"></ol>
+            </div>
+
+            <div class="route-footer">
+              <p class="cmd-preview">推荐起手：<code id="route-cmd"></code></p>
+              <button type="button" class="btn-copy" id="copy-route-btn">复制链路</button>
+            </div>
+            <p class="route-guard" id="route-guard"></p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 四大方法论铁律 -->
+    <section id="laws" class="section" aria-labelledby="laws-title">
+      <div class="section-head">
+        <h2 id="laws-title" class="section-title">支撑整套工作流的四条工程铁律</h2>
+        <p class="section-desc">不堆砌冗长规矩，也不寄希望于模型“自觉”。每条原则都对应一套可验证的机制与仓内实测证据。</p>
+      </div>
+
+      <div class="laws-grid">
+        <article class="law-item">
+          <span class="law-kicker"><span class="dot dot-machine" aria-hidden="true"></span>上下文与认知减负</span>
+          <h3>少即强：14 个原语常驻，14 个命令零负载按需入场</h3>
+          <p>把几十条禁令塞进系统提示词，既烧 token 又压低模型推理智商。CodingSkills 把高频肌肉记忆收成 14 个极短原语，其余 14 个流程命令全部标为手动触发，平时占用零上下文，人敲 <code>/name</code> 才加载。</p>
+          <p class="law-proof"><strong>仓内实证：</strong>在 <code>benchmark/implement-spec-timeout.eval.ts</code> 七模型盲评中，仅加 7 字锚点实现 7/7 全胜，而好心写细的 55 字解释在强模型上反而回退。</p>
+        </article>
+
+        <article class="law-item">
+          <span class="law-kicker"><span class="dot dot-human" aria-hidden="true"></span>按不确定性分轨</span>
+          <h3>先对齐再写码：小改走快车道，大改过垂直切片 DAG</h3>
+          <p>最贵的返工不是写慢了，而是写错方向。明确单点修复直走 <code>/implement</code>；核心模块或多路线博弈直接上 <code>/arena</code>（方案与切片直通执行，无需重复抄写 <code>/to-spec</code>）；跨多会话大工程再走 <code>/to-spec → /to-tickets → /implement-spec</code>。</p>
+          <p class="law-proof"><strong>操作铁律：</strong>平时无需背下 28 个技能名——只要记住 <code>/which-skill</code>，一句话说明处境即可拿到下一步唯一推荐命令。</p>
+        </article>
+
+        <article class="law-item">
+          <span class="law-kicker"><span class="dot dot-gate" aria-hidden="true"></span>实证与审写分离</span>
+          <h3>拒绝代理绿灯：先真实面举证，再先拷问后削脂</h3>
+          <p>编译通过和只测 mock 的浅单测都不是完工证据。每次实现必须经 <code>verify</code> 原语在真实运行面采集输出；高风险交付前换独立视角执行黄金顺序——先 <code>/interrogate</code> 只读实跑抓真 Bug 与外溢影响，修完后再跑 <code>/deslop</code> 行为等价削掉过度封装与废话注释。</p>
+          <p class="law-proof"><strong>分工边界：</strong><code>code-review</code> 查静态规范与 Spec 忠实度（汇总前复核高危 <code>file:line</code>），<code>/interrogate</code> 查实跑真病，<code>/deslop</code> 专治 AI 过度工程化。</p>
+        </article>
+
+        <article class="law-item">
+          <span class="law-kicker"><span class="dot dot-machine" aria-hidden="true"></span>仓库级持久记忆</span>
+          <h3>对话会压缩，Git 不会忘：把反复踩的坑沉淀为确定性检查</h3>
+          <p>所有设计块、缺陷、防误改短 ADR 与交接全部落盘仓库 Markdown，换窗口或新开子代理零失真续接；大项目遇术语冲突再按需敲 <code>/glossary</code>。大迭代结束跑 <code>/retro</code>，把反复踩坑直接升级成确定性检查或代码行内 ADR 指针。</p>
+          <p class="law-proof"><strong>单一事实源：</strong><code>FEATURE_LIST.md</code> · <code>KNOWN_ISSUES.md</code> · <code>docs/adr/</code> · <code>HANDOFF.md</code>（按需 <code>GLOSSARY.md</code>）。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 实证与双轨解剖 -->
+    <section id="proof" class="section" aria-labelledby="proof-title">
+      <div class="section-head">
+        <h2 id="proof-title" class="section-title">先拷问再削脂：交付防线的三道正交闸门</h2>
+        <p class="section-desc">很多人把查 Bug 和清理代码混在一次对话里，结果代理一边删代码一边藏掉真问题。把动作拆成正交三闸，每一闸只干一件事。</p>
+      </div>
+
+      <div class="anatomy-grid">
+        <div class="panel-sheet">
+          <h3 class="panel-title">三道质量闸门与审写分离路径</h3>
+          <p class="panel-sub">改完代码后，验证、破拆、削脂彼此隔离，避免作者盲区与越改越乱。</p>
+          <div class="diagram-svg-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="gate-svg-title gate-svg-desc">
+              <title id="gate-svg-title">三道质量闸门正交分工图</title>
+              <desc id="gate-svg-desc">展示从实现提交出发，依次经过 verify 真实运行面核验、interrogate 只读实跑抓 Bug、deslop 行为等价削脂清理的三道独立质量闸门。</desc>
+              <defs>
+                <marker id="arr-pine" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F5C4D"/>
+                </marker>
+                <marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#57534E"/>
+                </marker>
+              </defs>
+
+              <rect x="0" y="0" width="640" height="240" fill="#F7F6F3"/>
+
+              <!-- 上层：执行轨 -->
+              <rect x="16" y="24" width="132" height="74" rx="6" fill="#FFFFFF" stroke="#57534E" stroke-width="1.25"/>
+              <text x="82" y="50" text-anchor="middle" font-size="13" font-weight="600" fill="#262522">实现与自证</text>
+              <text x="82" y="70" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#0F5C4D">tdd → verify</text>
+              <text x="82" y="86" text-anchor="middle" font-size="11" fill="#57534E">真实运行面取证</text>
+
+              <line x1="148" y1="61" x2="180" y2="61" stroke="#0F5C4D" stroke-width="1.5" marker-end="url(#arr-pine)"/>
+
+              <rect x="184" y="24" width="140" height="74" rx="6" fill="#FFFFFF" stroke="#57534E" stroke-width="1.25"/>
+              <text x="254" y="50" text-anchor="middle" font-size="13" font-weight="600" fill="#262522">静态双轴评审</text>
+              <text x="254" y="70" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#262522">code-review</text>
+              <text x="254" y="86" text-anchor="middle" font-size="11" fill="#57534E">规范 + Spec + 复核</text>
+
+              <line x1="324" y1="61" x2="356" y2="61" stroke="#0F5C4D" stroke-width="1.5" marker-end="url(#arr-pine)"/>
+
+              <rect x="360" y="24" width="124" height="74" rx="6" fill="#E4EFEA" stroke="#0F5C4D" stroke-width="1.5"/>
+              <text x="422" y="50" text-anchor="middle" font-size="13" font-weight="600" fill="#0B463B">1. 实证拷问</text>
+              <text x="422" y="70" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#0B463B">/interrogate</text>
+              <text x="422" y="86" text-anchor="middle" font-size="11" fill="#262522">只读抓 Bug 与外溢</text>
+
+              <line x1="484" y1="61" x2="508" y2="61" stroke="#0F5C4D" stroke-width="1.5" marker-end="url(#arr-pine)"/>
+
+              <rect x="512" y="24" width="112" height="74" rx="6" fill="#E4EFEA" stroke="#0F5C4D" stroke-width="1.5"/>
+              <text x="568" y="50" text-anchor="middle" font-size="13" font-weight="600" fill="#0B463B">2. 行为削脂</text>
+              <text x="568" y="70" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#0B463B">/deslop</text>
+              <text x="568" y="86" text-anchor="middle" font-size="11" fill="#262522">砍薄包装与废注</text>
+
+              <!-- 底部反哺线 -->
+              <path d="M 422 98 L 422 146 L 82 146 L 82 102" fill="none" stroke="#57534E" stroke-width="1.25" stroke-dasharray="4,3" marker-end="url(#arr-ink)"/>
+              <rect x="190" y="135" width="126" height="22" rx="4" fill="#F7F6F3"/>
+              <text x="253" y="150" text-anchor="middle" font-size="12" fill="#3F3D38">发现真 Bug 先修</text>
+
+              <!-- 底部结论说明栏 -->
+              <line x1="16" y1="184" x2="624" y2="184" stroke="#D5D0C7" stroke-width="1"/>
+              <text x="16" y="206" font-size="12" font-weight="600" fill="#262522">关键纪律：</text>
+              <text x="80" y="206" font-size="12" fill="#3F3D38">只读拷问不改码，修完真问题再削脂；削脂后重跑验证确认行为严格等价。</text>
+              <text x="16" y="226" font-size="12" fill="#57534E">若仅需清理 GPT 过度封装，可直跑 /deslop；若改了公共底层怕炸调用方，优先跑 /interrogate。</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="panel-sheet">
+          <h3 class="panel-title">来自本仓 benchmark 的硬刻度</h3>
+          <p class="panel-sub">方法论不是拍脑袋——以下数据全部来自仓库内盲评与静态卫生套件。</p>
+          <ul class="bench-list">
+            <li class="bench-row">
+              <div class="bench-head">
+                <span class="bench-name">极简锚点（+7 字）vs 冗长规则（+55 字）</span>
+                <span class="bench-stat">7 / 7 模型全胜</span>
+              </div>
+              <div class="bench-bar-track"><div class="bench-bar-fill" style="width: 100%"></div></div>
+              <p class="bench-caption">写得越啰嗦，强模型越容易僵化掉点；全仓技能严格压短去重。</p>
+            </li>
+            <li class="bench-row">
+              <div class="bench-head">
+                <span class="bench-name">verify 17 行原语真实运行面取证</span>
+                <span class="bench-stat">6 / 6 盲评胜出</span>
+              </div>
+              <div class="bench-bar-track"><div class="bench-bar-fill" style="width: 100%"></div></div>
+              <p class="bench-caption">真实面实跑 12/12 通过，且日常对话误触发率 0/24（零劫持）。</p>
+            </li>
+            <li class="bench-row">
+              <div class="bench-head">
+                <span class="bench-name">静态卫生门禁（自包含 / 链接 / 索引同步）</span>
+                <span class="bench-stat">28 技能零断链</span>
+              </div>
+              <div class="bench-bar-track"><div class="bench-bar-fill" style="width: 100%"></div></div>
+              <p class="bench-caption">复制 <code>skills/*</code> 到任意项目或全局目录即刻生效，零外部依赖。</p>
+            </li>
+            <li class="bench-row">
+              <div class="bench-head">
+                <span class="bench-name">常驻上下文开销控制</span>
+                <span class="bench-stat">14 命令 0 占用</span>
+              </div>
+              <div class="bench-bar-track"><div class="bench-bar-fill bench-bar-warn" style="width: 50%"></div></div>
+              <p class="bench-caption">一半技能平时完全隐身，仅保留 14 个核心原语自动响应自然语言。</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实战组合拳 -->
+    <section id="combos" class="section" aria-labelledby="combos-title">
+      <div class="section-head">
+        <h2 id="combos-title" class="section-title">五组高频实战组合拳</h2>
+        <p class="section-desc">不用通读文档，遇到下面任意一种典型场景，直接照着对应的技能序列出手。</p>
+      </div>
+
+      <div class="combo-table" role="region" aria-label="高频场景技能组合表">
+        <div class="combo-row combo-head" aria-hidden="true">
+          <div>遇到的真实处境</div>
+          <div>推荐技能序列</div>
+          <div>为什么这样组合最省返工</div>
+        </div>
+
+        <div class="combo-row">
+          <div>
+            <p class="combo-symptom">方案未成型，有两三种靠谱路线拿不准</p>
+            <p class="combo-sub">怕一上来选错架构，写到一半推倒重来</p>
+          </div>
+          <div class="combo-seq">
+            <span class="skill-chip">prototype</span>
+            <span class="arrow-sep">或</span>
+            <span class="skill-chip skill-chip-accent">/arena</span>
+            <span class="arrow-sep">→</span>
+            <span class="skill-chip">/implement</span>
+          </div>
+          <p class="combo-why">只验交互手感用 <code>prototype</code>；高锁定成本或核心模块多路线博弈直接上 <code>/arena</code>——方案与切片完成后直通 <code>/implement</code> 或 <code>/implement-spec</code>，无需回头抄写 <code>/to-spec</code>。</p>
+        </div>
+
+        <div class="combo-row">
+          <div>
+            <p class="combo-symptom">模型写出了过度抽象、薄包装和废话注释</p>
+            <p class="combo-sub">功能是对的，但代码显臃肿，像典型 AI 味</p>
+          </div>
+          <div class="combo-seq">
+            <span class="skill-chip skill-chip-accent">/deslop</span>
+            <span class="arrow-sep">→</span>
+            <span class="skill-chip">verify</span>
+          </div>
+          <p class="combo-why"><code>/deslop</code> 专注行为等价削脂：内联单调用方薄包装、删掉复述代码的废注释与多余防御，改完必须重跑验证确认行为零漂移。</p>
+        </div>
+
+        <div class="combo-row">
+          <div>
+            <p class="combo-symptom">改完底层模块心里没底，既怕藏 Bug 又怕太臃肿</p>
+            <p class="combo-sub">改动跨多个调用方，单测绿了但不敢直接合</p>
+          </div>
+          <div class="combo-seq">
+            <span class="skill-chip skill-chip-accent">/interrogate</span>
+            <span class="arrow-sep">→</span>
+            <span class="skill-chip">修复</span>
+            <span class="arrow-sep">→</span>
+            <span class="skill-chip skill-chip-accent">/deslop</span>
+          </div>
+          <p class="combo-why">严格守住先后顺序：先让只读对抗子代理实跑抓真 Bug 与外溢影响，修干净后再做行为等价削脂，避免一边清理一边掩盖缺陷。</p>
+        </div>
+
+        <div class="combo-row">
+          <div>
+            <p class="combo-symptom">难查的线上怪病或性能回退</p>
+            <p class="combo-sub">日志看不清根因，容易陷入盲猜改代码循环</p>
+          </div>
+          <div class="combo-seq">
+            <span class="skill-chip">issue-manager</span>
+            <span class="arrow-sep">→</span>
+            <span class="skill-chip skill-chip-accent">diagnosing-bugs</span>
+            <span class="arrow-sep">→</span>
+            <span class="skill-chip">/implement</span>
+          </div>
+          <p class="combo-why">先建快速反馈循环与最小复现，连续假设落空时强制停下做前提反思；性能问题同步加载 <code>PERF-CHECKLIST.md</code> 先测再改。</p>
+        </div>
+
+        <div class="combo-row">
+          <div>
+            <p class="combo-symptom">团队和代理老踩同一个坑，规则文档越写越长</p>
+            <p class="combo-sub">口头提醒失效，需要把教训锁进工具链</p>
+          </div>
+          <div class="combo-seq">
+            <span class="skill-chip skill-chip-accent">/retro</span>
+            <span class="arrow-sep">→</span>
+            <span class="skill-chip">落地确定性检查</span>
+            <span class="arrow-sep">→</span>
+            <span class="skill-chip">删旧文档条款</span>
+          </div>
+          <p class="combo-why">从会话提取 7 类改进候选；你确认确定性检查（类型、Lint、CI、测试）后，代理直接落地、用违规样例证真再清理，顺手删掉冗余文字约束。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 30 技能交互式图谱 -->
+    <section id="catalog" class="section" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <h2 id="catalog-title" class="section-title">28 个自包含技能全景图谱</h2>
+        <p class="section-desc">每个技能独立封装在 <code>skills/&lt;name&gt;/</code> 内。按调用层级筛选或直接搜索你关心的问题关键词。</p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="filter-pills" role="group" aria-label="按类别筛选技能">
+          <button type="button" class="filter-btn" aria-pressed="true" data-filter="all">全部（28）</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="model">Model 原语（14）</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="user">User 命令（14）</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="quality">实证与防敷衍（5）</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="research">调研与持久化（7）</button>
+        </div>
+        <div class="search-wrap">
+          <label class="sr-only" for="skill-search">搜索技能名称或场景</label>
+          <input id="skill-search" class="search-input" type="search" placeholder="搜索技能名或场景，如 arena、adr、抓取…">
+        </div>
+      </div>
+
+      <div class="catalog-sheet">
+        <div class="catalog-meta">
+          <span id="catalog-count">显示 28 / 28 个技能</span>
+          <span>Model 原语自然语言触发 · User 命令敲斜杠触发</span>
+        </div>
+        <div class="skill-grid" id="skill-grid"></div>
+        <div class="empty-state" id="catalog-empty" hidden>
+          <p>没有匹配的技能。试试清空关键词或切回全部列表。</p>
+          <button type="button" class="btn-secondary" id="reset-catalog-btn">重置筛选条件</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 安装与落地条带 -->
+    <section id="install" class="install-band" aria-labelledby="install-title">
+      <div>
+        <h2 id="install-title">30 秒装进你的本机环境</h2>
+        <p>纯 Markdown 与标准库脚本，复制目录即可在 Claude Code、Codex、Cursor、Antigravity 等宿主中使用。平时只需记住一条命令：<code>/which-skill</code>。</p>
+      </div>
+      <pre class="install-code"><code>git clone https://github.com/icetomoyo/CodingSkills.git
+cp -r CodingSkills/skills/* ~/.agents/skills/
+# 或复制到 Claude Code 目录：cp -r CodingSkills/skills/* ~/.claude/skills/</code></pre>
+    </section>
+
+    <footer class="site-footer">
+      <span>CodingSkills · 建筑制图总平面视觉契约（warm-studio）· 单文件零外链离线可用</span>
+      <span><a href="../README.md">返回中文 README</a> · <a href="../README.en.md">English README</a> · <a href="../CHANGELOG.md">版本日志</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const ROUTES = {
+        l0: {
+          when: "意图清晰、影响局部、改错也易回滚的小改动或单点修复。",
+          cost: "跳过设计块与拆票 · 最快闭环",
+          cmd: "/implement 修复登录按钮防连点，并在真实页面验证",
+          guard: "<strong>防翻车提醒：</strong>哪怕改 10 行也要走完真实运行面 <code>verify</code>；若碰到了公共工具或底层状态，交付前补跑一次 <code>/interrogate</code>。",
+          steps: [
+            { owner: "machine", ownerText: "机实证", skill: "/implement", note: "改行为前走 tdd，并在真实面跑 verify 取证" },
+            { owner: "gate", ownerText: "审写分离", skill: "code-review", note: "提交后双轴静态评审并复核高危 file:line" },
+            { owner: "gate", ownerText: "按需加防", skill: "/interrogate", note: "碰到底层共享代码时只读实跑防外溢" }
+          ]
+        },
+        l1: {
+          when: "需求基本明确但需要补齐边界的常规功能，或难复现的硬 Bug。",
+          cost: "单会话直做 · 跨会话才落 Spec",
+          cmd: "先用 grilling 对齐边界，单会话直接 /implement；需留档再走 /to-spec",
+          guard: "<strong>防翻车提醒：</strong>聊不清交互先用 <code>prototype</code> 搭抛弃式 demo；核心模块即使代码量不大，只要选错代价高也可直接跑 <code>/arena</code>。",
+          steps: [
+            { owner: "human", ownerText: "人拍板", skill: "grilling · prototype", note: "前沿轮次对齐边界，聊不清交互先做抛弃式原型" },
+            { owner: "human", ownerText: "按需留档", skill: "feature-manager · /to-spec", note: "需跨会话追踪时落盘设计块 Part B，单会话跳过" },
+            { owner: "machine", ownerText: "机实证", skill: "/implement", note: "tdd 红绿循环 + verify 真实运行面举证" },
+            { owner: "gate", ownerText: "审写分离", skill: "pr", note: "输出含视觉摘要、实跑证据与合并风险的 PR 正文" }
+          ]
+        },
+        l2: {
+          when: "核心模块改动、跨模块大功能，或高锁定成本/多点外溢的多路线重构。",
+          cost: "arena 直通执行 · 零盲区交付",
+          cmd: "/arena 先定底座与切片 → 直接 /implement（或重切片用 /implement-spec）",
+          guard: "<strong>防翻车提醒：</strong><code>/arena</code> 已出方案与切片时直接进执行，不重复抄写 <code>/to-spec</code>；交付前严守 <strong>先 <code>/interrogate</code> 后 <code>/deslop</code></strong>，关键弃用理由用 <code>adr</code> 落盘。",
+          steps: [
+            { owner: "human", ownerText: "人拍板", skill: "/arena · adr", note: "多路线盲评挑底座嫁接亮点，防误改硬约束记短 ADR" },
+            { owner: "human", ownerText: "跨会话才用", skill: "/to-spec → /to-tickets", note: "4+ 票复杂工程落盘 DAG；arena 已有切片直接跳过" },
+            { owner: "machine", ownerText: "机实证", skill: "/implement(-spec)", note: "单会话亲手做或每片派全新上下文子代理 + verify" },
+            { owner: "gate", ownerText: "审写分离", skill: "/interrogate → /deslop", note: "先只读抓真病与外溢，再行为等价削脂清理" },
+            { owner: "human", ownerText: "人拍板", skill: "pr · /smart-release · /retro", note: "发布版本并把反复踩坑沉淀为确定性检查与 ADR" }
+          ]
+        },
+        l3: {
+          when: "从零启动的新项目，首要目标是锁住核心架构决策并打通最窄端到端垂直骨架。",
+          cost: "先跑通端到端 · 术语冲突再开 glossary",
+          cmd: "用 grilling 对齐边界并用 adr 锁首批硬约束，先切第一条端到端垂直切片",
+          guard: "<strong>防翻车提醒：</strong>禁止第一天搭满厚重抽象层或空建术语表；先跑通最窄垂直路径，项目长大出现命名打架时再敲 <code>/glossary</code>。",
+          steps: [
+            { owner: "human", ownerText: "人拍板", skill: "grilling · adr", note: "对齐核心边界，把首批难逆转架构权衡记成短 ADR" },
+            { owner: "human", ownerText: "人拍板", skill: "/arena（可选）", note: "核心技术路线或关键模块形态多候选盲评" },
+            { owner: "machine", ownerText: "机实证", skill: "/to-tickets → /implement", note: "先做最窄端到端垂直切片并在真实面跑通" },
+            { owner: "gate", ownerText: "闭环固化", skill: "/glossary · /retro", note: "术语打架时按需建词汇表，复盘沉淀硬护栏" }
+          ]
+        }
+      };
+
+      const SKILLS = [
+        { name: "grilling", mode: "model", tags: ["all", "model"], stage: "对齐阶段", desc: "零跳唯一质询原语：轮次前沿提问附推荐，默认纯对话，收敛硬决策时提议 adr。" },
+        { name: "adr", mode: "model", tags: ["all", "model", "research"], stage: "架构决策", desc: "防误改短 ADR 原语：1–3 句记录代码看不出的理由，支持代码行内 1 行指针。" },
+        { name: "tdd", mode: "model", tags: ["all", "model", "quality"], stage: "构建阶段", desc: "测试先行垂直切片红绿循环，拒绝只测 mock 的浅单测。" },
+        { name: "verify", mode: "model", tags: ["all", "model", "quality"], stage: "构建与核验", desc: "17 行实证原语，在最贴近用户的真实运行面执行并保留原始证据。" },
+        { name: "code-review", mode: "model", tags: ["all", "model", "quality"], stage: "评审阶段", desc: "双轴并行评审（规范 + Spec，认 /arena 方案），汇总前对照 file:line 复核高危项。" },
+        { name: "diagnosing-bugs", mode: "model", tags: ["all", "model"], stage: "故障诊断", desc: "硬故障闭环定位，含连续假设落空前提反思与性能测量清单。" },
+        { name: "codebase-design", mode: "model", tags: ["all", "model"], stage: "架构设计", desc: "深模块共享词汇表（Depth / Seam / Deletion Test）与依赖加深分类。" },
+        { name: "prototype", mode: "model", tags: ["all", "model"], stage: "方案验证", desc: "抛弃式原型验题：单 HTML 逻辑 demo 或现有页 ?variant= 结构对比。" },
+        { name: "feature-manager", mode: "model", tags: ["all", "model", "research"], stage: "追踪记忆", desc: "管理 FEATURE_LIST.md 与 docs/features/ 双层设计块生命周期。" },
+        { name: "issue-manager", mode: "model", tags: ["all", "model", "research"], stage: "追踪记忆", desc: "管理 KNOWN_ISSUES.md 与缺陷修复归档流程。" },
+        { name: "research", mode: "model", tags: ["all", "model", "research"], stage: "一手调研", desc: "派全新上下文后台子代理读官方文档或本仓 git/PR 历史并落盘带引用笔记。" },
+        { name: "agent-fetch", mode: "model", tags: ["all", "model", "research"], stage: "一手调研", desc: "24 渠道零安装纯 Python 抓取引擎，深度覆盖微信、知乎、掘金、B 站与海外站点。" },
+        { name: "pr", mode: "model", tags: ["all", "model"], stage: "交付阶段", desc: "输出三段式 PR 正文：视觉摘要、前后实证证据与合并风险清单。" },
+        { name: "writing-for-agents", mode: "model", tags: ["all", "model"], stage: "元方法论", desc: "撰写与审计 agent 消费的文档与技能，严控上下文与认知负载。" },
+
+        { name: "/arena", mode: "user", tags: ["all", "user"], stage: "方案与实现打擂", desc: "高锁定成本多候选打擂（纸面接口或 worktree 真代码）：盲评挑底座、嫁接亮点并直通执行/交付。" },
+        { name: "/to-spec", mode: "user", tags: ["all", "user"], stage: "规格阶段", desc: "跨会话需留档时综合质询与代码理解，写入设计块 Part B。" },
+        { name: "/to-tickets", mode: "user", tags: ["all", "user"], stage: "拆票阶段", desc: "将规格切分为可独立交付的垂直切片票与依赖 DAG。" },
+        { name: "/implement", mode: "user", tags: ["all", "user"], stage: "单票构建", desc: "单票或小中型切片闭环：直接消费对话、/arena 方案、spec 或 issue。" },
+        { name: "/implement-spec", mode: "user", tags: ["all", "user"], stage: "多片编排", desc: "按多切片方案或票图 DAG 调度，每片派全新上下文子代理串行构建。" },
+        { name: "/interrogate", mode: "user", tags: ["all", "user", "quality"], stage: "交付把关", desc: "只读实证拷问：独立对抗子代理实跑破拆抓真 Bug 并验证调用方外溢。" },
+        { name: "/deslop", mode: "user", tags: ["all", "user", "quality"], stage: "交付把关", desc: "审写分离削脂：清理废话注释、多余防御、单调用方薄包装与 --prose 文档套话。" },
+        { name: "/improve-codebase-architecture", mode: "user", tags: ["all", "user"], stage: "架构治理", desc: "扫描存量浅模块热点，生成自包含 HTML 报告并引导质询重构。" },
+        { name: "/glossary", mode: "user", tags: ["all", "user", "research"], stage: "按需词汇表", desc: "大项目出现真实术语冲突时手动激活维护 GLOSSARY.md（平时零负载）。" },
+        { name: "/smart-release", mode: "user", tags: ["all", "user"], stage: "发布阶段", desc: "同步 CHANGELOG.md、版本文件与版本发布（细则按需读 REFERENCE.md）。" },
+        { name: "/human-test-guide", mode: "user", tags: ["all", "user"], stage: "人工验收", desc: "面向人类测试与评审者生成可执行的手工验收路径清单。" },
+        { name: "/handoff", mode: "user", tags: ["all", "user", "research"], stage: "跨会话交接", desc: "生成带时间戳与过期状态核对警示的轻量交接文档。" },
+        { name: "/retro", mode: "user", tags: ["all", "user"], stage: "复盘护栏", desc: "会话复盘产出 7 类改进候选，确认后可直接落地确定性检查与短 ADR。" },
+        { name: "/which-skill", mode: "user", tags: ["all", "user"], stage: "导航入口", desc: "唯一需要记住的命令：一句话描述处境，直接给出下一步最合适技能。" }
+      ];
+
+      // 渲染风险路由器
+      const tabs = Array.from(document.querySelectorAll(".level-tab"));
+      const routePanel = document.getElementById("route-panel");
+      const routeWhen = document.getElementById("route-when");
+      const routeCost = document.getElementById("route-cost");
+      const routeSteps = document.getElementById("route-steps");
+      const routeCmd = document.getElementById("route-cmd");
+      const routeGuard = document.getElementById("route-guard");
+      const copyBtn = document.getElementById("copy-route-btn");
+      let activeLevel = "l2";
+
+      function renderRoute(levelKey) {
+        const data = ROUTES[levelKey];
+        if (!data) return;
+        activeLevel = levelKey;
+        tabs.forEach(function (tab) {
+          const selected = tab.dataset.level === levelKey;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          if (selected) {
+            routePanel.setAttribute("aria-labelledby", tab.id);
+          }
+        });
+        routeWhen.textContent = data.when;
+        routeCost.textContent = data.cost;
+        routeCmd.textContent = data.cmd;
+        routeGuard.innerHTML = data.guard;
+        routeSteps.innerHTML = data.steps.map(function (s) {
+          return (
+            '<li class="track-step">' +
+              '<span class="step-owner owner-' + s.owner + '">' + s.ownerText + '</span>' +
+              '<span class="step-skill">' + s.skill + '</span>' +
+              '<span class="step-note">' + s.note + '</span>' +
+            '</li>'
+          );
+        }).join("");
+        copyBtn.textContent = "复制链路";
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener("click", function () {
+          renderRoute(tab.dataset.level);
+        });
+        tab.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") {
+            const next = tabs[(idx + 1) % tabs.length];
+            next.focus();
+            renderRoute(next.dataset.level);
+          } else if (e.key === "ArrowLeft") {
+            const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+            prev.focus();
+            renderRoute(prev.dataset.level);
+          }
+        });
+      });
+
+      copyBtn.addEventListener("click", function () {
+        const text = ROUTES[activeLevel].cmd;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyBtn.textContent = "已复制";
+            setTimeout(function () { copyBtn.textContent = "复制链路"; }, 1800);
+          }).catch(function () {
+            copyBtn.textContent = "请手动复制";
+          });
+        } else {
+          copyBtn.textContent = "请手动复制";
+        }
+      });
+
+      // 渲染 30 技能图谱
+      const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+      const searchInput = document.getElementById("skill-search");
+      const skillGrid = document.getElementById("skill-grid");
+      const catalogCount = document.getElementById("catalog-count");
+      const catalogEmpty = document.getElementById("catalog-empty");
+      const resetBtn = document.getElementById("reset-catalog-btn");
+      let activeFilter = "all";
+
+      function renderCatalog() {
+        const q = searchInput.value.trim().toLowerCase();
+        const matched = SKILLS.filter(function (item) {
+          const hitTag = item.tags.indexOf(activeFilter) !== -1;
+          if (!hitTag) return false;
+          if (!q) return true;
+          return (
+            item.name.toLowerCase().indexOf(q) !== -1 ||
+            item.desc.toLowerCase().indexOf(q) !== -1 ||
+            item.stage.toLowerCase().indexOf(q) !== -1
+          );
+        });
+
+        catalogCount.textContent = "显示 " + matched.length + " / " + SKILLS.length + " 个技能";
+        if (matched.length === 0) {
+          skillGrid.innerHTML = "";
+          catalogEmpty.hidden = false;
+          return;
+        }
+        catalogEmpty.hidden = true;
+        skillGrid.innerHTML = matched.map(function (item) {
+          const badgeClass = item.mode === "model" ? "mode-model" : "mode-user";
+          const badgeText = item.mode === "model" ? "Model 原语" : "User 命令";
+          return (
+            '<article class="skill-cell">' +
+              '<div class="skill-cell-top">' +
+                '<span class="skill-name">' + item.name + '</span>' +
+                '<span class="mode-badge ' + badgeClass + '">' + badgeText + '</span>' +
+              '</div>' +
+              '<p class="skill-desc">' + item.desc + '</p>' +
+              '<span class="skill-stage">' + item.stage + '</span>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeFilter = btn.dataset.filter;
+          filterBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          renderCatalog();
+        });
+      });
+
+      searchInput.addEventListener("input", renderCatalog);
+      resetBtn.addEventListener("click", function () {
+        activeFilter = "all";
+        searchInput.value = "";
+        filterBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", b.dataset.filter === "all" ? "true" : "false");
+        });
+        renderCatalog();
+        searchInput.focus();
+      });
+
+      renderRoute("l2");
+      renderCatalog();
+    })();
+  </script>
+</body>
+</html>

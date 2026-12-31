@@ -18,7 +18,7 @@ argument-hint: "[fixed-point-ref]"
 1. **钉住固定点。** 确认 ref(commit / branch / tag)有效(`git rev-parse <fixed-point>`)。改动范围由两条命令构成:`git diff --merge-base <fixed-point>`(覆盖已提交与未提交的工作区改动)与 `git ls-files --others --exclude-standard`(未跟踪文件);commit 列表用 `git log <fixed-point>..HEAD --oneline`。先确认两项改动之和非空再派子代理,避免在并行子代理里才因坏 ref 或空 diff 失败。完成判据:fixed-point ref 有效,且 merge-base diff 或未跟踪文件至少一项非空。
 2. **识别 spec 来源(按此顺序搜,不得跳序)。**
    1. commit message 里的 issue / spec 引用(`#123`、`Closes #45`、GitLab `!67` 等形式);
-   2. 用户作为参数传入的路径;
+   2. 用户作为参数传入的路径，或当前会话中已确认的方案/plan 文档（含 `/arena` 产出）;
    3. `docs/`、`specs/` 下按分支名或 feature 名匹配到的 spec / feature 设计块;
    4. 前三步都没有 → **先问用户 spec 在哪**。只有用户明确说"没有 spec"时,Spec 轴才允许报"无 spec 可比对";**不得静默跳过 Spec 轴**。
    完成判据:已定位 spec 来源,或已就"spec 在哪"问过用户并得到"没有"的答复。

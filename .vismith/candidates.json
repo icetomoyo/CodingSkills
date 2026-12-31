@@ -1,0 +1,101 @@
+{
+  "brief": "为 AI 编程工程团队展示 CodingSkills 30 个技能的最佳实践方法论、L0–L3 风险路由与防 AI 敷衍实证工作流",
+  "first_idea": "深色终端风配荧光绿命令行动画与三列功能特性卡片",
+  "rut": [
+    "SaaS 开发工具标准暗黑紫蓝渐变 Hero + 三列图标特性卡 + 流程图截图",
+    "黑白纯文档 Wiki 左侧目录树 + 右侧大段 Markdown 正文",
+    "GitHub 风格的命令行代码块堆砌配绿色对勾列表"
+  ],
+  "candidates": [
+    {
+      "title": "铜版工程档案手册",
+      "family": "纸张",
+      "idea": "借用工程档案馆的宣石纸面与群青印版，将 30 个技能按调用层级与实证门槛做成可翻阅的技术专著页",
+      "paper": "#F5F5F3 宣石纸面配 #FDFDFC 抬升栏",
+      "display_font": "\"Songti SC\", \"Noto Serif SC\", \"STSong\", Georgia, serif",
+      "accent": "#1D3B8B 群青蓝",
+      "skeleton": "左栏 40% 宣言与实证数据锚点，右栏 60% 可切换 L0–L3 交互式工作流分轨图谱",
+      "paper_tone": "light",
+      "paper_hue": "neutral",
+      "display_class": "text-serif",
+      "accent_band": "blue",
+      "commitment": "restrained",
+      "palette": "archival-ink"
+    },
+    {
+      "title": "工业遥测控制台",
+      "family": "金属",
+      "idea": "把软件交付链路视作航空/实验室遥测总线，用钢灰面板与琥珀警戒信号呈现 L0–L3 风险分流与实证门禁",
+      "paper": "#16181C 工业钢灰底配 #1F2228 仪表层",
+      "display_font": "\"PingFang SC\", \"Microsoft YaHei\", Inter, sans-serif",
+      "accent": "#EBA938 工业琥珀黄",
+      "skeleton": "顶部单行风险档位切换器 + 全幅可点击 5 阶段信号链路面板与侧边决策检视抽屉",
+      "paper_tone": "dark",
+      "paper_hue": "neutral",
+      "display_class": "sans",
+      "accent_band": "yellow",
+      "commitment": "restrained",
+      "palette": "industrial-console"
+    },
+    {
+      "title": "建筑制图总平面",
+      "family": "石材",
+      "idea": "借用建筑师总平面图与规范说明栏的严谨栅格，用浅石底与深松绿标尺清晰画出人拍板与机举证的边界",
+      "paper": "#F7F6F3 温润浅石纸面配 #FFFFFF 图纸层",
+      "display_font": "\"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif",
+      "accent": "#0F5C4D 制图深松绿",
+      "skeleton": "12 栏建筑图纸栅格：上方全宽双轨分水岭总览（人拍板 vs 机举证），下方交互式处境路由器与 30 技能矩阵",
+      "paper_tone": "light",
+      "paper_hue": "neutral",
+      "display_class": "sans",
+      "accent_band": "green",
+      "commitment": "restrained",
+      "palette": "warm-studio"
+    },
+    {
+      "title": "瑞士印刷版画特刊",
+      "family": "纸张",
+      "idea": "以瑞士印刷特刊的锐利栏线与朱印红警示批注，把反 AI 敷衍的实证法则与 7 模型盲评证据排成极具阅读张力的方法论专刊",
+      "paper": "#FFFFFF 极白新闻纸配 #F5F4F0 分栏井区",
+      "display_font": "\"Noto Serif SC\", \"Songti SC\", \"STSong\", Georgia, serif",
+      "accent": "#C81E1E 朱印红",
+      "skeleton": "2px 印刷通栏顶线 + 非对称大字版头与右侧 7 模型实证对照栏，中段交互式阶梯交付轨道与反模式解剖",
+      "paper_tone": "light",
+      "paper_hue": "neutral",
+      "display_class": "high-contrast-serif",
+      "accent_band": "red-orange",
+      "commitment": "committed",
+      "palette": "broadsheet-press"
+    },
+    {
+      "title": "暗室校样检视台",
+      "family": "胶片",
+      "idea": "用摄影暗室的暖炭底与琥珀校样灯箱隐喻 /interrogate 实证破拆与 /deslop 审写分离，让每条代码改动都在灯箱下现形",
+      "paper": "#12110F 暖炭暗室底配 #1B1917 检视灯箱",
+      "display_font": "\"Cascadia Mono\", \"PingFang SC\", \"Microsoft YaHei\", monospace",
+      "accent": "#E09B58 暖琥珀灯箱橙",
+      "skeleton": "灯箱式左右双屏：左侧场景诊断问诊台，右侧实时高亮对应工作流轨迹与命令序列",
+      "paper_tone": "dark",
+      "paper_hue": "neutral",
+      "display_class": "mono",
+      "accent_band": "yellow",
+      "commitment": "restrained",
+      "palette": "warm-charcoal"
+    },
+    {
+      "title": "现代实验室观测簿",
+      "family": "玻璃仪器",
+      "idea": "用冷蓝实验室观测纸与精密钴蓝刻度呈现 CodingSkills 的实证工程方法论，强调可复现实验与确定性护栏沉淀",
+      "paper": "#F6F9FC 微染冷蓝账纸配 #FFFFFF 实验记录表",
+      "display_font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+      "accent": "#1E40AF 精密钴蓝",
+      "skeleton": "顶部三项核心法则条带 + 主区交互式任务处境模拟器（选择任务复杂度实时生成推荐链路与防翻车清单）",
+      "paper_tone": "light",
+      "paper_hue": "blue",
+      "display_class": "condensed",
+      "accent_band": "blue",
+      "commitment": "restrained",
+      "palette": "fintech-cool"
+    }
+  ]
+}

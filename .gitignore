@@ -29,3 +29,6 @@ npm-debug.log*
 # Python bytecode
 __pycache__/
 *.py[cod]
+
+# Vismith temporary browser capture slices
+.vismith/captures/

@@ -69,8 +69,9 @@ Planned ──────► InProgress ──────► Completed
 
 **Phase 3 - Point to Build Chain**:
 
-设计块就绪后,告诉用户按构建链逐个敲:
-`/to-spec` → `/to-tickets` → `/implement`(或多票大 feature 用 `/implement-spec`) → `/human-test-guide`(可选)
+设计块就绪后,告诉用户按需选择构建链:
+- 常规/跨会话功能: `/to-spec` →（需多票再 `/to-tickets`）→ `/implement`（或多票 DAG 用 `/implement-spec`）→ `/human-test-guide`（可选）
+- 核心模块/多路线博弈快轨: 先 `/arena` 定方案与切片 → 直接进 `/implement` 或 `/implement-spec`（无需重复抄写 `/to-spec`）
 
 **完成判据**: 设计块已就绪(Case A/B/C 处理完毕);用户已被告知构建链步骤。
 
@@ -93,14 +94,15 @@ FEATURE_LIST.md 超过阈值时归档(阈值与规则见 `REFERENCE.md`)。归�
 
 ## 构建链（人驱动）
 
-本 skill **不自动跑构建链**。Start 登记后,人逐个敲:
+本 skill **不自动跑构建链**。Start 登记后,人按复杂度与方案成熟度逐个敲:
 
 ```
-/to-spec → /to-tickets → /implement(或 /implement-spec)
-→ /human-test-guide(可选) → /feature-manager(complete) → /smart-release
+常规/跨会话: /to-spec → (/to-tickets) → /implement(或 /implement-spec)
+多路线打擂:  /arena（产出方案/切片）→ /implement(或 /implement-spec)
+收尾统一:    → /human-test-guide(可选) → /feature-manager(complete) → /smart-release
 ```
 
-每步产出流入设计块。人 review 后敲下一个。全部完成后 `/feature-manager` Complete,再 `/smart-release` 发布。
+每步产出流入设计块（或直接以已确认方案推进）。人 review 后敲下一个。全部完成后 `/feature-manager` Complete,再 `/smart-release` 发布。
 
 ## Operations
 

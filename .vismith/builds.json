@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "builds": [
+    {
+      "at": "2026-12-31T03:49:41.221Z",
+      "brief": "为 AI 编程工程团队展示 CodingSkills 30 个技能的最佳实践方法论、L0–L3 风险路由与防 AI 敷衍实证工作流",
+      "first_idea": "深色终端风配荧光绿命令行动画与三列功能特性卡片",
+      "rut": [
+        "SaaS 开发工具标准暗黑紫蓝渐变 Hero + 三列图标特性卡 + 流程图截图",
+        "黑白纯文档 Wiki 左侧目录树 + 右侧大段 Markdown 正文",
+        "GitHub 风格的命令行代码块堆砌配绿色对勾列表"
+      ],
+      "key": "f469c1ce81e77df1",
+      "register": "plain",
+      "assigned_index": 3,
+      "assigned_title": "建筑制图总平面",
+      "assigned_palette": "warm-studio",
+      "candidates": [
+        {
+          "title": "铜版工程档案手册",
+          "family": "纸张",
+          "paper_tone": "light",
+          "paper_hue": "neutral",
+          "display_class": "text-serif",
+          "accent_band": "blue",
+          "commitment": "restrained",
+          "palette": "archival-ink"
+        },
+        {
+          "title": "工业遥测控制台",
+          "family": "金属",
+          "paper_tone": "dark",
+          "paper_hue": "neutral",
+          "display_class": "sans",
+          "accent_band": "yellow",
+          "commitment": "restrained",
+          "palette": "industrial-console"
+        },
+        {
+          "title": "建筑制图总平面",
+          "family": "石材",
+          "paper_tone": "light",
+          "paper_hue": "neutral",
+          "display_class": "sans",
+          "accent_band": "green",
+          "commitment": "restrained",
+          "palette": "warm-studio"
+        },
+        {
+          "title": "瑞士印刷版画特刊",
+          "family": "纸张",
+          "paper_tone": "light",
+          "paper_hue": "neutral",
+          "display_class": "high-contrast-serif",
+          "accent_band": "red-orange",
+          "commitment": "committed",
+          "palette": "broadsheet-press"
+        },
+        {
+          "title": "暗室校样检视台",
+          "family": "胶片",
+          "paper_tone": "dark",
+          "paper_hue": "neutral",
+          "display_class": "mono",
+          "accent_band": "yellow",
+          "commitment": "restrained",
+          "palette": "warm-charcoal"
+        },
+        {
+          "title": "现代实验室观测簿",
+          "family": "玻璃仪器",
+          "paper_tone": "light",
+          "paper_hue": "blue",
+          "display_class": "condensed",
+          "accent_band": "blue",
+          "commitment": "restrained",
+          "palette": "fintech-cool"
+        }
+      ],
+      "picked": null
+    }
+  ]
+}

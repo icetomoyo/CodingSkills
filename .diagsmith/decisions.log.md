@@ -12,3 +12,7 @@
 ## 2026-12-31 — 30 Skills & Workflow Diagram Sync (`/arena` + `interrogate -> deslop`)
 - Synced `docs/diagrams/workflow-zh.html` & `workflow-en.html` (and exported 2x PNG/SVG) to include `/arena` in Stage 1 and unify Stage 4 order to `interrogate · deslop` (matching `which-skill` and README).
 - Passed `checks.mjs --strict` (DG-01~DG-14), Chrome CDP `render.mjs --strict` (DV-01~DV-08), and visual inspection at 0 error / 0 warning.
+
+## 2026-12-31 — 28 Skills Consolidation (`grilling` + `adr` + `/glossary`, `/arena` Dual Exit)
+- Synced `hero-{zh,en}`, `architecture-{zh,en}`, and `workflow-{zh,en}` (and exported 2x PNG/SVG) to 28 Skills (`14 Model Primitives + 14 User Commands`), reflecting `grilling`, `adr`, and `/glossary`.
+- Passed `checks.mjs --strict` (DG-01~DG-14), Chrome CDP `render.mjs --strict` (DV-01~DV-08), and visual inspection at 0 error / 0 warning.

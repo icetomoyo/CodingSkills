@@ -8,12 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- **/arena skill**（user-invoked，零常驻负载，20 行，跨宿主自包含）：方案成型前的多候选实战打擂台——隐藏 Rubric 防刷分、隔离目录/worktree 并发试做（多模型宿主优先跨模型、单模型宿主降级为不同切入约束的全新上下文）、独立盲评挑最易维护底座、手工嫁接败者亮点并调用 `verify` 验真
+- **/arena skill**（user-invoked，零常驻负载，跨宿主自包含）：面向高锁定成本、核心模块或多点外溢且存在多条路线的设计/接口/实现（不按行数一刀切），收编原 `DESIGN-IT-TWICE.md`，并发盲评挑底座并手工嫁接亮点；明确双出口（方案/切片直通 `/implement` 或 `/implement-spec`，真代码打擂验真后直通 `code-review`/`pr`）
+- **adr skill**（model-invoked，38 行单文件自包含）与 **/glossary skill**（user-invoked，零常驻负载）：通过 `/arena` 盲评将原 `domain-modeling` 解绑为高 ROI 的防 AI 误改短 ADR 原语（1–3 句 + 代码行内 1 行指针）与按需手动激活的术语冲突工具 `/glossary`
+- **交互式最佳实践手册**（`docs/playbook.html`）：基于 Vismith `warm-studio`（建筑制图总平面）构建单文件零外链离线手册，内置 L0–L3 风险分轨路由器、三道质量闸门解剖、五组高频组合拳与 28 技能检索图谱
 
 ### Changed
-- **deslop**：代码清理模式补充“内联单调用方的薄包装与多余抽象层”，更直接治理过度封装
-- **code-review / retro / tdd / codebase-design / improve-codebase-architecture**：5 处极简微创——`code-review` 汇总前对照真实 `file:line` 复核高危 finding 剔除误报；`retro` 支持用户确认后直接落地确定性检查并用违规样例证真；`tdd` 反模式新增“宁用 `verify` 跑真实面，不写只测 mock 的坏测试”；`DESIGN-IT-TWICE.md` 与 `improve-codebase-architecture` 补全与 `/arena` 的分工边界
-- **which-skill / README / 图示**：同步升级至 30 个 skill（14 原语 + 16 命令），并在 L2 链路中明确先 `/interrogate` 后 `/deslop` 的推荐顺序
+- **质询收口与契约解耦**：`grilling` 成为唯一零跳质询入口（默认纯对话不写盘，收敛硬决策时提议调 `adr`），上游 `to-spec` / `to-tickets` / `improve-codebase-architecture` 附极短行为微锚点；`implement`、`implement-spec`、`code-review` 解耦上游输入，直接消费 `/arena` 等已确认方案与切片；`retro` 补 `docs/adr/` 巡检
+- **自研双技能精修**：`feature-manager` 100% 保留 `FEATURE_LIST.md` 与 `docs/features/` 双层落地机制，Part B 6 节与 `to-spec` 1:1 对齐并补 `/arena` 快轨；`smart-release` 功能零删减，模板与 Monorepo 参考下沉至 `REFERENCE.md`（主 `SKILL.md` 269→51 行）
+- **deslop / code-review / retro / tdd**：`deslop` 补充内联单调用方薄包装与多余抽象层；`code-review` 汇总前对照真实 `file:line` 复核高危项；`retro` 支持确认后直接落地确定性检查并用违规样例证真；`tdd` 反模式补充宁用 `verify` 跑真实面也不写只测 mock 的浅单测
+- **which-skill / README / 图示 / 卫生单测**：全量收敛至 **28 个 skill**（14 原语 + 14 命令），`benchmark/skills-hygiene.test.ts` 新增下线技能孤儿引用守门
+
+### Removed
+- 移除 4 个冗余/重绑技能目录与 1 份重复参考：`grill-me`、`grill-with-docs`（并入零跳 `grilling`）、`domain-modeling`（拆分为 `adr` + `/glossary`）、`wait-what`（纯 no-op 命令）、`codebase-design/DESIGN-IT-TWICE.md`（并入 `/arena`）
 
 ---
 

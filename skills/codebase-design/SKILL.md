@@ -79,11 +79,11 @@ description: 深模块架构设计共享词汇表与原则。当用户想设计�
 ## 深入参考(按需读取)
 
 - **按依赖类型加深一组浅模块**:读 [DEEPENING.md](DEEPENING.md)——四类依赖分类、seam 纪律与"替换而非叠加"测试策略。
-- **并行探索多套截然不同的接口方案**:读 [DESIGN-IT-TWICE.md](DESIGN-IT-TWICE.md)——派 3+ 独立全新上下文子代理从不同极端约束设计接口并对比推荐。
+- **并行探索多套截然不同的接口方案**:提示用户运行 `/arena`（并发多候选独立设计 + 隐藏 Rubric 盲评挑底座 + 手工嫁接）。
 
 ## 与其他 skill 的关系
 
-- `improve-codebase-architecture`:扫描存量代码库寻找加深机会时调用本 skill 取统一词汇与 `DESIGN-IT-TWICE.md`。
+- `improve-codebase-architecture`:扫描存量代码库寻找加深机会时调用本 skill 取统一词汇与 `DEEPENING.md`。
 - `to-spec`:规划模块接口与前置 seam 时,可调用本 skill 校验接口深度。
 - `tdd`:测试聚焦于 pre-agreed seams,与本 skill 的"接口即测试面"同源。
 

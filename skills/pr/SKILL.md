@@ -11,7 +11,7 @@ metadata:
 
 # PR 正文
 
-PR 正文只服务一个判断:评审者该不该合并这个改动。三段顺序固定——先给形状(Summary),再给证据(Evidence),最后给风险(Merge Danger)。正文第一行就是 `## Summary`。领域词汇一律取用户 `GLOSSARY.md` 里的原词,散文压到最短。
+PR 正文只服务一个判断:评审者该不该合并这个改动。三段顺序固定——先给形状(Summary),再给证据(Evidence),最后给风险(Merge Danger)。正文第一行就是 `## Summary`。若项目存在 `GLOSSARY.md` 则沿用其中词汇,否则沿用代码库既有命名,散文压到最短。
 
 ## 模板
 
@@ -84,7 +84,7 @@ PR 正文只服务一个判断:评审者该不该合并这个改动。三段顺�
 - [ ] Evidence 每组 before 都配有 after,对应同一测试 / 命令 / 视角
 - [ ] Door 写明 one-way 或 two-way
 - [ ] Blast Radius 是一个词
-- [ ] 术语取自 `GLOSSARY.md`
+- [ ] 术语沿用 `GLOSSARY.md`（若存在）或代码库既有命名
 
 ## 与其他 skill 的关系
 

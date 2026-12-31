@@ -56,4 +56,4 @@ disable-model-invocation: true
 - `to-spec`:to-tickets 的输入通常是 to-spec 产出的 spec。
 - `implement`:消费本 skill 产出的票作为构建依据。
 - `tdd`:每张追踪弹票的实现遵循 tdd 的 red → green 循环,在 spec 前置确认的 seam 上测试。
-- `grilling`:拆票中遇到范围/依赖的决策分叉,调用 grilling 确认。
+- `grilling`:拆票中遇到范围/依赖的决策分叉,调用 grilling 确认(前沿分轮、编号附推荐、事实先自查)。

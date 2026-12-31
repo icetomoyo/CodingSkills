@@ -11,7 +11,7 @@ disable-model-invocation: true
 ## 综合纪律
 
 1. **只综合,不访谈。** 从已有对话与代码现状中提炼。能自查的事实(代码结构、现有接口、领域词汇)自己查掉。
-2. **关键决策才问人。** 遇到真正的决策分叉(选 A 还是 B、要不要做 X),调用 `grilling` 确认(纪律见 grilling)。
+2. **关键决策才问人。** 遇到真正的决策分叉(选 A 还是 B、要不要做 X),调用 `grilling` 确认(前沿分轮、编号附推荐、事实先自查)。
 3. **用领域语言。** 若项目有 `GLOSSARY.md`(领域词汇表),先读它,让 spec 词汇匹配项目领域语言;尊重涉及区域的 ADR。
 
 ## 测试 seam 前置确认
@@ -58,7 +58,7 @@ seam 与用户预期对齐后再写 spec——这让 Testing Decisions 一节有
 
 ## 产出位置
 
-写好的 spec 融进 **feature 设计块**。设计块路径、Part B 结构与 spec→设计块节的映射见 `feature-manager/DESIGN-BLOCK-FORMAT.md`。写完即终——本 skill 不负责拆票,那是 `to-tickets` 的事。
+写好的 spec 直接写入 **feature 设计块 Part B**（与模板 1:1 对应的 6 节：问题与方案 / 用户故事 / 实现决策 / 测试与验收 / 范围之外 / 实现步骤，详见 `feature-manager/DESIGN-BLOCK-FORMAT.md`）。写完即终——本 skill 不负责拆票，单会话中等改动可直接进 `/implement`，需多票 DAG 再进 `/to-tickets`。
 
 ## 完成判据
 

@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: 扫描存量代码库的浅模块与架构摩擦,生成可视化 HTML 重构报告,并对选中候选展开质询与领域建模。
+description: 扫描存量代码库的浅模块与架构摩擦,生成可视化 HTML 重构报告,并对选中候选展开质询与防误改 ADR 沉淀。
 disable-model-invocation: true
 argument-hint: "[module-or-area]"
 ---
@@ -50,21 +50,21 @@ argument-hint: "[module-or-area]"
 
 ### 3. 选中后质询与收敛
 
-用户选定候选后,同时调用 `grilling` 与 `domain-modeling`,逐轮敲定约束、依赖分类、深模块形态、seam 背后的内容与保留的测试。过程中即时落地副作用:
+用户选定候选后，调用 `grilling`（前沿分轮、编号附推荐、事实先自查），逐轮敲定约束、依赖分类（见 `codebase-design` 的 `DEEPENING.md`）、深模块形态、seam 背后的内容与保留的测试。过程中按需沉淀：
 
-- **新命名的深模块引入了 `GLOSSARY.md` 没有的领域概念** → 当场写入 `GLOSSARY.md`(无文件时懒创建)。
-- **对话中厘清了模糊术语** → 即时更新 `GLOSSARY.md`。
-- **用户带着长期成立的硬理由否决了某候选** → 提议记入 `docs/adr/`,防止未来的架构扫描再次提出同一重构(跳过临时理由如"现在没空")。
-- **需要横向对比多套接口方案** → 调用 `codebase-design` 的 [DESIGN-IT-TWICE.md](../codebase-design/DESIGN-IT-TWICE.md) 并行子代理模式(重大重构需真代码多候选打擂对比时,建议用户运行 `/arena`)。
+- **用户带着长期成立的硬理由否决了某候选，或拍板了难逆转架构约束** → 提议调用 `adr` 记入 `docs/adr/`，防止未来的架构扫描再次提出同一重构（跳过临时理由如“现在没空”）。
+- **发现仓库存在真实命名打架** → 提示用户按需运行 `/glossary` 统一术语，日常无歧义时不主动建词汇表。
+- **需要横向对比多套接口形态或重构实现** → 建议用户运行 `/arena`（支持纸面接口/方案打擂与独立 worktree 真代码打擂）。
 
-质询收敛、方案拍板后,若用户决定排期实施,引导进入构建链:`feature-manager`(登记) → `/to-spec` → `/to-tickets` → `/implement` 或 `/implement-spec`。
+质询收敛、方案拍板后，若用户决定实施：清晰小中型重构直接进 `/implement`；跨多会话或需拆票再走 `feature-manager` → `/to-spec` → `/to-tickets` → `/implement-spec`。
 
-完成判据:选中候选的设计约束与接口方向已敲定,对应的 `GLOSSARY.md`/ADR 变更已落盘,且已给出后续实施入口(或用户决定暂不实施)。
+完成判据：选中候选的设计约束与接口方向已敲定，必要的 ADR 已确认落盘，且已给出后续实施入口（或用户决定暂不实施）。
 
 ## 与其他 skill 的关系
 
-- `codebase-design`:提供深模块词汇表、`DEEPENING.md` 依赖分类与 `DESIGN-IT-TWICE.md` 并行接口设计。
-- `grilling` + `domain-modeling`:第 3 步并行调用,敲定重构方案并同步维护词汇表与 ADR。
-- `feature-manager` / `to-spec`:架构重构拍板后,接入标准构建链落地。
+- `codebase-design`：提供深模块词汇表与 `DEEPENING.md` 依赖分类。
+- `grilling` / `adr`：第 3 步收敛重构方案，按需把防误改硬理由沉淀为短 ADR。
+- `/arena`：多套接口形态或核心重构路线难定夺时横向打擂盲评。
+- `implement` / `feature-manager` / `to-spec`：重构拍板后按规模直通实施或接入标准构建链。
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) — improve-codebase-architecture skill.

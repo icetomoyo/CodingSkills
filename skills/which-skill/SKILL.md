@@ -14,58 +14,60 @@ disable-model-invocation: true
 
 - **L0 · 明确小改 / 单点修复**（意图清楚、局部可逆）：直接 `/implement`（自动走 `tdd` → `verify` → `code-review`）；不建设计块、不拆票。碰公共底层不太放心时，补一次 `/interrogate`。
 - **L1 · 常规功能 / 疑难 Bug**：
-  - 新功能：`feature-manager` →（文字聊不清先 `prototype`）→ `/to-spec` →（需多步再 `/to-tickets`）→ `/implement` → `pr`。
+  - 新功能：先用 `grilling` 对齐边界（交互或状态手感聊不清先 `prototype`）；单会话能做完直接 `/implement`，需留档或跨会话再走 `feature-manager` → `/to-spec` → `/implement` → `pr`。
   - 难查 Bug：`issue-manager` → `diagnosing-bugs` → `/implement` → `issue-manager`。
-- **L2 · 跨模块大功能 / 核心重构**：先 `/improve-codebase-architecture` 或 `/grill-with-docs`（多条靠谱方案难定夺时先跑 `/arena`）→ `/to-spec` → `/to-tickets` → `/implement-spec` → 交付前按需 `/interrogate`（实跑拷问真 Bug 与外溢影响）+ `/deslop`（清理削脂）→ `pr` → `/smart-release` → `/retro`。
-- **L3 · 0→1 新项目**：`/grill-with-docs` 定首批 `GLOSSARY.md` 与关键 ADR（核心架构多路线博弈可跑 `/arena`）→ 先跑通最窄端到端垂直骨架 → 随真实迭代转 L1/L2，并用 `/retro` 把反复踩到的坑沉淀为确定性护栏。
+- **L2 · 核心模块重构 / 高锁定成本多路线改动**：
+  - **多路线难定夺（不按行数，看锁定成本与多点外溢）**：直接 `/arena`（方案/切片打擂完成后直接接 `/implement` 或 `/implement-spec`，**无需重复抄写 `/to-spec`**；真代码打擂验真后直通 `code-review` → `pr`）。
+  - **跨多会话 / 4+ 票复杂工程**：`/improve-codebase-architecture` 或 `grilling` → `/to-spec` → `/to-tickets` → `/implement-spec`；交付前按需 **先 `/interrogate`（实跑抓真 Bug 与外溢）→ 再 `/deslop`（行为等价削脂）** → `pr` → `/smart-release` → `/retro`。
+- **L3 · 0→1 新项目**：`grilling` 对齐核心边界并用 `adr` 锁首批防误改硬决策（核心架构多路线博弈跑 `/arena`）→ 先跑通最窄端到端垂直骨架 → 随真实迭代转 L1/L2；项目长大出现术语打架时按需跑 `/glossary`，并用 `/retro` 把反复踩到的坑沉淀为确定性护栏。
 
 ## 高频单点场景
 
-- **方案成型前有几种思路拿不准，想并行试做、盲评挑底座并嫁接亮点** → `/arena`（比 `prototype` 更完整，带隐藏 Rubric 与盲评）
+- **高锁定成本核心改动或多种架构路线拿不准，想并行试做、盲评挑底座并嫁接亮点** → `/arena`（覆盖纸面接口打擂与真代码 worktree 打擂）
 - **想确认功能真修好了、拿真实运行证据** → `verify`（自然语言自动触发）
 - **写完不太放心，想实跑抓真 Bug 或查会不会炸外围** → `/interrogate`（只读实证拷问，不改代码）
 - **觉得分支代码/文档臃肿、过度封装或 AI 味重，想削薄清理** → `/deslop`（动手削脂，行为等价；文档用 `/deslop --prose`）
-- **想对齐需求或理清思路** → `/grill-me`（纯对话无状态）或 `/grill-with-docs`（边聊边写 `GLOSSARY.md` / ADR）
+- **想对齐需求或理清思路** → `grilling`（自然语言或 `/grilling`，默认纯对话不写盘）
+- **拍板了防未来 AI 误改的硬约束/弃用理由** → `adr`（自然语言或 `/adr`，1–3 句配代码行内指针）
+- **大项目出现真实术语冲突、同一概念被叫出多个别名** → `/glossary`（按需手动激活，平时 0 负载）
 - **查外部资料、国内站点或仓库 git/PR 历史动因** → `agent-fetch` + `research`（自然语言自动触发）
 - **存量架构治理 / 找浅模块重构机会** → `/improve-codebase-architecture` + `codebase-design`
-- **刚才没听懂 / 会话太长换窗口 / 会话结束改环境** → `/wait-what` · `/handoff` · `/retro`
+- **会话太长换窗口 / 会话结束改环境** → `/handoff` · `/retro`
 - **生成人工验收清单 / 写 PR / 发版本** → `/human-test-guide` · `pr` · `/smart-release`
 
-## 权威 Skill 速查表（30 个）
+## 权威 Skill 速查表（28 个）
 
 | skill | 调用 | 一句话 |
 |---|---|---|
 | **Model-invoked（14 个，自然语言自动触发）** | | |
-| grilling | model | 轮次前沿质询原语 |
-| tdd | model | 测试先行红绿循环原语 |
+| grilling | model | 轮次前沿质询原语（零跳直达，默认纯对话不写盘） |
+| adr | model | 防误改短 ADR 原语（1–3 句记录代码看不出的理由，支持代码行内指针） |
+| tdd | model | 测试先行红绿循环原语（拒绝只测 mock 的浅单测） |
 | verify | model | 真实运行面核验与原始取证原语 |
-| code-review | model | 双轴静态代码评审（Standards + Spec） |
+| code-review | model | 双轴静态代码评审（Standards + Spec，汇总前复核高危项） |
 | diagnosing-bugs | model | 硬故障诊断循环（含前提反思与性能清单） |
-| domain-modeling | model | 领域建模原语（`GLOSSARY.md` / ADR） |
 | codebase-design | model | 深模块架构设计共享词汇与原则 |
 | prototype | model | 抛弃式原型（逻辑单页 demo / 现有页 `?variant=` 对比） |
-| feature-manager | model | 管 `FEATURE_LIST.md` 与 feature 设计块生命周期 |
+| feature-manager | model | 管 `FEATURE_LIST.md` 与 `docs/features/` 双层设计块生命周期 |
 | issue-manager | model | 管 `KNOWN_ISSUES.md` 与缺陷生命周期 |
 | research | model | 后台一手源调研（含官方文档与本仓 git/PR 历史考古） |
 | agent-fetch | model | 24 渠道多平台只读抓取（国内站深度覆盖，零安装引擎） |
 | pr | model | PR 正文（Summary / Evidence / Merge Danger） |
 | writing-for-agents | model | 写与审计 agent 消费的文档 |
-| **User-invoked（16 个，人敲 `/name`，零常驻负载）** | | |
-| arena | user | 多候选实战打擂台（隐藏 Rubric + 盲评挑底座 + 手工嫁接） |
-| to-spec | user | 综合对话与代码理解，写入设计块 Part B |
+| **User-invoked（14 个，人敲 `/name`，零常驻负载）** | | |
+| arena | user | 多候选实战打擂台（纸面接口/真代码盲评挑底座 + 手工嫁接 + 直通执行/交付） |
+| to-spec | user | 综合对话与代码理解，写入设计块 Part B（跨会话/需留档时使用） |
 | to-tickets | user | 拆成 tracer-bullet 垂直切片票与依赖 DAG |
-| implement | user | 单票/小功能构建（`tdd` → `verify` → 提交 → `code-review`） |
-| implement-spec | user | 多票 DAG 编排构建（每票全新上下文子代理） |
+| implement | user | 单票/小中型切片构建（直接消费对话、`/arena` 方案、spec 或 issue） |
+| implement-spec | user | 多票/多切片 DAG 编排构建（每片全新上下文子代理，默认单分支串行） |
 | interrogate | user | 只读实证拷问（实跑破拆抓真 Bug + 外溢影响面验证） |
-| deslop | user | 审写分离削脂清理（AI 代码敷衍味 / `--prose` 文档套话） |
+| deslop | user | 审写分离削脂清理（薄包装、废话注释、多余防御与 `--prose` 文档套话） |
 | improve-codebase-architecture | user | 存量架构热点扫描 + HTML 报告 + 重构质询 |
-| smart-release | user | 同步 `CHANGELOG.md` 与版本发布 |
+| glossary | user | 按需解决真实术语冲突并维护 `GLOSSARY.md`（平时零负载） |
+| smart-release | user | 同步 `CHANGELOG.md`、版本文件与发布（细节按需读 `REFERENCE.md`） |
 | human-test-guide | user | 面向人类验收者的手工测试指导 |
-| grill-me | user | 无状态纯对话质询入口（薄委托 `grilling`） |
-| grill-with-docs | user | 边质询边沉淀 `GLOSSARY.md` 与 `docs/adr/` |
-| wait-what | user | 没听懂时沿用当前语言简明重讲 |
 | handoff | user | 轻量会话交接文档 |
-| retro | user | 会话复盘，按严重度产出 7 类环境改进候选 |
+| retro | user | 会话复盘，按严重度产出 7 类改进候选（确认后可直接落地确定性检查与 ADR） |
 | which-skill | user | 本 skill，情景路由与权威索引 |
 
 ## 维护
