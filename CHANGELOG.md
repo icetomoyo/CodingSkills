@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **/arena skill**（user-invoked，零常驻负载，20 行，跨宿主自包含）：方案成型前的多候选实战打擂台——隐藏 Rubric 防刷分、隔离目录/worktree 并发试做（多模型宿主优先跨模型、单模型宿主降级为不同切入约束的全新上下文）、独立盲评挑最易维护底座、手工嫁接败者亮点并调用 `verify` 验真
+
+### Changed
+- **deslop**：代码清理模式补充“内联单调用方的薄包装与多余抽象层”，更直接治理过度封装
+- **which-skill / README / 图示**：同步升级至 30 个 skill（14 原语 + 16 命令），并在 L2 链路中明确先 `/interrogate` 后 `/deslop` 的推荐顺序
+
 ---
 
 ## [0.9.0] - 2026-12-30

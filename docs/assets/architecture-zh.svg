@@ -4,7 +4,7 @@
            role="img"
            aria-labelledby="arch-zh-title arch-zh-desc">
         <title id="arch-zh-title">CodingSkills 双层调用架构与持久化状态图</title>
-        <desc id="arch-zh-desc">展示 15 个零常驻负载的用户调用命令、14 个自动触发的模型原语核心层以及仓库本地 Markdown 持久化记忆之间的调用与读写关系。</desc>
+        <desc id="arch-zh-desc">展示 16 个零常驻负载的用户调用命令、14 个自动触发的模型原语核心层以及仓库本地 Markdown 持久化记忆之间的调用与读写关系。</desc>
         <defs>
 <style><![CDATA[
   :root, svg { --ds-paper: #f7f6f2; --ds-paper2: #FDFDFC; --ds-ink: #1f2430; --ds-muted: #525b6c; --ds-rule: rgba(24, 24, 27, 0.12); --ds-accent: #1d3b8b; --ds-accent-tint: #e7eaf1; --ds-link: #1f5b8f; --ds-font-title: "Noto Serif SC", "Songti SC", Georgia, serif; --ds-font-sans: "PingFang SC", "Microsoft YaHei", Inter, system-ui, sans-serif; --ds-font-mono: "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
@@ -25,7 +25,7 @@
 
         <!-- Layer 1: Zones -->
         <rect x="24" y="24" width="232" height="336" rx="4" fill="#FDFDFC" stroke="rgba(24,24,27,0.16)" stroke-width="1" stroke-dasharray="4,3" />
-        <text x="36" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">01 · USER-INVOKED (15)</text>
+        <text x="36" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">01 · USER-INVOKED (16)</text>
 
         <rect x="312" y="24" width="256" height="336" rx="4" fill="#FDFDFC" stroke="rgba(29,59,139,0.34)" stroke-width="1" stroke-dasharray="4,3" />
         <text x="324" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b" letter-spacing="0.06em">02 · MODEL PRIMITIVES (14)</text>
@@ -67,7 +67,7 @@
         <rect x="40" y="160" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#1f5b8f" stroke-width="1.2" />
         <text x="140" y="188" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">实证拷问与削脂</text>
         <text x="140" y="208" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f5b8f">/interrogate · /deslop</text>
-        <text x="140" y="226" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/human-test-guide</text>
+        <text x="140" y="226" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/arena · /human-test-guide</text>
 
         <rect x="40" y="256" width="200" height="76" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="140" y="284" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">导航、交接与复盘</text>

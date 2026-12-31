@@ -164,7 +164,7 @@ describe('CodingSkills Layer 1 static hygiene', () => {
       const s = byName.get(thin);
       assert.ok(s && s.lines <= 15, `Thin wrapper "${thin}" should stay <= 15 lines (got ${s?.lines})`);
     }
-    for (const added of ['verify', 'interrogate', 'deslop']) {
+    for (const added of ['verify', 'interrogate', 'deslop', 'arena']) {
       const s = byName.get(added);
       assert.ok(s, `Expected new skill "${added}" to exist`);
       assert.ok(s.lines <= 55, `New skill "${added}" should stay concise <= 55 lines (got ${s.lines})`);
