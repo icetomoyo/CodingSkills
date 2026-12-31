@@ -17,6 +17,7 @@ disable-model-invocation: true
   - 新功能：先用 `grilling` 对齐边界（交互或状态手感聊不清先 `prototype`）；单会话能做完直接 `/implement`，需留档或跨会话再走 `feature-manager` → `/to-spec` → `/implement` → `pr`。
   - 难查 Bug：`issue-manager` → `diagnosing-bugs` → `/implement` → `issue-manager`。
 - **L2 · 核心模块重构 / 高锁定成本多路线改动**：
+  - **问题尚有盲区或需多视角权衡/排障**：先跑 `/council`（并行深挖 + 交叉对抗质证），摸清事实与分歧后再定夺。
   - **多路线难定夺（不按行数，看锁定成本与多点外溢）**：直接 `/arena`（方案/切片打擂完成后直接接 `/implement` 或 `/implement-spec`，**无需重复抄写 `/to-spec`**；真代码打擂验真后直通 `code-review` → `pr`）。
   - **跨多会话 / 4+ 票复杂工程**：`/improve-codebase-architecture` 或 `grilling` → `/to-spec` → `/to-tickets` → `/implement-spec`；交付前按需 **先 `/interrogate`（实跑抓真 Bug 与外溢）→ 再 `/deslop`（行为等价削脂）** → `pr` → `/smart-release` → `/retro`。
 - **L3 · 0→1 新项目**：`grilling` 对齐核心边界并用 `adr` 锁首批防误改硬决策（核心架构多路线博弈跑 `/arena`）→ 先跑通最窄端到端垂直骨架 → 随真实迭代转 L1/L2；项目长大出现术语打架时按需跑 `/glossary`，并用 `/retro` 把反复踩到的坑沉淀为确定性护栏。
