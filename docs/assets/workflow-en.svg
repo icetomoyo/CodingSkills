@@ -4,7 +4,7 @@
            role="img"
            aria-labelledby="wf-en-title wf-en-desc">
         <title id="wf-en-title">CodingSkills End-to-End Delivery Workflow</title>
-        <desc id="wf-en-desc">Shows the 5-stage delivery chain from alignment and spec slicing through TDD, real-surface verification, review, deslop, interrogation, and release, fed by research and bug diagnosis tracks.</desc>
+        <desc id="wf-en-desc">Shows the 5-stage delivery chain from alignment and spec slicing through TDD, real-surface verification, review, interrogation, deslop, and release, fed by research and bug diagnosis tracks.</desc>
         <defs>
 <style><![CDATA[
   :root, svg { --ds-paper: #f7f6f2; --ds-paper2: #FDFDFC; --ds-ink: #1f2430; --ds-muted: #525b6c; --ds-rule: rgba(24, 24, 27, 0.12); --ds-accent: #1d3b8b; --ds-accent-tint: #e7eaf1; --ds-link: #1f5b8f; --ds-font-title: Georgia, "Times New Roman", serif; --ds-font-sans: Inter, system-ui, -apple-system, sans-serif; --ds-font-mono: "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
@@ -56,7 +56,7 @@
         <rect x="40" y="72" width="136" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="108" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">1. Align</text>
         <text x="108" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/grill-with-docs</text>
-        <text x="108" y="136" text-anchor="middle" font-size="11" fill="#525b6c">feature · prototype</text>
+        <text x="108" y="136" text-anchor="middle" font-size="11" fill="#525b6c">prototype · /arena</text>
 
         <rect x="204" y="72" width="128" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="268" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">2. Spec &amp; DAG</text>
@@ -71,7 +71,7 @@
         <rect x="544" y="72" width="148" height="80" rx="4" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
         <text x="618" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1d3b8b">4. Review &amp; Proof</text>
         <text x="618" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">code-review</text>
-        <text x="618" y="136" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">deslop · interrogate</text>
+        <text x="618" y="136" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">interrogate · deslop</text>
 
         <rect x="720" y="72" width="120" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="780" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">5. Ship &amp; Retro</text>
@@ -103,7 +103,7 @@
         <!-- Layer 5: Legend Strip -->
         <line x1="24" y1="384" x2="856" y2="384" stroke="rgba(24,24,27,0.12)" stroke-width="1" />
         <rect x="24" y="400" width="14" height="14" rx="2" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
-        <text x="46" y="411" font-size="12" fill="#525b6c">v0.9 Core Gates (real-surface verify + separate-context deslop/interrogate)</text>
+        <text x="46" y="411" font-size="12" fill="#525b6c">v0.9 Core Gates (real-surface verify + separate-context interrogate/deslop)</text>
 
         <line x1="504" y1="407" x2="532" y2="407" stroke="#1d3b8b" stroke-width="1.5" />
         <text x="540" y="411" font-size="12" fill="#525b6c">Main Flow</text>

@@ -8,3 +8,7 @@
 - Inherited updated `archival-ink` tokens from `.vismith/contract.json`.
 - Added self-contained `docs/diagrams/hero-zh.html` & `hero-en.html` sources and refreshed `architecture`, `workflow`, and `agent-fetch` diagrams for 29 Skills (`14 Model Primitives + 15 User Commands`, highlighting `verify`, `/interrogate`, `/deslop`).
 - Verified all 8 HTML+SVG diagrams at 0 error / 0 warning on both `checks.mjs --strict` (DG-01~DG-14) and Chrome CDP `render.mjs --strict` (DV-01~DV-08) with visual inspection of exported 2x PNGs.
+
+## 2026-12-31 — 30 Skills & Workflow Diagram Sync (`/arena` + `interrogate -> deslop`)
+- Synced `docs/diagrams/workflow-zh.html` & `workflow-en.html` (and exported 2x PNG/SVG) to include `/arena` in Stage 1 and unify Stage 4 order to `interrogate · deslop` (matching `which-skill` and README).
+- Passed `checks.mjs --strict` (DG-01~DG-14), Chrome CDP `render.mjs --strict` (DV-01~DV-08), and visual inspection at 0 error / 0 warning.

@@ -114,7 +114,7 @@ python skills/agent-fetch/scripts/fetch.py bilibili comments BV1xx411c7mD --limi
 | [`grilling`](skills/grilling/SKILL.md) | Batched frontier interrogation with numbered options & recommendations | — |
 | [`tdd`](skills/tdd/SKILL.md) | Red-green TDD loop with pre-agreed seams (refactoring kept outside the loop) | — |
 | [`verify`](skills/verify/SKILL.md) | Real-surface verification primitive capturing raw runtime evidence (no proxy greens) | — |
-| [`code-review`](skills/code-review/SKILL.md) | Dual-axis parallel review (Coding Standards + Spec Fidelity, incl. uncommitted diff) | [`SMELL-BASELINE.md`](skills/code-review/SMELL-BASELINE.md) |
+| [`code-review`](skills/code-review/SKILL.md) | Dual-axis parallel review (Coding Standards + Spec Fidelity; verifies high findings against `file:line`) | [`SMELL-BASELINE.md`](skills/code-review/SMELL-BASELINE.md) |
 | [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | Closed-loop root-cause diagnosis (feedback loop → repro → hypothesis & premise check → probe) | [`PERF-CHECKLIST.md`](skills/diagnosing-bugs/PERF-CHECKLIST.md) · [`hitl-loop.template.sh`](skills/diagnosing-bugs/scripts/hitl-loop.template.sh) |
 | [`domain-modeling`](skills/domain-modeling/SKILL.md) | Challenge domain terminology; maintain `GLOSSARY.md` and evolving ADRs | [`GLOSSARY-FORMAT.md`](skills/domain-modeling/GLOSSARY-FORMAT.md) · [`ADR-FORMAT.md`](skills/domain-modeling/ADR-FORMAT.md) |
 | [`codebase-design`](skills/codebase-design/SKILL.md) | Shared vocabulary & principles for deep modules (Depth / Seam / Deletion Test) | [`DEEPENING.md`](skills/codebase-design/DEEPENING.md) · [`DESIGN-IT-TWICE.md`](skills/codebase-design/DESIGN-IT-TWICE.md) |
@@ -145,7 +145,7 @@ python skills/agent-fetch/scripts/fetch.py bilibili comments BV1xx411c7mD --limi
 | [`/wait-what`](skills/wait-what/SKILL.md) | Plain-language reset when an explanation gets too dense (respects current language) |
 | [`/handoff`](skills/handoff/SKILL.md) | Lightweight timestamped session handoff with stale-state verification guard |
 | [`/which-skill`](skills/which-skill/SKILL.md) | Authoritative scenario router (the only command you need to remember) |
-| [`/retro`](skills/retro/SKILL.md) | End-of-session retrospective outputting severity-ranked agent environment upgrades |
+| [`/retro`](skills/retro/SKILL.md) | End-of-session retrospective outputting severity-ranked upgrades (can implement confirmed checks) |
 
 ---
 

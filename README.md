@@ -114,7 +114,7 @@ python skills/agent-fetch/scripts/fetch.py bilibili comments BV1xx411c7mD --limi
 | [`grilling`](skills/grilling/SKILL.md) | 轮次批量质询原语（每题编号附推荐答案，事实未查清前不抢问） | — |
 | [`tdd`](skills/tdd/SKILL.md) | 测试先行红绿循环（pre-agreed seams，重构与循环解耦） | — |
 | [`verify`](skills/verify/SKILL.md) | 真实运行面核验与原始取证原语（拒绝以编译通过或 mock 单测替代真跑） | — |
-| [`code-review`](skills/code-review/SKILL.md) | 双轴并行评审（编码规范 + 需求 Spec 忠实度，覆盖未提交改动） | [`SMELL-BASELINE.md`](skills/code-review/SMELL-BASELINE.md) |
+| [`code-review`](skills/code-review/SKILL.md) | 双轴并行评审（编码规范 + 需求 Spec 忠实度，汇总前复核高危项，覆盖未提交改动） | [`SMELL-BASELINE.md`](skills/code-review/SMELL-BASELINE.md) |
 | [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | 硬故障闭环诊断（反馈循环 → 复现 → 假设与前提反思 → 探针 → 修复） | [`PERF-CHECKLIST.md`](skills/diagnosing-bugs/PERF-CHECKLIST.md) · [`hitl-loop.template.sh`](skills/diagnosing-bugs/scripts/hitl-loop.template.sh) |
 | [`domain-modeling`](skills/domain-modeling/SKILL.md) | 领域建模与术语挑战，维护统一语言与架构演进 | [`GLOSSARY-FORMAT.md`](skills/domain-modeling/GLOSSARY-FORMAT.md) · [`ADR-FORMAT.md`](skills/domain-modeling/ADR-FORMAT.md) |
 | [`codebase-design`](skills/codebase-design/SKILL.md) | 深模块架构设计共享词汇与原则（Depth / Seam / Deletion Test） | [`DEEPENING.md`](skills/codebase-design/DEEPENING.md) · [`DESIGN-IT-TWICE.md`](skills/codebase-design/DESIGN-IT-TWICE.md) |
@@ -145,7 +145,7 @@ python skills/agent-fetch/scripts/fetch.py bilibili comments BV1xx411c7mD --limi
 | [`/wait-what`](skills/wait-what/SKILL.md) | 没听懂时沿用当前对话语言，先锚定背景再简明直白重讲 |
 | [`/handoff`](skills/handoff/SKILL.md) | 轻量会话交接（带时间戳与过期状态核对警示） |
 | [`/which-skill`](skills/which-skill/SKILL.md) | 权威情景路由导航中心（平时只需记住这一个命令） |
-| [`/retro`](skills/retro/SKILL.md) | 编码会话复盘，按严重度产出 7 类 Agent 环境改进候选 |
+| [`/retro`](skills/retro/SKILL.md) | 编码会话复盘，按严重度产出 7 类改进候选（确认后可直接落地确定性检查） |
 
 ---
 
