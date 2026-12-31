@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [0.10.0] - 2026-12-31
+
+通过 `/arena` 盲评与三方源码交叉重构完成 **30 → 28 技能收敛融合**（14 Model 原语 + 14 User 零负载命令）：质询零跳合一、将 `domain-modeling` 解绑为防 AI 误改的 `adr` 原语与按需 `/glossary`、打通 `/arena` ↔ `/implement` / `/implement-spec` / `code-review` 全链路契约、精修自研 `feature-manager` 与 `smart-release`，并上线离线交互式最佳实践手册 `docs/playbook.html`。
+
 ### Added
 - **/arena skill**（user-invoked，零常驻负载，跨宿主自包含）：面向高锁定成本、核心模块或多点外溢且存在多条路线的设计/接口/实现（不按行数一刀切），收编原 `DESIGN-IT-TWICE.md`，并发盲评挑底座并手工嫁接亮点；明确双出口（方案/切片直通 `/implement` 或 `/implement-spec`，真代码打擂验真后直通 `code-review`/`pr`）
 - **adr skill**（model-invoked，38 行单文件自包含）与 **/glossary skill**（user-invoked，零常驻负载）：通过 `/arena` 盲评将原 `domain-modeling` 解绑为高 ROI 的防 AI 误改短 ADR 原语（1–3 句 + 代码行内 1 行指针）与按需手动激活的术语冲突工具 `/glossary`

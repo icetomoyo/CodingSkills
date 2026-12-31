@@ -4,7 +4,7 @@
 
 [简体中文](README.md) &ensp;·&ensp; **English**
 
-![Version v0.9.0](https://img.shields.io/badge/Version-v0.9.0-1d3b8b?style=flat-square)
+![Version v0.10.0](https://img.shields.io/badge/Version-v0.10.0-1d3b8b?style=flat-square)
 ![28 Skills](https://img.shields.io/badge/Skills-28%20(14%20Primitives%20%2B%2014%20Cmds)-1f2430?style=flat-square)
 ![agent-fetch 24 Channels](https://img.shields.io/badge/agent--fetch-24%20Channels%20Zero--Install-1f5b8f?style=flat-square)
 ![MIT License](https://img.shields.io/badge/License-MIT-525b6c?style=flat-square)
