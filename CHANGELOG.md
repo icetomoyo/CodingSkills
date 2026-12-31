@@ -7,11 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [1.0.0] - 2026-12-31
+
+CodingSkills 首个正式大版本（**29 个自包含 Skill：14 Model 原语 + 15 User 零负载命令**），完成“人对齐方向 × 多视角对抗会审 × 同题打擂选优 × 机实证真伪 × 审写分离去敷衍 × 24 渠道零安装抓取”的完整闭环。
+
 ### Added
 - **/council skill**（user-invoked，零常驻负载，16 行，跨宿主自包含）：通用多视角并行深挖与交叉对抗讨论——按互补切面或对抗立场并发派发全新上下文子代理独立查证一手证据，存在分歧或高风险断言时交叉送交对立视角/复核代理做对抗质证（高度收敛时不空转），最终输出站住脚的共识、被证伪假设、需人拍板的残余分歧与下一步建议；与单路 `research` 及同题竞标 `/arena` 三者严格正交
 
 ### Changed
-- **which-skill / README / 图示 / playbook.html / 卫生单测**：同步纳入 `/council`（总计 29 个 skill：14 原语 + 15 命令）
+- **arena / which-skill**：`/arena` 第 4 步极度发散回炉对齐补上 `grilling` 或 `/council` 接力指针；`/which-skill` L2 路由同步补入 `/council` 入口
+- **README / 图示 / playbook.html / 卫生单测**：全量同步至 **v1.0.0** 与 **29 个 skill**（14 原语 + 15 命令）
 
 ---
 
