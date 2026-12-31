@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **deslop**：代码清理模式补充“内联单调用方的薄包装与多余抽象层”，更直接治理过度封装
+- **code-review / retro / tdd / codebase-design / improve-codebase-architecture**：5 处极简微创——`code-review` 汇总前对照真实 `file:line` 复核高危 finding 剔除误报；`retro` 支持用户确认后直接落地确定性检查并用违规样例证真；`tdd` 反模式新增“宁用 `verify` 跑真实面，不写只测 mock 的坏测试”；`DESIGN-IT-TWICE.md` 与 `improve-codebase-architecture` 补全与 `/arena` 的分工边界
 - **which-skill / README / 图示**：同步升级至 30 个 skill（14 原语 + 16 命令），并在 L2 链路中明确先 `/interrogate` 后 `/deslop` 的推荐顺序
 
 ---

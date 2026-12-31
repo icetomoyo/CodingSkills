@@ -55,7 +55,7 @@ argument-hint: "[module-or-area]"
 - **新命名的深模块引入了 `GLOSSARY.md` 没有的领域概念** → 当场写入 `GLOSSARY.md`(无文件时懒创建)。
 - **对话中厘清了模糊术语** → 即时更新 `GLOSSARY.md`。
 - **用户带着长期成立的硬理由否决了某候选** → 提议记入 `docs/adr/`,防止未来的架构扫描再次提出同一重构(跳过临时理由如"现在没空")。
-- **需要横向对比多套接口方案** → 调用 `codebase-design` 的 [DESIGN-IT-TWICE.md](../codebase-design/DESIGN-IT-TWICE.md) 并行子代理模式。
+- **需要横向对比多套接口方案** → 调用 `codebase-design` 的 [DESIGN-IT-TWICE.md](../codebase-design/DESIGN-IT-TWICE.md) 并行子代理模式(重大重构需真代码多候选打擂对比时,建议用户运行 `/arena`)。
 
 质询收敛、方案拍板后,若用户决定排期实施,引导进入构建链:`feature-manager`(登记) → `/to-spec` → `/to-tickets` → `/implement` 或 `/implement-spec`。
 

@@ -1,6 +1,6 @@
 # Design It Twice(并行设计两遍以上)
 
-当用户想为某个加深候选或关键模块探索截然不同的接口形态时,使用本并行子代理模式。源自 Ousterhout 的 *Design It Twice*:第一个想法很少是最好的那个。
+当用户想为某个加深候选或关键模块探索截然不同的接口形态时,使用本并行子代理模式。源自 Ousterhout 的 *Design It Twice*:第一个想法很少是最好的那个。本模式用于横向对比**纸面接口形状**;若需要多个候选真写出可运行方案/代码、按隐藏标准盲评并嫁接亮点,建议用户运行 `/arena`。
 
 全文使用 [SKILL.md](SKILL.md) 的词汇(**module**、**interface**、**seam**、**adapter**、**leverage**、**locality**)。
 
