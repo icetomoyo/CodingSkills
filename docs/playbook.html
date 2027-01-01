@@ -1272,7 +1272,7 @@
         <article class="law-item">
           <span class="law-kicker"><span class="dot dot-human" aria-hidden="true"></span>按不确定性分轨</span>
           <h3>先对齐再写码：小改走快车道，大改过垂直切片 DAG</h3>
-          <p>最贵的返工不是写慢了，而是写错方向。明确单点修复直走 <code>/implement</code>；核心模块或多路线博弈直接上 <code>/arena</code>（方案与切片直通执行，无需重复抄写 <code>/to-spec</code>）；跨多会话大工程再走 <code>/to-spec → /to-tickets → /implement-spec</code>。</p>
+          <p>最贵的返工不是写慢了，而是写错方向。明确单点修复直走 <code>/implement</code>；易有盲区的复杂决策与排障先跑 <code>/council</code> 多视角交叉质证；高锁定成本多路线直接上 <code>/arena</code>（方案与切片直通执行，无需重复抄写 <code>/to-spec</code>）；跨多会话大工程再走 <code>/to-spec → /to-tickets → /implement-spec</code>。</p>
           <p class="law-proof"><strong>操作铁律：</strong>平时无需背下 29 个技能名——只要记住 <code>/which-skill</code>，一句话说明处境即可拿到下一步唯一推荐命令。</p>
         </article>
 
@@ -1582,10 +1582,10 @@ cp -r CodingSkills/skills/* ~/.agents/skills/
         l2: {
           when: "核心模块改动、跨模块大功能，或高锁定成本/多点外溢的多路线重构。",
           cost: "arena 直通执行 · 零盲区交付",
-          cmd: "/arena 先定底座与切片 → 直接 /implement（或重切片用 /implement-spec）",
+          cmd: "/council 消盲区（按需）→ /arena 定底座与切片 → 直接 /implement（或 /implement-spec）",
           guard: "<strong>防翻车提醒：</strong><code>/arena</code> 已出方案与切片时直接进执行，不重复抄写 <code>/to-spec</code>；交付前严守 <strong>先 <code>/interrogate</code> 后 <code>/deslop</code></strong>，关键弃用理由用 <code>adr</code> 落盘。",
           steps: [
-            { owner: "human", ownerText: "人拍板", skill: "/arena · adr", note: "多路线盲评挑底座嫁接亮点，防误改硬约束记短 ADR" },
+            { owner: "human", ownerText: "人拍板", skill: "/council · /arena · adr", note: "盲区多先多视角交叉质证，多路线盲评挑底座并记短 ADR" },
             { owner: "human", ownerText: "跨会话才用", skill: "/to-spec → /to-tickets", note: "4+ 票复杂工程落盘 DAG；arena 已有切片直接跳过" },
             { owner: "machine", ownerText: "机实证", skill: "/implement(-spec)", note: "单会话亲手做或每片派全新上下文子代理 + verify" },
             { owner: "gate", ownerText: "审写分离", skill: "/interrogate → /deslop", note: "先只读抓真病与外溢，再行为等价削脂清理" },

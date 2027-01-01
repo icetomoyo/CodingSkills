@@ -24,7 +24,7 @@ AI 编程代理写代码常见的翻车方式只有两种：没对齐方向就�
 | 常见痛点 | CodingSkills 的做法 |
 |---|---|
 | 提示词过长，每轮对话白烧上下文 | **调用二分**：14 个高频原语由自然语言触发；15 个流程与专项命令设 `disable-model-invocation: true`，平时零上下文成本，人敲 `/name` 才加载。 |
-| 代理埋头写完，返工才发现跑偏 | **按处境分流**：小改动直走 `/implement`；高锁定成本多路线先跑 `/arena` 并直通执行；跨多会话工程再走 `/to-spec` → `/to-tickets` → `/implement-spec`。 |
+| 代理埋头写完，返工才发现跑偏 | **按处境分流**：小改动直走 `/implement`；易有单线程盲区的复杂选型与排障先跑 [`/council`](skills/council/SKILL.md) 多视角交叉质证；高锁定成本多路线再跑 [`/arena`](skills/arena/SKILL.md) 并直通执行；跨多会话工程走 `/to-spec` → `/to-tickets` → `/implement-spec`。 |
 | 单测绿了，实际运行却坏着或带一堆 AI 敷衍味 | **实证与削脂分离**：17 行 [`verify`](skills/verify/SKILL.md) 原语在真实运行面取证；高风险交付前用只读 [`/interrogate`](skills/interrogate/SKILL.md) 实跑破拆并查外溢影响，用 [`/deslop`](skills/deslop/SKILL.md) 审写分离削薄冗余代码与废话注释。 |
 | 长会话压缩丢记忆，国内一手资料抓不到 | **仓库级持久化 + 零安装抓取**：状态存在 `FEATURE_LIST.md`、`KNOWN_ISSUES.md`、`docs/adr/` 与 `HANDOFF.md`（按需用 `/glossary` 管 `GLOSSARY.md`）；内置纯 Python 标准库 [`agent-fetch`](skills/agent-fetch/SKILL.md) 覆盖 24 个国内外高频站点。 |
 
@@ -56,9 +56,9 @@ AI 编程代理写代码常见的翻车方式只有两种：没对齐方向就�
 |---|---|
 | **L0 · 明确小改 / 单点修复** | 直接 `/implement`（改行为前 `tdd` → `verify` 真实面取证 → 提交 → `code-review`）；不建设计块，碰公共底层补一次 `/interrogate` |
 | **L1 · 常规功能 / 疑难 Bug** | 功能先 `grilling` 对齐（按需 `prototype`），单会话直走 `/implement`，需留档再走 `feature-manager` → `/to-spec` → `/implement`；硬 Bug 走 `issue-manager` → `diagnosing-bugs` → `/implement` |
-| **L2 · 核心模块重构 / 多路线高风险改动** | 多路线难定夺先跑 `/arena`（方案/切片直接进 `/implement` 或 `/implement-spec`，真代码打擂验真后直通 `code-review`）；跨多会话大工程走 `/to-spec` → `/to-tickets` → `/implement-spec` → 按需 `/interrogate` → `/deslop` → `pr` → `/smart-release` → `/retro` |
+| **L2 · 核心模块重构 / 多路线高风险改动** | 盲区多的跨模块决策先按需跑 `/council` 多视角交叉质证，多路线难定夺再跑 `/arena`（方案/切片直接进 `/implement` 或 `/implement-spec`，真代码打擂验真后直通 `code-review`）；跨多会话大工程走 `/to-spec` → `/to-tickets` → `/implement-spec` → 按需 `/interrogate` → `/deslop` → `pr` → `/smart-release` → `/retro` |
 | **L3 · 0→1 新项目启航** | `grilling` 对齐边界并用 `adr` 锁首批防误改决策 → 先跑通最窄端到端垂直骨架 → 随迭代转 L1/L2，遇命名打架按需跑 `/glossary` 并用 `/retro` 沉淀确定性护栏 |
-| **复杂分析 / 对抗讨论** | 跨模块决策、疑难排障、风险评审或广度调研易有单线程盲区时跑 `/council`（多视角并行深挖 + 交叉对抗质证 + 证据收敛），需多套完整实现再接 `/arena` |
+| **`/council` · 复杂分析 / 对抗讨论** | 跨模块决策、疑难排障、风险评审或广度调研易有单线程盲区时跑 `/council`（多视角并行深挖 + 交叉对抗质证 + 证据收敛），需多套完整实现再接 `/arena` |
 | **一手资料调研 / 查历史动因** | `agent-fetch` 抓取微信/知乎/掘金/B站/GitHub 原文 → `research` 后台子代理查官方文档或本仓 `git`/`PR` 历史产出 `docs/research/*.md` |
 
 ---

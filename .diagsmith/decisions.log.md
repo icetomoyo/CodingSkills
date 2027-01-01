@@ -16,3 +16,7 @@
 ## 2026-12-31 — 28 Skills Consolidation (`grilling` + `adr` + `/glossary`, `/arena` Dual Exit)
 - Synced `hero-{zh,en}`, `architecture-{zh,en}`, and `workflow-{zh,en}` (and exported 2x PNG/SVG) to 28 Skills (`14 Model Primitives + 14 User Commands`), reflecting `grilling`, `adr`, and `/glossary`.
 - Passed `checks.mjs --strict` (DG-01~DG-14), Chrome CDP `render.mjs --strict` (DV-01~DV-08), and visual inspection at 0 error / 0 warning.
+
+## 2027-01-01 — Highlight `/council` Across Hero, Architecture & Workflow Diagrams
+- Refined `hero-{zh,en}`, `architecture-{zh,en}`, and `workflow-{zh,en}` (and re-exported 2x PNG/SVG) so `/council` surfaces alongside `/arena` in Hero `01 ALIGN`, Architecture `Debate, Proof & Cleanup`, and Workflow Stage 1 (`1. Align`), while preserving `maxFocal: 2` and all `.diagsmith/contract.json` invariants.
+- Passed `checks.mjs --strict` (DG-01~DG-14), Chrome CDP `render.mjs --strict` (DV-01~DV-08), and six-dimension visual inspection on all 6 diagrams at `0 error, 0 warning`.

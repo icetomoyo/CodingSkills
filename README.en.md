@@ -24,7 +24,7 @@ Stuffing rigid rulebooks into system prompts burns context and degrades reasonin
 | Failure Mode | How CodingSkills Addresses It |
 |---|---|
 | Prompt bloat eats the context window | **Two-layer invocation**: 14 primitives trigger via natural language; 15 workflow and specialist commands set `disable-model-invocation: true` for zero standing context cost until invoked with `/name`. |
-| Agents build in the wrong direction | **Right-sized routing**: small fixes enter straight at `/implement`; high-lock-in competing paths run `/arena` straight into execution; multi-session work steps through `/to-spec` → `/to-tickets` → `/implement-spec`. |
+| Agents build in the wrong direction | **Right-sized routing**: small fixes enter straight at `/implement`; blind-spot-prone decisions and complex triage run [`/council`](skills/council/SKILL.md) for parallel cross-examination; high-lock-in competing paths run [`/arena`](skills/arena/SKILL.md) straight into execution; multi-session work steps through `/to-spec` → `/to-tickets` → `/implement-spec`. |
 | Mocked tests pass while real behavior breaks or gathers AI slop | **Separate proof and cleanup**: a 17-line [`verify`](skills/verify/SKILL.md) primitive checks changes on real surfaces; [`/interrogate`](skills/interrogate/SKILL.md) runs read-only adversarial repros and blast-radius checks; [`/deslop`](skills/deslop/SKILL.md) strips redundant code and comments in a separate pass. |
 | Compaction drops context and agents miss Chinese primary sources | **Git trackers + zero-install fetching**: living state resides in `FEATURE_LIST.md`, `KNOWN_ISSUES.md`, `docs/adr/`, and `HANDOFF.md` (with optional `/glossary`); the stdlib Python [`agent-fetch`](skills/agent-fetch/SKILL.md) CLI reads 24 Chinese and global platforms. |
 
@@ -56,9 +56,9 @@ You do not need to memorize 29 skills — **remember `/which-skill`** and descri
 |---|---|
 | **L0 · Clear small fix** | Run `/implement` directly (`tdd` → `verify` → commit → `code-review`); skip specs and tickets. Add `/interrogate` when touching shared foundations. |
 | **L1 · Standard feature or hard bug** | Feature: align with `grilling` (optional `prototype`) → `/implement` for single-session work, or `feature-manager` → `/to-spec` → `/implement`. Bug: `issue-manager` → `diagnosing-bugs` → `/implement`. |
-| **L2 · Core refactor or high-lock-in change** | Run `/arena` when competing paths carry high lock-in (plan/slices feed straight into `/implement` or `/implement-spec`; code bakeoffs go straight to `code-review`); multi-session work uses `/to-spec` → `/to-tickets` → `/implement-spec` → `/interrogate` → `/deslop` → `pr` → `/smart-release` → `/retro`. |
+| **L2 · Core refactor or high-lock-in change** | Run `/council` first when blind spots or cross-module trade-offs dominate, then `/arena` when competing paths carry high lock-in (plan/slices feed straight into `/implement` or `/implement-spec`; code bakeoffs go straight to `code-review`); multi-session work uses `/to-spec` → `/to-tickets` → `/implement-spec` → `/interrogate` → `/deslop` → `pr` → `/smart-release` → `/retro`. |
 | **L3 · Greenfield 0→1 start** | Align boundaries with `grilling` and lock initial anti-regression choices in `adr` → build the thinnest end-to-end vertical slice → transition to L1/L2, run `/glossary` only if terms collide, and harden guardrails via `/retro`. |
-| **Multi-angle debate & cross-verification** | Run `/council` for complex decisions, incident diagnosis, risk reviews, or wide analysis (parallel perspectives + adversarial cross-check + evidence synthesis); follow with `/arena` if competing implementations need a bakeoff. |
+| **`/council` · Multi-angle debate & cross-verification** | Run `/council` for complex decisions, incident diagnosis, risk reviews, or wide analysis (parallel perspectives + adversarial cross-check + evidence synthesis); follow with `/arena` if competing implementations need a bakeoff. |
 | **Primary-source research & git archaeology** | `agent-fetch` grabs WeChat/Zhihu/Juejin/Bilibili/GitHub originals → `research` background agent checks official docs or repo git/PR history into `docs/research/*.md`. |
 
 ---

@@ -4,7 +4,7 @@
            role="img"
            aria-labelledby="wf-zh-title wf-zh-desc">
         <title id="wf-zh-title">CodingSkills 端到端工程交付与实证链路图</title>
-        <desc id="wf-zh-desc">展示需求对齐、规格拆票、构建与真实运行面核验、评审与拷问削脂、交付复盘五阶段主链，以及底部调研抓取与缺陷诊断两条支路。</desc>
+        <desc id="wf-zh-desc">展示需求对齐（含 /council 对抗会审与 /arena 打擂台）、规格拆票、构建与真实运行面核验、评审与拷问削脂、交付复盘五阶段主链，以及底部调研抓取与缺陷诊断两条支路。</desc>
         <defs>
 <style><![CDATA[
   :root, svg { --ds-paper: #f7f6f2; --ds-paper2: #FDFDFC; --ds-ink: #1f2430; --ds-muted: #525b6c; --ds-rule: rgba(24, 24, 27, 0.12); --ds-accent: #1d3b8b; --ds-accent-tint: #e7eaf1; --ds-link: #1f5b8f; --ds-font-title: "Noto Serif SC", "Songti SC", Georgia, serif; --ds-font-sans: "PingFang SC", "Microsoft YaHei", Inter, system-ui, sans-serif; --ds-font-mono: "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
@@ -55,10 +55,10 @@
         <text x="604" y="200" text-anchor="middle" font-size="11" fill="#525b6c">根因转入修复</text>
 
         <!-- Layer 4: Nodes (9 nodes total, 2 focal) -->
-        <rect x="40" y="72" width="136" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <rect x="40" y="72" width="136" height="80" rx="4" fill="#FFFFFF" stroke="#1f5b8f" stroke-width="1.2" />
         <text x="108" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">1. 登记对齐</text>
-        <text x="108" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">grilling · adr</text>
-        <text x="108" y="136" text-anchor="middle" font-size="11" fill="#525b6c">prototype · /arena</text>
+        <text x="108" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f5b8f">/council · /arena</text>
+        <text x="108" y="136" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">grilling · adr</text>
 
         <rect x="204" y="72" width="128" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="268" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">2. 规格拆票</text>
