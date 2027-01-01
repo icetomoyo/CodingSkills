@@ -228,3 +228,4 @@ GLOSSARY.md                   # 按需领域词汇表 (/glossary)
 - 核心工程技能（`implement`、`implement-spec`、`diagnosing-bugs`、`adr`、`glossary`、`codebase-design`、`improve-codebase-architecture`、`prototype`、`code-review`、`grilling`、`handoff`、`tdd`、`to-spec`、`to-tickets`、`research`、`pr`、`retro`、`writing-for-agents`）改编自 [mattpocock/skills](https://github.com/mattpocock/skills)（MIT License）。
 - `verify`、`/interrogate`、`/deslop`、`/arena` 与性能测量核对清单受 [cursor/plugins](https://github.com/cursor/plugins)（`pstack` 与 `cursor-team-kit`，MIT License）中“对抗 AI Slop 与真实运行面举证”理念启发，按跨模型极简自包含原则重新设计。
 - `agent-fetch` 的只读信封、公开优先路由与错误码状态机设计受 [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach)（MIT License）启发，围绕国内高频站点与零安装标准库运行时进行了重新架构。
+- `/council` 的多视角盲态取证与匿名交叉质证机制受 Andrej Karpathy 的 *LLM Council* 及红队对抗审议（Red-Team Deliberation）思路启发。
