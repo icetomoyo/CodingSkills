@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **grilling**：收紧 `description`（去日常泛词与硬编码调用方枚举）；推荐答案附关键取舍；事实自查后“查实前提有误先挑明”；单轮轻标 `[待记 ADR]` 防长对话遗忘；收尾复述锚定已拍板决策、关键边界与不做项（如有），并明确被上游局部调用时仅收口该分叉即返
+- **to-spec / improve-codebase-architecture / to-tickets / adr**：上游调用 `grilling` 改为显式加载（去掉可能诱发跳过全文的 12 字微锚点，并在 `to-spec` 限定局部收口即返）；移除 `to-tickets` 文末空挂引用与 `adr` 描述中的硬编码调用方枚举
+
 ---
 
 ## [1.0.0] - 2026-12-31

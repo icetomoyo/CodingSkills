@@ -1,6 +1,6 @@
 ---
 name: adr
-description: 架构决策记录（ADR）原语。当需要沉淀或修订 docs/adr/、锁住防未来 AI 误改的硬约束或刻意偏离，或被 grilling、arena、improve-codebase-architecture、retro 触达时使用。
+description: 架构决策记录（ADR）原语。当需要沉淀或修订 docs/adr/、锁住防未来 AI 误改的硬约束或刻意偏离时使用。
 argument-hint: "[决策主题]"
 ---
 
