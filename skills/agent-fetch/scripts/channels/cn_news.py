@@ -1,4 +1,11 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: MPL-2.0
+# Copyright (c) 2026-2027 Wei Zhang (张伟) / KodaX-AI
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 """Chinese tech & finance news: 36Kr (36氪), WallstreetCN (华尔街见闻), Huxiu (虎嗅), ITHome (IT之家), CLS (财联社)."""
 
 from __future__ import annotations

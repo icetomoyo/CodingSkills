@@ -4,10 +4,10 @@
 
 **简体中文** &ensp;·&ensp; [English](README.en.md)
 
-![Version v1.0.0](https://img.shields.io/badge/Version-v1.0.0-1d3b8b?style=flat-square)
+![Version v1.0.1](https://img.shields.io/badge/Version-v1.0.1-1d3b8b?style=flat-square)
 ![29 Skills](https://img.shields.io/badge/Skills-29%20(14%20Primitives%20%2B%2015%20Cmds)-1f2430?style=flat-square)
 ![agent-fetch 24 Channels](https://img.shields.io/badge/agent--fetch-24%20Channels%20Zero--Install-1f5b8f?style=flat-square)
-![MIT License](https://img.shields.io/badge/License-MIT-525b6c?style=flat-square)
+[![MPL-2.0 License](https://img.shields.io/badge/License-MPL--2.0-525b6c?style=flat-square)](LICENSE)
 
 [交互式最佳实践手册](docs/playbook.html) &ensp;·&ensp; [设计理念](#为什么是-codingskills) &ensp;·&ensp; [架构与记忆](#双层架构与持久化记忆) &ensp;·&ensp; [工作流与级别路由](#端到端交付与处境路由) &ensp;·&ensp; [agent-fetch](#特色引擎agent-fetch24-渠道国内外只读抓取) &ensp;·&ensp; [29 个 Skill 清单](#29-个-skill-全景清单) &ensp;·&ensp; [快速安装](#快速开始)
 
@@ -187,6 +187,10 @@ CodingSkills/
 ├── benchmark/                # Skill Eval 评测底座、静态单测与多模型实证
 ├── .vismith/ & .diagsmith/   # 视觉与图表设计契约（archival-ink 印版宣石与群青）
 ├── .wordsmith/               # 双语文风与事实保真契约
+├── LICENSE                   # Mozilla Public License 2.0 (MPL-2.0)
+├── NOTICE                    # 版权署名、商业双授权与第三方溯源声明
+├── CONTRIBUTING.md           # 贡献者许可协议 (CLA) 与源码头规范
+├── THIRD_PARTY_NOTICES.md    # 第三方宽松协议台账与洁净室边界
 ├── CHANGELOG.md              # 完整版本变更记录
 ├── README.md                 # 简体中文主页
 └── README.en.md              # English README
@@ -214,8 +218,13 @@ GLOSSARY.md                   # 按需领域词汇表 (/glossary)
 
 ## 致谢与许可
 
+### 开源协议（`MPL-2.0`）与商业双授权
+
+- **源码与技能文档协议**：本项目采用 **[Mozilla Public License 2.0（`LICENSE`）](LICENSE)** —— 文件级弱传染协议：修改并分发 `CodingSkills` 现有文件需按 `MPL-2.0` 开源回馈；在闭源商业产品、内部研发平台或代理工作流中集成与使用本仓库完全合法，仅需保留 [`LICENSE`](LICENSE) 与 [`NOTICE`](NOTICE) 署名。
+- **版权与商业双授权**：Copyright © 2026–2027 **Wei Zhang (张伟) / KodaX-AI**（`icetomoyo`）。如需不受 `MPL-2.0` 限制的独立商业/专有授权，见 [`NOTICE`](NOTICE)；外部 PR 需遵守 [`CONTRIBUTING.md`](CONTRIBUTING.md) 中的贡献者许可协议（CLA）。
+
+### 致谢与第三方溯源（[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)）
+
 - 核心工程技能（`implement`、`implement-spec`、`diagnosing-bugs`、`adr`、`glossary`、`codebase-design`、`improve-codebase-architecture`、`prototype`、`code-review`、`grilling`、`handoff`、`tdd`、`to-spec`、`to-tickets`、`research`、`pr`、`retro`、`writing-for-agents`）改编自 [mattpocock/skills](https://github.com/mattpocock/skills)（MIT License）。
 - `verify`、`/interrogate`、`/deslop`、`/arena` 与性能测量核对清单受 [cursor/plugins](https://github.com/cursor/plugins)（`pstack` 与 `cursor-team-kit`，MIT License）中“对抗 AI Slop 与真实运行面举证”理念启发，按跨模型极简自包含原则重新设计。
 - `agent-fetch` 的只读信封、公开优先路由与错误码状态机设计受 [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach)（MIT License）启发，围绕国内高频站点与零安装标准库运行时进行了重新架构。
-
-Released under the **MIT License**.

@@ -4,10 +4,10 @@
 
 [简体中文](README.md) &ensp;·&ensp; **English**
 
-![Version v1.0.0](https://img.shields.io/badge/Version-v1.0.0-1d3b8b?style=flat-square)
+![Version v1.0.1](https://img.shields.io/badge/Version-v1.0.1-1d3b8b?style=flat-square)
 ![29 Skills](https://img.shields.io/badge/Skills-29%20(14%20Primitives%20%2B%2015%20Cmds)-1f2430?style=flat-square)
 ![agent-fetch 24 Channels](https://img.shields.io/badge/agent--fetch-24%20Channels%20Zero--Install-1f5b8f?style=flat-square)
-![MIT License](https://img.shields.io/badge/License-MIT-525b6c?style=flat-square)
+[![MPL-2.0 License](https://img.shields.io/badge/License-MPL--2.0-525b6c?style=flat-square)](LICENSE)
 
 [Interactive Playbook](docs/playbook.html) &ensp;·&ensp; [Philosophy](#why-codingskills) &ensp;·&ensp; [Architecture](#two-layer-architecture--persistent-memory) &ensp;·&ensp; [Workflow](#end-to-end-delivery--level-routing) &ensp;·&ensp; [agent-fetch](#flagship-engine-agent-fetch-24-channels) &ensp;·&ensp; [All 29 Skills](#complete-29-skill-catalog) &ensp;·&ensp; [Quick Start](#quick-start)
 
@@ -187,6 +187,10 @@ CodingSkills/
 ├── benchmark/                # Skill Eval harness, static hygiene tests & multi-model runs
 ├── .vismith/ & .diagsmith/   # Project visual & diagram contracts (archival-ink)
 ├── .wordsmith/               # Bilingual voice & factual-fidelity contract
+├── LICENSE                   # Mozilla Public License 2.0 (MPL-2.0)
+├── NOTICE                    # Copyright, commercial dual-licensing & provenance notice
+├── CONTRIBUTING.md           # Contributor License Agreement (CLA) & header standards
+├── THIRD_PARTY_NOTICES.md    # Third-party permissive license ledger & clean-room boundary
 ├── CHANGELOG.md              # Full release history
 ├── README.md                 # Simplified Chinese homepage
 └── README.en.md              # English homepage
@@ -214,8 +218,13 @@ GLOSSARY.md                   # On-demand domain glossary (/glossary)
 
 ## Credits & License
 
+### Open-Source License (`MPL-2.0`) & Commercial Dual-Licensing
+
+- **Source & Skill License**: Released under the **[Mozilla Public License 2.0 (`LICENSE`)](LICENSE)** — file-level weak copyleft: distributed modifications to existing `CodingSkills` files must be shared under `MPL-2.0`, while embedding or using `CodingSkills` within closed-source commercial software, internal engineering platforms, or agent products is permitted with standard attribution ([`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)).
+- **Copyright & Commercial Licensing**: Copyright © 2026–2027 **Wei Zhang (张伟) / KodaX-AI** (`icetomoyo`). Separate commercial/proprietary dual-licensing is available from **KodaX-AI** (see [`NOTICE`](NOTICE)). External contributions are governed by the CLA in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+### Upstream Credits ([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md))
+
 - Core engineering skills (`implement`, `implement-spec`, `diagnosing-bugs`, `adr`, `glossary`, `codebase-design`, `improve-codebase-architecture`, `prototype`, `code-review`, `grilling`, `handoff`, `tdd`, `to-spec`, `to-tickets`, `research`, `pr`, `retro`, `writing-for-agents`) are adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT License).
 - `verify`, `/interrogate`, `/deslop`, `/arena`, and the performance measurement checklist are inspired by anti-slop and real-surface verification ideas from [cursor/plugins](https://github.com/cursor/plugins) (`pstack` & `cursor-team-kit`, MIT License), redesigned to stay model-agnostic, minimal, and self-contained.
 - `agent-fetch`'s read-only envelope, public-first routing, and error-code state machine are inspired by [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) (MIT License), re-architected around zero-dependency Python stdlib execution and deep Chinese platform support.
-
-Released under the **MIT License**.

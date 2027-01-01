@@ -1,4 +1,11 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: MPL-2.0
+# Copyright (c) 2026-2027 Wei Zhang (张伟) / KodaX-AI
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
 """WeChat Official Accounts (微信公众号) — direct single-article reader & Sogou Weixin search."""
 
 from __future__ import annotations

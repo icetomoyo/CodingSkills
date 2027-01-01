@@ -1,0 +1,65 @@
+CodingSkills
+Copyright (c) 2026-2027 Wei Zhang (张伟), also known as icetomoyo / KodaX-AI
+<icetomoyo@gmail.com> <icetomoyo@163.com>
+Repository: https://github.com/icetomoyo/CodingSkills
+
+1. Source Code & Skill Documentation License (MPL-2.0)
+
+Except where explicitly noted otherwise, the source code, scripts, evaluation
+harness, and skill/documentation files in this repository are licensed under
+the Mozilla Public License, Version 2.0 (MPL-2.0). See the LICENSE file in the
+repository root for the complete license text.
+
+Under MPL-2.0:
+- Modifications to MPL-2.0 covered files that are distributed must be made
+  available under MPL-2.0.
+- Larger works (including proprietary and closed-source commercial software,
+  internal engineering platforms, and agent products) may combine, embed, and
+  distribute CodingSkills without becoming subject to MPL-2.0, provided MPL-2.0
+  file-level notice and source-availability obligations are satisfied for any
+  MPL-2.0 covered files.
+
+Per MPL-2.0 Exhibit A, Markdown skill prompts and documentation files under
+`skills/` and `docs/` rely on the repository-level `LICENSE` and `NOTICE` files
+rather than embedding boilerplate headers inside each prompt file, so LLM
+context budgets remain clean.
+
+2. Commercial / Dual Licensing
+
+Wei Zhang (张伟), publishing as icetomoyo and KodaX-AI ("KodaX-AI"), retains
+copyright ownership over its original and contributed code and documentation in
+CodingSkills. KodaX-AI reserves the right to use, modify, integrate, and
+commercially license KodaX-AI-owned code and documentation (and contributions
+covered by the CodingSkills Contributor License Agreement) under separate
+proprietary or commercial license terms without MPL-2.0 copyleft restrictions.
+
+For commercial licensing inquiries, contact:
+Wei Zhang (张伟) / KodaX-AI <icetomoyo@gmail.com> <icetomoyo@163.com>
+
+3. Third-Party Components & Upstream Inspirations
+
+Third-party open-source skills, concepts, and patterns adapted or referenced in
+CodingSkills remain governed by their respective permissive licenses (MIT). See
+THIRD_PARTY_NOTICES.md for full attributions and license details:
+
+1. mattpocock/skills (MIT License)
+   - Upstream: https://github.com/mattpocock/skills
+   - Scope: Core engineering skill adaptations (`implement`, `implement-spec`,
+     `diagnosing-bugs`, `adr`, `glossary`, `codebase-design`,
+     `improve-codebase-architecture`, `prototype`, `code-review`, `grilling`,
+     `handoff`, `tdd`, `to-spec`, `to-tickets`, `research`, `pr`, `retro`,
+     `writing-for-agents`).
+
+2. cursor/plugins (`pstack` & `cursor-team-kit`, MIT License)
+   - Upstream: https://github.com/cursor/plugins
+   - Scope: Conceptual inspiration for real-surface verification and anti-slop
+     workflows (`verify`, `/interrogate`, `/deslop`, `/arena`, and
+     `PERF-CHECKLIST.md`), redesigned from scratch to be model-agnostic and
+     self-contained.
+
+3. Panniantong/Agent-Reach (MIT License)
+   - Upstream: https://github.com/Panniantong/Agent-Reach
+   - Scope: Conceptual inspiration for `agent-fetch`'s read-only envelope,
+     public-first routing, and error-code state machine, re-architected from
+     scratch around zero-dependency Python 3.10+ stdlib execution and deep
+     Chinese platform support.

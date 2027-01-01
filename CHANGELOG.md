@@ -7,9 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [1.0.1] - 2027-01-01
+
 ### Changed
+- **授权协议切换为 MPL-2.0（+ 商业双授权与 CLA）**：新增仓库根级 `LICENSE`（Mozilla Public License 2.0）、`NOTICE`（Wei Zhang / KodaX-AI 版权与商业双授权声明）、`CONTRIBUTING.md`（CLA 与文件头规范）与 `THIRD_PARTY_NOTICES.md`（上游 MIT 溯源与依赖台账）；为全部 40 个源码文件补齐 `SPDX-License-Identifier: MPL-2.0` 头；同步更新中英文 `README` 与 Hero 横幅
 - **grilling**：收紧 `description`（去日常泛词与硬编码调用方枚举）；推荐答案附关键取舍；事实自查后“查实前提有误先挑明”；单轮轻标 `[待记 ADR]` 防长对话遗忘；收尾复述锚定已拍板决策、关键边界与不做项（如有），并明确被上游局部调用时仅收口该分叉即返
 - **to-spec / improve-codebase-architecture / to-tickets / adr**：上游调用 `grilling` 改为显式加载（去掉可能诱发跳过全文的 12 字微锚点，并在 `to-spec` 限定局部收口即返）；移除 `to-tickets` 文末空挂引用与 `adr` 描述中的硬编码调用方枚举
+
+### Documentation
+- 强化 `/council` 在中英文 `README`、三组示意图与 `docs/playbook.html` 中的核心展示地位
 
 ---
 
@@ -409,7 +417,12 @@ CodingSkills 首个正式大版本（**29 个自包含 Skill：14 Model 原语 +
 
 ---
 
-[Unreleased]: https://github.com/icetomoyo/CodingSkills/compare/v0.7.2...HEAD
+[Unreleased]: https://github.com/icetomoyo/CodingSkills/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/icetomoyo/CodingSkills/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.10.0...v1.0.0
+[0.10.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.9.0...v0.10.0
+[0.9.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.8.0...v0.9.0
+[0.8.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.7.2...v0.8.0
 [0.7.2]: https://github.com/icetomoyo/CodingSkills/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/icetomoyo/CodingSkills/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.6.1...v0.7.0
