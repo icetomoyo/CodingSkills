@@ -23,10 +23,10 @@ AI 编程代理写代码常见的翻车方式只有两种：没对齐方向就�
 
 | 常见痛点 | CodingSkills 的做法 |
 |---|---|
-| 提示词过长，每轮对话白烧上下文 | **调用二分**：14 个高频原语由自然语言触发；17 个流程与专项命令设 `disable-model-invocation: true`，平时零上下文成本，人敲 `/name` 才加载。 |
-| 代理埋头写完，返工才发现跑偏 | **按处境分流**：小改动直走 `/implement`；新想法先用 [`empirical-research`](skills/empirical-research/SKILL.md) 对照原则与目标跑最小可证伪实验；盲区多的复杂选型先跑 [`/council`](skills/council/SKILL.md) 交叉质证；高锁定成本多路线跑 [`/arena`](skills/arena/SKILL.md) 直通执行；跨多会话工程走 `/to-spec` → `/to-tickets` → `/implement-spec`。 |
-| 单测绿了，实际运行却坏着或带一堆 AI 敷衍味 | **实证与削脂分离**：19 行 [`verify`](skills/verify/SKILL.md) 原语在真实运行面取证并联动子系统目标护栏；高风险交付前用只读 [`/interrogate`](skills/interrogate/SKILL.md) 实跑破拆并查外溢与刷分风险，用 [`/deslop`](skills/deslop/SKILL.md) 审写分离削薄冗余代码与废话注释。 |
-| 长会话压缩丢记忆，国内一手资料抓不到 | **仓库级持久化 + 零安装抓取**：状态存在 `docs/PRINCIPLES.md`、`docs/GOALS.md`、`FEATURE_LIST.md`、`KNOWN_ISSUES.md`、`docs/adr/` 与 `HANDOFF.md`（按需用 `/glossary` 管 `GLOSSARY.md`）；内置纯 Python 标准库 [`agent-fetch`](skills/agent-fetch/SKILL.md) 覆盖 24 个国内外高频站点。 |
+| 提示词过长，每轮对话白烧上下文 | **调用二分**：14 个高频原语常驻、说人话自动触发；17 个流程与专项命令设 `disable-model-invocation: true`，平时零上下文成本，需显式调用才加载（所有 31 个技能在支持的客户端均可用 `/name` 触发）。 |
+| 代理埋头写完，返工才发现跑偏 | **按处境分流**：小改动直走 `implement`；新想法先用 [`empirical-research`](skills/empirical-research/SKILL.md) 对照原则与目标跑最小可证伪实验；盲区多的复杂选型先跑 [`council`](skills/council/SKILL.md) 交叉质证；高锁定成本多路线跑 [`arena`](skills/arena/SKILL.md) 直通执行；跨多会话工程走 `to-spec` → `to-tickets` → `implement-spec`。 |
+| 单测绿了，实际运行却坏着或带一堆 AI 敷衍味 | **实证与削脂分离**：19 行 [`verify`](skills/verify/SKILL.md) 原语在真实运行面取证并联动子系统目标护栏；高风险交付前用只读 [`interrogate`](skills/interrogate/SKILL.md) 实跑破拆并查外溢与刷分风险，用 [`deslop`](skills/deslop/SKILL.md) 审写分离削薄冗余代码与废话注释。 |
+| 长会话压缩丢记忆，国内一手资料抓不到 | **仓库级持久化 + 零安装抓取**：状态存在 `docs/PRINCIPLES.md`、`docs/GOALS.md`、`FEATURE_LIST.md`、`KNOWN_ISSUES.md`、`docs/adr/` 与 `HANDOFF.md`（按需用 `glossary` 管 `GLOSSARY.md`）；内置纯 Python 标准库 [`agent-fetch`](skills/agent-fetch/SKILL.md) 覆盖 24 个国内外高频站点。 |
 
 ---
 
@@ -38,27 +38,58 @@ AI 编程代理写代码常见的翻车方式只有两种：没对齐方向就�
 
 整套 Skill 分为三层，彼此职责不交叉：
 
-1. **User-Invoked（17 个命令）**：人敲 `/design-principles`、`/project-goals`、`/council`、`/arena`、`/to-spec`、`/implement-spec`、`/interrogate`、`/deslop`、`/glossary`、`/handoff` 等触发，平时不占任何对话 token。
-2. **Model Primitives（14 个原语）**：`grilling`、`empirical-research`、`adr`、`tdd`、`verify`、`code-review`、`diagnosing-bugs`、`agent-fetch` 等由自然语言或上层命令自动调起。
+1. **User-Invoked 手动命令（17 个，图中蓝字）**：`design-principles`、`project-goals`、`council`、`arena`、`to-spec`、`implement-spec`、`interrogate`、`deslop`、`glossary`、`handoff` 等，平时不占任何对话 token，需人主动调用才加载。
+2. **Model Primitives 自动原语（14 个，图中绿字）**：`grilling`、`empirical-research`、`adr`、`tdd`、`verify`、`code-review`、`diagnosing-bugs`、`agent-fetch` 等，平时由自然语言或上层流程自动调起。
 3. **Tracker Memory（单一事实源）**：可否决设计原则、两层可机测目标、需求设计块、缺陷清单、防误改 ADR、调研/实证笔记与按需词汇表全部留在 Git 仓库里，所有 Skill 均按 [`writing-for-agents`](skills/writing-for-agents/SKILL.md) 压短去重，并由 [`benchmark/skills-hygiene.test.ts`](benchmark/skills-hygiene.test.ts) 自动守门。
+
+> **为什么不用 `/` 区分？** 所有 31 个技能在支持斜杠命令的客户端（如 Claude Code / Antigravity）里**都可以用 `/skill-name` 触发**（Codex 等客户端可用 `$skill-name` 或直接点名）。本文统一写纯技能名，并用图表中的**蓝字（零负载手动命令）** vs **绿字（常驻自动原语）**区分平时是否占上下文。
 
 ---
 
 ## 端到端交付与处境路由
 
 <p align="center">
+  <img src="docs/assets/lifecycle-zh.png" alt="CodingSkills 全生命周期节奏与闭环飞轮图" width="100%" />
+</p>
+
+整套 31 个技能不用每次全走一遍，按**三层节奏**运转：**① 低频立宪**（项目启动或大版本偶尔用 `design-principles` + `project-goals` 定好裁判标准，L0 小改可完全跳过）→ **② 每日热路径**（直接 `implement` 或 `implement-spec`，自动串联 `tdd` → `verify` 联动 `GOALS.md` → `code-review` 核 `PRINCIPLES.md` Veto）→ **③ 阶段反哺**（大改交付前先 `interrogate` 后 `deslop`，阶段末 `retro` 固化检查、清理漂移并回填实验结果）。
+
+平时不需要背下 31 个名字——**只需记住 `which-skill`**，把你此刻的处境一句话丢给它。
+
+### 动手前不用背菜单：日常说人话 + 两个高频起手动作
+
+- **平时直接说人话（绿字自动原语，系统自动接球，不用手动选）**：
+  - 冒出新想法、不确定值不值得做或改完真更快 → 自动触发 **`empirical-research`**（高频止损：先过原则/目标门禁，跑最小实验或抛弃式原型定 `GO / NO-GO`）；
+  - 方向已定但细节模糊 → 自动触发 **`grilling`**；纯查官方文档/`git` 历史 → 自动触发 **`research`**（配 `agent-fetch`）。
+- **主动加码只需记 2 个蓝字命令**：
+  - **怕有视角盲区、防 AI 顺着你瞎附和** → 随手触发 **`council`**（中大型任务最高频起手式，多视角查证 + 匿名对抗质证）；
+  - **确定要做、且 2–3 条高锁定成本路线难挑底座** → 触发 **`arena`**（低频重武器，盲评挑底座直通执行）。
+
+### `design-principles` vs `project-goals`：什么时候用哪个？
+
+| 技能 | 一句话理解 | 什么时候去用它？ | 谁在后面自动消费它？ |
+|---|---|---|---|
+| **`design-principles`** | **交通法规（定绝不做什么）** | 当你在 PR 或对话里**反复纠正同一类取舍**（如“宁可手写纯 JS，绝不引原生编译依赖”），或立项先定不可逾越的底线时 | `empirical-research`（一票否决）+ `code-review`（自动拦撞红线 diff） |
+| **`project-goals`** | **体检指标（定怎样算变好）** | 当你要做**性能、准确率或核心模块长期迭代**，不想靠 AI 嘴上说“应该更快了”，想钉死「测量命令 + 基线 + 目标 + 防刷分护栏」时 | `verify`（命中子系统路径自动跑）+ `interrogate`（专打护栏）+ `project-goals check` 一键体检 |
+
+<details>
+<summary><strong>点击展开：细粒度五阶段交付链路图（含调研与排障支路）</strong></summary>
+
+<p align="center">
   <img src="docs/assets/workflow-zh.png" alt="CodingSkills 端到端工程交付与实证链路图" width="100%" />
 </p>
 
-平时不需要背下 31 个名字——**只需记住 `/which-skill`**，把你此刻的处境一句话丢给它。按改动确定性与风险面，常见路径分成四档：
+</details>
+
+### 按处境与风险级别快选
 
 | 处境 | 推荐路径 |
 |---|---|
-| **L0 · 明确小改 / 单点修复** | 直接 `/implement`（改行为前 `tdd` → `verify` 真实面取证 → 提交 → `code-review`）；不建设计块，碰公共底层补一次 `/interrogate` |
-| **L1 · 常规功能 / 疑难 Bug** | 功能先 `grilling` 对齐（高风险假设、状态手感或 UI 布局不确定先 `empirical-research`），单会话直走 `/implement`，需留档再走 `feature-manager` → `/to-spec` → `/implement`；硬 Bug 走 `issue-manager` → `diagnosing-bugs` → `/implement` |
-| **L2 · 核心模块重构 / 多路线高风险改动** | 新想法先跑 `empirical-research`（对照原则与目标低成本证伪）；盲区多的跨模块决策先按需跑 `/council` 多视角交叉质证，多路线难定夺再跑 `/arena`（方案/切片直接进 `/implement` 或 `/implement-spec`，真代码打擂验真后直通 `code-review`）；跨多会话大工程走 `/to-spec` → `/to-tickets` → `/implement-spec` → 按需 `/interrogate` → `/deslop` → `pr` → `/smart-release` → `/retro` |
-| **L3 · 0→1 新项目启航** | `grilling` 对齐边界 → 按需 `/design-principles` 立权衡铁律 + `adr` 锁首批防误改决策 → `/project-goals` 建两层可机测基线与护栏 → 先跑通最窄端到端垂直骨架 → 随迭代转 L1/L2，遇命名打架按需跑 `/glossary` 并用 `/retro` 沉淀确定性护栏与清理治理漂移 |
-| **`/council` · 复杂分析 / 对抗讨论** | 跨模块决策、疑难排障、风险评审或广度调研易有单线程盲区时跑 `/council`（多视角并行深挖 + 交叉对抗质证 + 证据收敛），需多套完整实现再接 `/arena` |
+| **L0 · 明确小改 / 单点修复** | 直接 `implement`（改行为前 `tdd` → `verify` 真实面取证 → 提交 → `code-review`）；不建设计块，碰公共底层补一次 `interrogate` |
+| **L1 · 常规功能 / 疑难 Bug** | 功能先 `grilling` 对齐（高风险假设、状态手感或 UI 布局不确定先 `empirical-research`），单会话直走 `implement`，需留档再走 `feature-manager` → `to-spec` → `implement`；硬 Bug 走 `issue-manager` → `diagnosing-bugs` → `implement` |
+| **L2 · 核心模块重构 / 多路线高风险改动** | 新想法先跑 `empirical-research`（对照原则与目标低成本证伪）；盲区多的跨模块决策先按需跑 `council` 多视角交叉质证，多路线难定夺再跑 `arena`（方案/切片直接进 `implement` 或 `implement-spec`，真代码打擂验真后直通 `code-review`）；跨多会话大工程走 `to-spec` → `to-tickets` → `implement-spec` → 按需 `interrogate` → `deslop` → `pr` → `smart-release` → `retro` |
+| **L3 · 0→1 新项目启航** | `grilling` 对齐边界 → 按需 `design-principles` 立权衡铁律 + `adr` 锁首批防误改决策 → `project-goals` 建两层可机测基线与护栏 → 先跑通最窄端到端垂直骨架 → 随迭代转 L1/L2，遇命名打架按需跑 `glossary` 并用 `retro` 沉淀确定性护栏与清理治理漂移 |
+| **`council` · 复杂分析 / 对抗讨论** | 跨模块决策、疑难排障、风险评审或广度调研易有单线程盲区时跑 `council`（多视角并行深挖 + 交叉对抗质证 + 证据收敛），需多套完整实现再接 `arena` |
 | **一手资料调研 / 查历史动因** | `agent-fetch` 抓取微信/知乎/掘金/B站/GitHub 原文 → `research` 后台子代理查官方文档或本仓 `git`/`PR` 历史产出 `docs/research/*.md` |
 
 ---
@@ -127,27 +158,27 @@ python skills/agent-fetch/scripts/fetch.py bilibili comments BV1xx411c7mD --limi
 | [`pr`](skills/pr/SKILL.md) | 三段式 PR 正文（Summary 可视化 + Evidence + Merge Danger） | [`EXAMPLES.md`](skills/pr/EXAMPLES.md) |
 | [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | 撰写与审计 Agent 文档的方法论（完成判据 / 锚词 / 反蔓生） | [`SKILL-MECHANICS.md`](skills/writing-for-agents/SKILL-MECHANICS.md) |
 
-### User-Invoked 命令（17 个，人敲 `/name` 触发，零常驻负载）
+### User-Invoked 命令（17 个，图中蓝字 · 平时零常驻负载，需手动调用）
 
 | Skill | 一句话定位 |
 |---|---|
-| [`/design-principles`](skills/design-principles/SKILL.md) | 建立、修订与裁剪项目级可否决设计原则（`docs/PRINCIPLES.md`，含 `Override` 破例须落 ADR） |
-| [`/project-goals`](skills/project-goals/SKILL.md) | 建立、校准与 `check` 巡检项目及子系统两层可机测指标、真实基线与防刷分护栏（`docs/GOALS.md`） |
-| [`/council`](skills/council/SKILL.md) | 多视角并行深挖与交叉对抗讨论（分角取证 + 互相质证纠偏 + 基于一手证据收敛共识与分歧） |
-| [`/arena`](skills/arena/SKILL.md) | 多候选实战打擂台（纸面接口/真代码盲评挑底座 + 手工嫁接 + 直通执行/交付） |
-| [`/to-spec`](skills/to-spec/SKILL.md) | 综合质询与调研结果，写入设计块 Part B（跨会话/需留档时使用） |
-| [`/to-tickets`](skills/to-tickets/SKILL.md) | 将规格拆解为 Tracer-Bullet 垂直切片票与依赖 DAG |
-| [`/implement`](skills/implement/SKILL.md) | 单票 / 小中型切片构建闭环（消费对话、`/arena` 方案、spec 或 issue） |
-| [`/implement-spec`](skills/implement-spec/SKILL.md) | 多票 / 多切片 DAG 编排器（每片派全新上下文子代理，默认单分支串行零冲突） |
-| [`/interrogate`](skills/interrogate/SKILL.md) | 只读实证拷问（独立对抗子代理实跑抓真 Bug + 外溢影响面验证） |
-| [`/deslop`](skills/deslop/SKILL.md) | 审写分离削脂清理（废话注释、冗余防御、薄包装与 `--prose` 文档套话，行为等价） |
-| [`/improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | 存量架构热点扫描 + 可视化自包含 HTML 报告 + 质询重构入口 |
-| [`/glossary`](skills/glossary/SKILL.md) | 按需解决真实术语冲突并维护 `GLOSSARY.md`（平时零常驻负载） |
-| [`/smart-release`](skills/smart-release/SKILL.md) | 同步 `CHANGELOG.md`、版本文件与版本发布（细则按需读 `REFERENCE.md`） |
-| [`/human-test-guide`](skills/human-test-guide/SKILL.md) | 为人类验收者生成可执行的手工测试指导文档 |
-| [`/handoff`](skills/handoff/SKILL.md) | 轻量会话交接（带时间戳与过期状态核对警示） |
-| [`/which-skill`](skills/which-skill/SKILL.md) | 权威情景路由导航中心（平时只需记住这一个命令） |
-| [`/retro`](skills/retro/SKILL.md) | 编码会话复盘，按严重度产出 7 类改进候选（确认后可直接落地确定性检查与 ADR） |
+| [`design-principles`](skills/design-principles/SKILL.md) | 建立、修订与裁剪项目级可否决设计原则（`docs/PRINCIPLES.md`，含 `Override` 破例须落 ADR） |
+| [`project-goals`](skills/project-goals/SKILL.md) | 建立、校准与 `check` 巡检项目及子系统两层可机测指标、真实基线与防刷分护栏（`docs/GOALS.md`） |
+| [`council`](skills/council/SKILL.md) | 多视角并行深挖与交叉对抗讨论（分角取证 + 互相质证纠偏 + 基于一手证据收敛共识与分歧） |
+| [`arena`](skills/arena/SKILL.md) | 多候选实战打擂台（纸面接口/真代码盲评挑底座 + 手工嫁接 + 直通执行/交付） |
+| [`to-spec`](skills/to-spec/SKILL.md) | 综合质询与调研结果，写入设计块 Part B（跨会话/需留档时使用） |
+| [`to-tickets`](skills/to-tickets/SKILL.md) | 将规格拆解为 Tracer-Bullet 垂直切片票与依赖 DAG |
+| [`implement`](skills/implement/SKILL.md) | 单票 / 小中型切片构建闭环（消费对话、`arena` 方案、spec 或 issue） |
+| [`implement-spec`](skills/implement-spec/SKILL.md) | 多票 / 多切片 DAG 编排器（每片派全新上下文子代理，默认单分支串行零冲突） |
+| [`interrogate`](skills/interrogate/SKILL.md) | 只读实证拷问（独立对抗子代理实跑抓真 Bug + 外溢影响面验证） |
+| [`deslop`](skills/deslop/SKILL.md) | 审写分离削脂清理（废话注释、冗余防御、薄包装与 `--prose` 文档套话，行为等价） |
+| [`improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | 存量架构热点扫描 + 可视化自包含 HTML 报告 + 质询重构入口 |
+| [`glossary`](skills/glossary/SKILL.md) | 按需解决真实术语冲突并维护 `GLOSSARY.md`（平时零常驻负载） |
+| [`smart-release`](skills/smart-release/SKILL.md) | 同步 `CHANGELOG.md`、版本文件与版本发布（细则按需读 `REFERENCE.md`） |
+| [`human-test-guide`](skills/human-test-guide/SKILL.md) | 为人类验收者生成可执行的手工测试指导文档 |
+| [`handoff`](skills/handoff/SKILL.md) | 轻量会话交接（带时间戳与过期状态核对警示） |
+| [`which-skill`](skills/which-skill/SKILL.md) | 权威情景路由导航中心（平时只需记住这一个命令） |
+| [`retro`](skills/retro/SKILL.md) | 编码会话复盘，按严重度产出 7 类改进候选（确认后可直接落地确定性检查与 ADR） |
 
 ---
 
@@ -202,8 +233,8 @@ CodingSkills/
 
 ```text
 docs/
-├── PRINCIPLES.md             # 按需项目级可否决设计原则 (/design-principles)
-├── GOALS.md                  # 按需两层可机测目标与护栏 (/project-goals)
+├── PRINCIPLES.md             # 按需项目级可否决设计原则 (design-principles)
+├── GOALS.md                  # 按需两层可机测目标与护栏 (project-goals)
 ├── CHANGELOG.md              # 版本变更日志 (smart-release)
 ├── FEATURE_LIST.md           # Feature 索引与状态 (feature-manager)
 ├── features/                 # 按版本组织的设计块 (Part A 叙事 + Part B 规格/票)
@@ -212,7 +243,7 @@ docs/
 ├── adr/                      # 防误改架构决策记录 (adr)
 ├── KNOWN_ISSUES.md           # 缺陷索引 (issue-manager)
 └── ISSUES_ARCHIVED.md        # 已归档缺陷
-GLOSSARY.md                   # 按需领域词汇表 (/glossary)
+GLOSSARY.md                   # 按需领域词汇表 (glossary)
 .agent/handoff/HANDOFF.md     # 跨会话交接文档 (handoff)
 ```
 
@@ -230,7 +261,7 @@ GLOSSARY.md                   # 按需领域词汇表 (/glossary)
 ### 致谢与第三方溯源（[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)）
 
 - 核心工程技能（`implement`、`implement-spec`、`diagnosing-bugs`、`adr`、`glossary`、`codebase-design`、`improve-codebase-architecture`、`empirical-research` 中的逻辑/UI 抛弃式原型配方、`code-review`、`grilling`、`handoff`、`tdd`、`to-spec`、`to-tickets`、`research`、`pr`、`retro`、`writing-for-agents`）改编自 [mattpocock/skills](https://github.com/mattpocock/skills)（MIT License）。
-- `verify`、`/interrogate`、`/deslop`、`/arena` 与性能测量核对清单受 [cursor/plugins](https://github.com/cursor/plugins)（`pstack` 与 `cursor-team-kit`，MIT License）中“对抗 AI Slop 与真实运行面举证”理念启发，按跨模型极简自包含原则重新设计。
-- `/design-principles`、`/project-goals` 与 `empirical-research` 的可否决原则、两层可机测目标与低成本证伪闭环受 `@poteto`（Lauren Tan）的三元技能理念及 [frankchu91/elemental-agent-skills](https://github.com/frankchu91/elemental-agent-skills)（MIT License）启发，围绕 `Subsystem (path/glob)` 自动消费闭环与极简防回退红线重新设计。
+- `verify`、`interrogate`、`deslop`、`arena` 与性能测量核对清单受 [cursor/plugins](https://github.com/cursor/plugins)（`pstack` 与 `cursor-team-kit`，MIT License）中“对抗 AI Slop 与真实运行面举证”理念启发，按跨模型极简自包含原则重新设计。
+- `design-principles`、`project-goals` 与 `empirical-research` 的可否决原则、两层可机测目标与低成本证伪闭环受 `@poteto`（Lauren Tan）的三元技能理念及 [frankchu91/elemental-agent-skills](https://github.com/frankchu91/elemental-agent-skills)（MIT License）启发，围绕 `Subsystem (path/glob)` 自动消费闭环与极简防回退红线重新设计。
 - `agent-fetch` 的只读信封、公开优先路由与错误码状态机设计受 [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach)（MIT License）启发，围绕国内高频站点与零安装标准库运行时进行了重新架构。
-- `/council` 的多视角盲态取证与匿名交叉质证机制受 Andrej Karpathy 的 *LLM Council* 及红队对抗审议（Red-Team Deliberation）思路启发。
+- `council` 的多视角盲态取证与匿名交叉质证机制受 Andrej Karpathy 的 *LLM Council* 及红队对抗审议（Red-Team Deliberation）思路启发。

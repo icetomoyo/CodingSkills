@@ -4,7 +4,7 @@
            role="img"
            aria-labelledby="wf-en-title wf-en-desc">
         <title id="wf-en-title">CodingSkills End-to-End Delivery Workflow</title>
-        <desc id="wf-en-desc">Shows the 5-stage delivery chain from principles, goals, and alignment (/council, /arena) and spec slicing through TDD, real-surface verification against GOALS.md, Veto-checked review, interrogation, deslop, and release, fed by empirical-research and bug diagnosis tracks.</desc>
+        <desc id="wf-en-desc">Shows the 5-stage delivery chain from principles, goals, and alignment (council, arena) and spec slicing through TDD, real-surface verification against GOALS.md, Veto-checked review, interrogation, deslop, and release, fed by empirical-research and bug diagnosis tracks. Blue indicates 0-overhead manual commands; green indicates auto-triggered primitives.</desc>
         <defs>
 <style><![CDATA[
   :root, svg { --ds-paper: #f7f6f2; --ds-paper2: #FDFDFC; --ds-ink: #1f2430; --ds-muted: #525b6c; --ds-rule: rgba(24, 24, 27, 0.12); --ds-accent: #1d3b8b; --ds-accent-tint: #e7eaf1; --ds-link: #1f5b8f; --ds-font-title: Georgia, "Times New Roman", serif; --ds-font-sans: Inter, system-ui, -apple-system, sans-serif; --ds-font-mono: "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
@@ -55,62 +55,68 @@
         <!-- Layer 4: Nodes -->
         <rect x="36" y="72" width="144" height="80" rx="4" fill="#FFFFFF" stroke="#1f5b8f" stroke-width="1.2" />
         <text x="108" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">1. Align</text>
-        <text x="108" y="110" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b">/design-principles</text>
-        <text x="108" y="126" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b">/project-goals</text>
-        <text x="108" y="142" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1f5b8f">/council · /arena</text>
+        <text x="108" y="110" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b" font-weight="600">design-principles</text>
+        <text x="108" y="126" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b" font-weight="600">project-goals</text>
+        <text x="108" y="142" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#525b6c"><tspan fill="#1d3b8b" font-weight="600">council</tspan> · <tspan fill="#1d3b8b" font-weight="600">arena</tspan></text>
 
         <rect x="204" y="72" width="128" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="268" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">2. Spec &amp; DAG</text>
-        <text x="268" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/to-spec</text>
-        <text x="268" y="136" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/to-tickets</text>
+        <text x="268" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b" font-weight="600">to-spec</text>
+        <text x="268" y="136" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b" font-weight="600">to-tickets</text>
 
         <rect x="360" y="72" width="156" height="80" rx="4" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
-        <text x="438" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1d3b8b">3. Build &amp; Verify</text>
-        <text x="438" y="110" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1f2430">/implement</text>
-        <text x="438" y="126" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1f2430">/implement-spec</text>
-        <text x="438" y="142" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b">tdd · verify</text>
+        <text x="438" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">3. Build &amp; Verify</text>
+        <text x="438" y="110" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b" font-weight="600">implement</text>
+        <text x="438" y="126" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b" font-weight="600">implement-spec</text>
+        <text x="438" y="142" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#525b6c"><tspan fill="#0f5c4d" font-weight="600">tdd</tspan> · <tspan fill="#0f5c4d" font-weight="600">verify</tspan></text>
 
         <rect x="544" y="72" width="148" height="80" rx="4" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
-        <text x="618" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1d3b8b">4. Review &amp; Proof</text>
-        <text x="618" y="110" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1f2430">code-review</text>
-        <text x="618" y="126" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b">/interrogate</text>
-        <text x="618" y="142" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b">/deslop</text>
+        <text x="618" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">4. Review &amp; Proof</text>
+        <text x="618" y="110" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#0f5c4d" font-weight="600">code-review</text>
+        <text x="618" y="126" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b" font-weight="600">interrogate</text>
+        <text x="618" y="142" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b" font-weight="600">deslop</text>
 
         <rect x="716" y="72" width="128" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="780" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">5. Ship &amp; Retro</text>
-        <text x="780" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">pr · /retro</text>
-        <text x="780" y="136" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/smart-release</text>
+        <text x="780" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c"><tspan fill="#0f5c4d" font-weight="600">pr</tspan> · <tspan fill="#1d3b8b" font-weight="600">retro</tspan></text>
+        <text x="780" y="136" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b" font-weight="600">smart-release</text>
 
         <!-- Bottom Left -->
         <rect x="40" y="256" width="160" height="80" rx="4" fill="#FFFFFF" stroke="#1f5b8f" stroke-width="1.2" />
-        <text x="120" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#1f5b8f">agent-fetch</text>
+        <text x="120" y="284" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="13" font-weight="600" fill="#0f5c4d">agent-fetch</text>
         <text x="120" y="304" text-anchor="middle" font-size="11" fill="#1f2430">24-channel fetcher</text>
         <text x="120" y="322" text-anchor="middle" font-size="11" fill="#525b6c">WeChat / Zhihu / GH / X</text>
 
         <rect x="240" y="256" width="168" height="80" rx="4" fill="#FFFFFF" stroke="#1f5b8f" stroke-width="1.2" />
-        <text x="324" y="282" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="12" font-weight="600" fill="#1f2430">empirical-research</text>
-        <text x="324" y="302" text-anchor="middle" font-size="11" fill="#525b6c">research · verdict eval</text>
+        <text x="324" y="282" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="12" font-weight="600" fill="#0f5c4d">empirical-research</text>
+        <text x="324" y="302" text-anchor="middle" font-size="11" fill="#525b6c"><tspan font-family="Cascadia Mono, Menlo, monospace" fill="#0f5c4d" font-weight="600">research</tspan> · verdict eval</text>
         <text x="324" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">docs/research/*.md</text>
 
         <!-- Bottom Right -->
         <rect x="472" y="256" width="156" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
-        <text x="550" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">issue-manager</text>
+        <text x="550" y="284" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="13" font-weight="600" fill="#0f5c4d">issue-manager</text>
         <text x="550" y="304" text-anchor="middle" font-size="11" fill="#525b6c">Log &amp; archive bugs</text>
         <text x="550" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">KNOWN_ISSUES.md</text>
 
         <rect x="668" y="256" width="168" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
-        <text x="752" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">diagnosing-bugs</text>
+        <text x="752" y="284" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="13" font-weight="600" fill="#0f5c4d">diagnosing-bugs</text>
         <text x="752" y="304" text-anchor="middle" font-size="11" fill="#525b6c">Repro → Premise → Probe</text>
         <text x="752" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">PERF-CHECKLIST.md</text>
 
         <!-- Layer 5: Legend Strip -->
         <line x1="24" y1="384" x2="856" y2="384" stroke="rgba(24,24,27,0.12)" stroke-width="1" />
-        <rect x="24" y="400" width="14" height="14" rx="2" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
-        <text x="46" y="411" font-size="12" fill="#525b6c">Core Gates (real-surface verify + separate-context interrogate/deslop)</text>
+        <circle cx="32" cy="408" r="5" fill="#1d3b8b" />
+        <text x="44" y="412" font-size="11.5" fill="#1d3b8b" font-weight="600">Blue = Manual Cmd (0-load)</text>
 
-        <line x1="504" y1="407" x2="532" y2="407" stroke="#1d3b8b" stroke-width="1.5" />
-        <text x="540" y="411" font-size="12" fill="#525b6c">Main Flow</text>
+        <circle cx="236" cy="408" r="5" fill="#0f5c4d" />
+        <text x="248" y="412" font-size="11.5" fill="#0f5c4d" font-weight="600">Green = Auto Primitive</text>
 
-        <line x1="628" y1="407" x2="656" y2="407" stroke="#1f5b8f" stroke-width="1.5" stroke-dasharray="5,4" />
-        <text x="664" y="411" font-size="12" fill="#525b6c">Side-Track Input</text>
+        <rect x="412" y="400" width="12" height="12" rx="2" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
+        <text x="432" y="412" font-size="11.5" fill="#525b6c">Core Gates</text>
+
+        <line x1="516" y1="408" x2="540" y2="408" stroke="#1d3b8b" stroke-width="1.5" />
+        <text x="548" y="412" font-size="11.5" fill="#525b6c">Flow</text>
+
+        <line x1="592" y1="408" x2="616" y2="408" stroke="#1f5b8f" stroke-width="1.5" stroke-dasharray="5,4" />
+        <text x="624" y="412" font-size="11.5" fill="#525b6c">Side-Track (all support /name)</text>
       </svg>

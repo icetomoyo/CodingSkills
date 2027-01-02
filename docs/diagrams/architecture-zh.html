@@ -37,7 +37,7 @@
            role="img"
            aria-labelledby="arch-zh-title arch-zh-desc">
         <title id="arch-zh-title">CodingSkills 双层调用架构与持久化状态图</title>
-        <desc id="arch-zh-desc">展示 17 个零常驻负载的用户调用命令（含 /design-principles、/project-goals、/council、/arena、/interrogate 与 /deslop）、14 个自动触发的模型原语核心层（含 empirical-research 与 verify）以及仓库本地 Markdown 持久化记忆（含 PRINCIPLES.md 与 GOALS.md）之间的调用与读写关系。</desc>
+        <desc id="arch-zh-desc">展示 17 个零常驻负载的蓝色手动命令（含 design-principles、project-goals、council、arena、interrogate 与 deslop）、14 个自动触发的绿色模型原语核心层（含 empirical-research 与 verify）以及仓库本地 Markdown 持久化记忆（含 PRINCIPLES.md 与 GOALS.md）之间的调用与读写关系。</desc>
         <defs>
           <marker id="arch-zh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#525b6c" />
@@ -91,34 +91,34 @@
         <!-- Col 1: User-Invoked (3 nodes) -->
         <rect x="40" y="64" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="140" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">人驱动构建链</text>
-        <text x="140" y="112" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/to-spec · /to-tickets</text>
-        <text x="140" y="130" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/implement · /implement-spec</text>
+        <text x="140" y="112" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">to-spec · to-tickets</text>
+        <text x="140" y="130" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">implement · implement-spec</text>
 
         <rect x="40" y="160" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#1f5b8f" stroke-width="1.2" />
         <text x="140" y="188" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">对抗议事、拷问与削脂</text>
-        <text x="140" y="208" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f5b8f">/council · /arena</text>
-        <text x="140" y="226" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">/interrogate · /deslop</text>
+        <text x="140" y="208" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">council · arena</text>
+        <text x="140" y="226" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">interrogate · deslop</text>
 
         <rect x="40" y="256" width="200" height="76" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="140" y="284" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">原则、目标与复盘</text>
-        <text x="140" y="304" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">/design-principles · /retro</text>
-        <text x="140" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">/project-goals · /glossary</text>
+        <text x="140" y="304" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">design-principles · retro</text>
+        <text x="140" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">project-goals · glossary</text>
 
         <!-- Col 2: Model-Invoked Primitives (Focal 2) -->
         <rect x="328" y="64" width="224" height="80" rx="4" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
-        <text x="440" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#1d3b8b">构建、诊断与实证原语</text>
-        <text x="440" y="110" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">tdd · verify · code-review</text>
-        <text x="440" y="128" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">grilling · diagnosing-bugs</text>
+        <text x="440" y="90" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">构建、诊断与实证原语</text>
+        <text x="440" y="110" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#0f5c4d" font-weight="600">tdd · verify · code-review</text>
+        <text x="440" y="128" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#0f5c4d">grilling · diagnosing-bugs</text>
 
         <rect x="328" y="160" width="224" height="80" rx="4" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
-        <text x="440" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#1d3b8b">抓取、实证与设计原语</text>
-        <text x="440" y="206" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">agent-fetch · research</text>
-        <text x="440" y="224" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">empirical-research · adr</text>
+        <text x="440" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">抓取、实证与设计原语</text>
+        <text x="440" y="206" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#0f5c4d" font-weight="600">agent-fetch · research</text>
+        <text x="440" y="224" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#0f5c4d">empirical-research · adr</text>
 
         <rect x="328" y="256" width="224" height="76" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="440" y="284" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2430">生命周期与元工具</text>
-        <text x="440" y="304" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">feature-manager · issue-manager</text>
-        <text x="440" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">writing-for-agents · pr</text>
+        <text x="440" y="304" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#0f5c4d">feature-manager · issue-manager</text>
+        <text x="440" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#0f5c4d">writing-for-agents · pr</text>
 
         <!-- Col 3: Persistent Tracker Memory -->
         <rect x="640" y="64" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
@@ -137,17 +137,20 @@
 
         <!-- Layer 5: Legend Strip -->
         <line x1="24" y1="384" x2="856" y2="384" stroke="rgba(24,24,27,0.12)" stroke-width="1" />
-        <rect x="24" y="400" width="14" height="14" rx="2" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
-        <text x="46" y="411" font-size="12" fill="#525b6c">核心原语（自然语言与命令双触发）</text>
+        <circle cx="32" cy="408" r="5" fill="#1d3b8b" />
+        <text x="44" y="412" font-size="11.5" fill="#1d3b8b" font-weight="600">蓝字 = 手动命令（零负载）</text>
 
-        <line x1="296" y1="407" x2="324" y2="407" stroke="#1d3b8b" stroke-width="1.5" />
-        <text x="332" y="411" font-size="12" fill="#525b6c">主交付流</text>
+        <circle cx="212" cy="408" r="5" fill="#0f5c4d" />
+        <text x="224" y="412" font-size="11.5" fill="#0f5c4d" font-weight="600">绿字 = 自动原语（自动触发）</text>
 
-        <line x1="416" y1="407" x2="444" y2="407" stroke="#1f5b8f" stroke-width="1.5" />
-        <text x="452" y="411" font-size="12" fill="#525b6c">实证核验与一手调研</text>
+        <line x1="408" y1="408" x2="436" y2="408" stroke="#1d3b8b" stroke-width="1.5" />
+        <text x="444" y="412" font-size="11.5" fill="#525b6c">主交付流</text>
 
-        <line x1="600" y1="407" x2="628" y2="407" stroke="#525b6c" stroke-width="1.5" stroke-dasharray="5,4" />
-        <text x="636" y="411" font-size="12" fill="#525b6c">状态归档与日志同步</text>
+        <line x1="516" y1="408" x2="544" y2="408" stroke="#1f5b8f" stroke-width="1.5" />
+        <text x="552" y="412" font-size="11.5" fill="#525b6c">质证与一手源</text>
+
+        <line x1="652" y1="408" x2="680" y2="408" stroke="#525b6c" stroke-width="1.5" stroke-dasharray="5,4" />
+        <text x="688" y="412" font-size="11.5" fill="#525b6c">状态归档（均支持 / 触发）</text>
       </svg>
     </div>
   </main>

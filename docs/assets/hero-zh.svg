@@ -37,15 +37,15 @@
     <line x1="668" y1="120" x2="932" y2="120" stroke="rgba(24,24,27,0.08)" stroke-width="1" />
     <line x1="668" y1="166" x2="932" y2="166" stroke="rgba(24,24,27,0.08)" stroke-width="1" />
 
-    <text x="684" y="55" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1d3b8b" font-weight="600">01 ALIGN</text>
-    <text x="760" y="55" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1f2430">/council · /arena</text>
+    <text x="684" y="55" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1f2430" font-weight="600">01 ALIGN</text>
+    <text x="760" y="55" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#525b6c"><tspan fill="#1d3b8b" font-weight="600">council</tspan> · <tspan fill="#1d3b8b" font-weight="600">arena</tspan></text>
 
     <text x="684" y="101" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1f2430" font-weight="600">02 BUILD</text>
-    <text x="760" y="101" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#525b6c">/implement · tdd</text>
+    <text x="760" y="101" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#525b6c"><tspan fill="#1d3b8b" font-weight="600">implement</tspan> · <tspan fill="#0f5c4d" font-weight="600">tdd</tspan></text>
 
-    <text x="684" y="147" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1f5b8f" font-weight="600">03 PROVE</text>
-    <text x="760" y="147" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1f2430">verify · /interrogate</text>
+    <text x="684" y="147" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1f2430" font-weight="600">03 PROVE</text>
+    <text x="760" y="147" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#525b6c"><tspan fill="#0f5c4d" font-weight="600">verify</tspan> · <tspan fill="#1d3b8b" font-weight="600">interrogate</tspan></text>
 
-    <text x="684" y="193" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#525b6c" font-weight="600">04 CLEAN</text>
-    <text x="760" y="193" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#525b6c">/deslop · pr · /retro</text>
+    <text x="684" y="193" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1f2430" font-weight="600">04 CLEAN</text>
+    <text x="760" y="193" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#525b6c"><tspan fill="#1d3b8b" font-weight="600">deslop</tspan> · <tspan fill="#0f5c4d" font-weight="600">pr</tspan> · <tspan fill="#1d3b8b" font-weight="600">retro</tspan></text>
   </svg>

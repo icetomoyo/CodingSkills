@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodingSkills Full Lifecycle Cadence and Closed-Loop Flywheel</title>
+<style>
+  :root {
+    --ds-paper: #f7f6f2;
+    --ds-paper2: #FDFDFC;
+    --ds-ink: #1f2430;
+    --ds-muted: #525b6c;
+    --ds-rule: rgba(24, 24, 27, 0.12);
+    --ds-accent: #1d3b8b;
+    --ds-accent-tint: #e7eaf1;
+    --ds-link: #1f5b8f;
+    --ds-font-title: Georgia, "Times New Roman", serif;
+    --ds-font-sans: Inter, system-ui, -apple-system, sans-serif;
+    --ds-font-mono: "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 24px; background: var(--ds-paper); color: var(--ds-ink); font-family: var(--ds-font-sans); }
+  .diagram-shell { max-width: 920px; margin: 0 auto; }
+  .eyebrow { font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ds-muted); margin: 0 0 6px; }
+  h1 { font-family: var(--ds-font-title); font-size: 22px; font-weight: 600; margin: 0 0 16px; }
+  .svg-frame { overflow-x: auto; border: 1px solid var(--ds-rule); border-radius: 6px; background: var(--ds-paper2); padding: 12px; }
+  .svg-frame svg { display: block; min-width: 880px; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+  <main class="diagram-shell">
+    <p class="eyebrow">LIFECYCLE · CADENCE &amp; CLOSED-LOOP FLYWHEEL (31 SKILLS)</p>
+    <h1>Lifecycle Cadence: Rare Charter × Daily Hot Path × Retro Flywheel</h1>
+    <div class="svg-frame">
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 880 440"
+           role="img"
+           aria-labelledby="lc-en-title lc-en-desc">
+        <title id="lc-en-title">CodingSkills Full Lifecycle Cadence and Closed-Loop Flywheel</title>
+        <desc id="lc-en-desc">Shows three cadences forming a closed loop: top low-frequency charter (design-principles and project-goals), middle high-frequency pre-code pair (council and empirical-research) into daily hot path (implement, implement-spec auto-chaining tdd, verify, code-review) and high-risk gates (interrogate, deslop), and bottom retro feedback loop. Blue indicates 0-overhead manual commands; green indicates auto-triggered primitives.</desc>
+        <defs>
+          <marker id="lc-en-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#525b6c" />
+          </marker>
+          <marker id="lc-en-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d3b8b" />
+          </marker>
+          <marker id="lc-en-arrow-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f5b8f" />
+          </marker>
+        </defs>
+
+        <!-- Background -->
+        <rect x="0" y="0" width="880" height="440" fill="#f7f6f2" />
+
+        <!-- Layer 1: Three Cadence Zones -->
+        <rect x="24" y="16" width="832" height="104" rx="4" fill="#FDFDFC" stroke="rgba(31,91,143,0.28)" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="36" y="34" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f5b8f" letter-spacing="0.06em">01 · RARE CHARTER (project kickoff or milestone; skip for L0 small fixes)</text>
+
+        <rect x="24" y="144" width="832" height="132" rx="4" fill="#FDFDFC" stroke="rgba(29,59,139,0.34)" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="36" y="162" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b" letter-spacing="0.06em">02 · DAILY MAINLINE</text>
+
+        <rect x="24" y="300" width="832" height="80" rx="4" fill="#FDFDFC" stroke="rgba(24,24,27,0.16)" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="36" y="318" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">03 · RETRO FLYWHEEL (turn lessons into checks &amp; calibrate charter drift)</text>
+
+        <!-- Layer 2: Orthogonal Connectors -->
+        <path d="M 244 108 L 244 172" fill="none" stroke="#1f5b8f" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#lc-en-arrow-link)" />
+        <path d="M 544 108 L 544 172" fill="none" stroke="#1f5b8f" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#lc-en-arrow-link)" />
+
+        <path d="M 276 218 L 308 218" fill="none" stroke="#1d3b8b" stroke-width="1.5" marker-end="url(#lc-en-arrow-accent)" />
+        <path d="M 576 218 L 608 218" fill="none" stroke="#1d3b8b" stroke-width="1.5" marker-end="url(#lc-en-arrow-accent)" />
+
+        <path d="M 728 260 L 728 344 Q 728 352 720 352 L 664 352" fill="none" stroke="#525b6c" stroke-width="1.5" marker-end="url(#lc-en-arrow)" />
+
+        <path d="M 216 352 L 16 352 Q 12 352 12 348 L 12 80 Q 12 76 16 76 L 40 76" fill="none" stroke="#1f5b8f" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#lc-en-arrow-link)" />
+
+        <!-- Layer 3: Arrow Labels -->
+        <rect x="184" y="124" width="120" height="16" rx="2" fill="#f7f6f2" />
+        <text x="244" y="136" text-anchor="middle" font-size="11" fill="#1f5b8f">gates &amp; rubrics</text>
+
+        <rect x="468" y="124" width="152" height="16" rx="2" fill="#f7f6f2" />
+        <text x="544" y="136" text-anchor="middle" font-size="11" fill="#1f5b8f">auto-check &amp; Veto</text>
+
+        <rect x="276" y="196" width="28" height="16" rx="2" fill="#FDFDFC" />
+        <text x="290" y="208" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b">GO</text>
+
+        <rect x="576" y="196" width="32" height="16" rx="2" fill="#FDFDFC" />
+        <text x="592" y="208" text-anchor="middle" font-size="10.5" fill="#1d3b8b">pass</text>
+
+        <rect x="688" y="282" width="80" height="16" rx="2" fill="#f7f6f2" />
+        <text x="728" y="294" text-anchor="middle" font-size="11" fill="#525b6c">post-ship</text>
+
+        <rect x="40" y="344" width="152" height="16" rx="2" fill="#FDFDFC" />
+        <text x="116" y="356" text-anchor="middle" font-size="11" fill="#1f5b8f">amend &amp; write-back</text>
+
+        <!-- Layer 4: Nodes (6 nodes total, 2 focal) -->
+        <rect x="44" y="44" width="368" height="64" rx="4" fill="#FFFFFF" stroke="#1f5b8f" stroke-width="1.2" />
+        <text x="228" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Set Red Lines (What to Veto)</text>
+        <text x="228" y="90" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c"><tspan fill="#1d3b8b" font-weight="600">design-principles</tspan> · <tspan fill="#0f5c4d" font-weight="600">adr</tspan> · <tspan fill="#1d3b8b" font-weight="600">glossary</tspan></text>
+
+        <rect x="468" y="44" width="368" height="64" rx="4" fill="#FFFFFF" stroke="#1f5b8f" stroke-width="1.2" />
+        <text x="652" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Set Health Metrics (What Wins)</text>
+        <text x="652" y="90" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c"><tspan fill="#1d3b8b" font-weight="600">project-goals</tspan> · Subsystem path/glob</text>
+
+        <rect x="44" y="176" width="232" height="84" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="160" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">High-Freq Pre-Code Pair</text>
+        <text x="160" y="218" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#525b6c"><tspan fill="#1d3b8b" font-weight="600">council</tspan> · <tspan fill="#0f5c4d" font-weight="600">empirical-research</tspan></text>
+        <text x="160" y="236" text-anchor="middle" font-size="10.5" fill="#525b6c">Auto: <tspan font-family="Cascadia Mono, Menlo, monospace" fill="#0f5c4d" font-weight="600">grilling</tspan> · <tspan font-family="Cascadia Mono, Menlo, monospace" fill="#0f5c4d" font-weight="600">research</tspan></text>
+        <text x="160" y="252" text-anchor="middle" font-size="10.5" fill="#525b6c">Heavy: <tspan font-family="Cascadia Mono, Menlo, monospace" fill="#1d3b8b" font-weight="600">arena</tspan> · <tspan font-family="Cascadia Mono, Menlo, monospace" fill="#1d3b8b" font-weight="600">to-spec</tspan></text>
+
+        <rect x="312" y="176" width="264" height="84" rx="4" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
+        <text x="444" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Daily Coding Hot Path (L0)</text>
+        <text x="444" y="218" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c"><tspan fill="#1d3b8b" font-weight="600">implement</tspan> · <tspan fill="#1d3b8b" font-weight="600">implement-spec</tspan></text>
+        <text x="444" y="236" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#525b6c"><tspan fill="#0f5c4d" font-weight="600">tdd</tspan> → <tspan fill="#0f5c4d" font-weight="600">verify</tspan> → <tspan fill="#0f5c4d" font-weight="600">code-review</tspan></text>
+        <text x="444" y="252" text-anchor="middle" font-size="10.5" fill="#525b6c">auto GOALS check · Veto review</text>
+
+        <rect x="612" y="176" width="228" height="84" rx="4" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
+        <text x="726" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">High-Risk Gates &amp; Ship</text>
+        <text x="726" y="218" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c"><tspan fill="#1d3b8b" font-weight="600">interrogate</tspan> → <tspan fill="#1d3b8b" font-weight="600">deslop</tspan></text>
+        <text x="726" y="236" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#525b6c"><tspan fill="#0f5c4d" font-weight="600">pr</tspan> · <tspan fill="#1d3b8b" font-weight="600">smart-release</tspan></text>
+        <text x="726" y="252" text-anchor="middle" font-size="10.5" fill="#525b6c">attack guardrails · trim AI slop</text>
+
+        <rect x="220" y="328" width="440" height="44" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <text x="440" y="346" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2430"><tspan font-family="Cascadia Mono, Menlo, monospace" fill="#1d3b8b">retro</tspan> Calibration &amp; Decay Audit</text>
+        <text x="440" y="364" text-anchor="middle" font-size="11" fill="#525b6c">Harden CI/lint checks · prune stale principles · write back Outcomes</text>
+
+        <!-- Layer 5: Legend Strip -->
+        <line x1="24" y1="396" x2="856" y2="396" stroke="rgba(24,24,27,0.12)" stroke-width="1" />
+        <circle cx="32" cy="416" r="5" fill="#1d3b8b" />
+        <text x="44" y="420" font-size="11.5" fill="#1d3b8b" font-weight="600">Blue = Manual Cmd (0-load)</text>
+
+        <circle cx="236" cy="416" r="5" fill="#0f5c4d" />
+        <text x="248" y="420" font-size="11.5" fill="#0f5c4d" font-weight="600">Green = Auto Primitive</text>
+
+        <rect x="412" y="408" width="12" height="12" rx="2" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
+        <text x="432" y="420" font-size="11.5" fill="#525b6c">Hot Path &amp; Gates</text>
+
+        <line x1="548" y1="416" x2="572" y2="416" stroke="#1f5b8f" stroke-width="1.5" stroke-dasharray="5,4" />
+        <text x="580" y="420" font-size="11.5" fill="#525b6c">Charter / Retro (all support /name)</text>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>

@@ -23,10 +23,10 @@ Stuffing rigid rulebooks into system prompts burns context and degrades reasonin
 
 | Failure Mode | How CodingSkills Addresses It |
 |---|---|
-| Prompt bloat eats the context window | **Two-layer invocation**: 14 primitives trigger via natural language; 17 workflow and specialist commands set `disable-model-invocation: true` for zero standing context cost until invoked with `/name`. |
-| Agents build in the wrong direction | **Right-sized routing**: small fixes enter straight at `/implement`; new ideas pass through [`empirical-research`](skills/empirical-research/SKILL.md) against project principles and goals; blind-spot-prone decisions run [`/council`](skills/council/SKILL.md); high-lock-in competing paths run [`/arena`](skills/arena/SKILL.md) straight into execution; multi-session work steps through `/to-spec` → `/to-tickets` → `/implement-spec`. |
-| Mocked tests pass while real behavior breaks or gathers AI slop | **Separate proof and cleanup**: a 19-line [`verify`](skills/verify/SKILL.md) primitive checks real surfaces and matched `GOALS.md` subsystem guardrails; [`/interrogate`](skills/interrogate/SKILL.md) runs read-only adversarial repros and anti-gaming checks; [`/deslop`](skills/deslop/SKILL.md) strips redundant code and comments in a separate pass. |
-| Compaction drops context and agents miss Chinese primary sources | **Git trackers + zero-install fetching**: living state resides in `docs/PRINCIPLES.md`, `docs/GOALS.md`, `FEATURE_LIST.md`, `KNOWN_ISSUES.md`, `docs/adr/`, and `HANDOFF.md` (with optional `/glossary`); the stdlib Python [`agent-fetch`](skills/agent-fetch/SKILL.md) CLI reads 24 Chinese and global platforms. |
+| Prompt bloat eats the context window | **Two-layer invocation**: 14 primitives auto-trigger via natural language; 17 workflow and specialist commands set `disable-model-invocation: true` for zero standing context cost until explicitly called (all 31 skills can also be invoked with `/name` in slash-enabled clients). |
+| Agents build in the wrong direction | **Right-sized routing**: small fixes enter straight at `implement`; new ideas pass through [`empirical-research`](skills/empirical-research/SKILL.md) against project principles and goals; blind-spot-prone decisions run [`council`](skills/council/SKILL.md); high-lock-in competing paths run [`arena`](skills/arena/SKILL.md) straight into execution; multi-session work steps through `to-spec` → `to-tickets` → `implement-spec`. |
+| Mocked tests pass while real behavior breaks or gathers AI slop | **Separate proof and cleanup**: a 19-line [`verify`](skills/verify/SKILL.md) primitive checks real surfaces and matched `GOALS.md` subsystem guardrails; [`interrogate`](skills/interrogate/SKILL.md) runs read-only adversarial repros and anti-gaming checks; [`deslop`](skills/deslop/SKILL.md) strips redundant code and comments in a separate pass. |
+| Compaction drops context and agents miss Chinese primary sources | **Git trackers + zero-install fetching**: living state resides in `docs/PRINCIPLES.md`, `docs/GOALS.md`, `FEATURE_LIST.md`, `KNOWN_ISSUES.md`, `docs/adr/`, and `HANDOFF.md` (with optional `glossary`); the stdlib Python [`agent-fetch`](skills/agent-fetch/SKILL.md) CLI reads 24 Chinese and global platforms. |
 
 ---
 
@@ -38,27 +38,58 @@ Stuffing rigid rulebooks into system prompts burns context and degrades reasonin
 
 The repository splits into three non-overlapping layers:
 
-1. **User-Invoked Commands (17)**: Explicitly called via `/name` (`/design-principles`, `/project-goals`, `/council`, `/arena`, `/to-spec`, `/implement-spec`, `/interrogate`, `/deslop`, `/glossary`, `/handoff`, etc.) with zero standing context load.
-2. **Model-Invoked Primitives (14)**: `grilling`, `empirical-research`, `adr`, `tdd`, `verify`, `code-review`, `diagnosing-bugs`, `agent-fetch`, and peers recruited automatically by natural language or higher-level workflows.
+1. **User-Invoked Commands (17 — Blue in diagrams)**: `design-principles`, `project-goals`, `council`, `arena`, `to-spec`, `implement-spec`, `interrogate`, `deslop`, `glossary`, `handoff`, etc. Zero standing context load; loaded only when invoked explicitly.
+2. **Model-Invoked Primitives (14 — Green in diagrams)**: `grilling`, `empirical-research`, `adr`, `tdd`, `verify`, `code-review`, `diagnosing-bugs`, `agent-fetch`, and peers recruited automatically by natural language or higher-level workflows.
 3. **Tracker Memory (Single Source of Truth)**: Vetoable design principles, two-tier machine-checkable goals, design blocks, issue logs, anti-regression ADRs, cited/empirical notes, and on-demand glossaries stay inside the target repository. Every skill follows [`writing-for-agents`](skills/writing-for-agents/SKILL.md) and is checked automatically by [`benchmark/skills-hygiene.test.ts`](benchmark/skills-hygiene.test.ts).
+
+> **Why color instead of `/`?** Every skill can be triggered manually with `/skill-name` in slash-enabled clients (like Claude Code / Antigravity) or `$skill-name` in Codex. Docs use bare skill names everywhere, and diagrams use **Blue (0-overhead manual command)** vs **Green (auto-triggered primitive)** to show context load without slash ambiguity.
 
 ---
 
 ## End-to-End Delivery & Level Routing
 
 <p align="center">
+  <img src="docs/assets/lifecycle-en.png" alt="CodingSkills Full Lifecycle Cadence and Closed-Loop Flywheel" width="100%" />
+</p>
+
+You never run all 31 skills on every task. The system runs on **three cadences**: **1) Rare Charter** (run `design-principles` + `project-goals` at kickoff or major milestones; skip entirely on L0 fixes) → **2) Daily Hot Path** (`implement` or `implement-spec` automatically chains `tdd` → `verify` checking matched `GOALS.md` guardrails → `code-review` checking `PRINCIPLES.md` Veto rules) → **3) Retro Flywheel** (`interrogate` before `deslop` on risky ships, then `retro` to harden CI checks, prune stale rules, and write back empirical outcomes).
+
+You do not need to memorize 31 skills — **remember `which-skill`** and describe where you are in one sentence.
+
+### Before Writing Code: Talk Naturally + Two Explicit Escalations
+
+- **Just describe what you need (Green auto-primitives route automatically)**:
+  - New idea or optimization claim ("is this worth building / actually faster?") → auto-triggers **`empirical-research`** (high-frequency stop-loss: principle/goal gate + cheapest falsifiable test → `GO / NO-GO`);
+  - Direction is clear, edge cases are fuzzy → auto-triggers **`grilling`**; pure docs/`git` archaeology → auto-triggers **`research`** (+ `agent-fetch`).
+- **Only 2 Blue explicit commands to remember when stakes rise**:
+  - **Worried about blind spots or single-thread sycophancy** → invoke **`council`** (high-frequency opener for non-trivial decisions and triage);
+  - **Committed to build, but 2–3 high-lock-in architectures compete** → invoke **`arena`** (rare heavyweight bakeoff straight into execution).
+
+### `design-principles` vs `project-goals`: When to Use Which?
+
+| Skill | Plain Analogy | When to run it | Who enforces it automatically later |
+|---|---|---|---|
+| **`design-principles`** | **Traffic laws (what to veto)** | Whenever you keep repeating the same tradeoff in PRs (e.g., "pure stdlib over native compiled deps") or want hard red lines at kickoff | `empirical-research` (early veto) + `code-review` (flags Veto violations) |
+| **`project-goals`** | **Health checkup (what counts as better)** | Before optimizing latency, accuracy, or evolving core subsystems so agents report real command outputs + guardrails instead of vibes | `verify` (auto-runs matched `path/glob` cmds) + `interrogate` (attacks guardrails) + `project-goals check` |
+
+<details>
+<summary><strong>Expand: Detailed 5-Stage Delivery Pipeline (with Research & Bug Tracks)</strong></summary>
+
+<p align="center">
   <img src="docs/assets/workflow-en.png" alt="CodingSkills End-to-End Delivery Workflow" width="100%" />
 </p>
 
-You do not need to memorize 31 skills — **remember `/which-skill`** and describe where you are in one sentence. Work routes across four levels by certainty and blast radius:
+</details>
+
+### Routing by Situation & Risk Level
 
 | Situation | Recommended Path |
 |---|---|
-| **L0 · Clear small fix** | Run `/implement` directly (`tdd` → `verify` → commit → `code-review`); skip specs and tickets. Add `/interrogate` when touching shared foundations. |
-| **L1 · Standard feature or hard bug** | Feature: align with `grilling` (run `empirical-research` for unverified assumptions, state feel, or `?variant=` UI layouts) → `/implement` for single-session work, or `feature-manager` → `/to-spec` → `/implement`. Bug: `issue-manager` → `diagnosing-bugs` → `/implement`. |
-| **L2 · Core refactor or high-lock-in change** | Run `empirical-research` first to falsify new proposals cheaply against principles and goals; run `/council` when blind spots dominate, then `/arena` when competing paths carry high lock-in (plan/slices feed straight into `/implement` or `/implement-spec`; code bakeoffs go straight to `code-review`); multi-session work uses `/to-spec` → `/to-tickets` → `/implement-spec` → `/interrogate` → `/deslop` → `pr` → `/smart-release` → `/retro`. |
-| **L3 · Greenfield 0→1 start** | Align boundaries with `grilling` → establish durable tradeoffs with `/design-principles` + initial `adr`s → define machine-checkable metrics & guardrails with `/project-goals` → build the thinnest vertical slice → transition to L1/L2, run `/glossary` only if terms collide, and audit guardrails/drift via `/retro`. |
-| **`/council` · Multi-angle debate & cross-verification** | Run `/council` for complex decisions, incident diagnosis, risk reviews, or wide analysis (parallel perspectives + adversarial cross-check + evidence synthesis); follow with `/arena` if competing implementations need a bakeoff. |
+| **L0 · Clear small fix** | Run `implement` directly (`tdd` → `verify` → commit → `code-review`); skip specs and tickets. Add `interrogate` when touching shared foundations. |
+| **L1 · Standard feature or hard bug** | Feature: align with `grilling` (run `empirical-research` for unverified assumptions, state feel, or `?variant=` UI layouts) → `implement` for single-session work, or `feature-manager` → `to-spec` → `implement`. Bug: `issue-manager` → `diagnosing-bugs` → `implement`. |
+| **L2 · Core refactor or high-lock-in change** | Run `empirical-research` first to falsify new proposals cheaply against principles and goals; run `council` when blind spots dominate, then `arena` when competing paths carry high lock-in (plan/slices feed straight into `implement` or `implement-spec`; code bakeoffs go straight to `code-review`); multi-session work uses `to-spec` → `to-tickets` → `implement-spec` → `interrogate` → `deslop` → `pr` → `smart-release` → `retro`. |
+| **L3 · Greenfield 0→1 start** | Align boundaries with `grilling` → establish durable tradeoffs with `design-principles` + initial `adr`s → define machine-checkable metrics & guardrails with `project-goals` → build the thinnest vertical slice → transition to L1/L2, run `glossary` only if terms collide, and audit guardrails/drift via `retro`. |
+| **`council` · Multi-angle debate & cross-verification** | Run `council` for complex decisions, incident diagnosis, risk reviews, or wide analysis (parallel perspectives + adversarial cross-check + evidence synthesis); follow with `arena` if competing implementations need a bakeoff. |
 | **Primary-source research & git archaeology** | `agent-fetch` grabs WeChat/Zhihu/Juejin/Bilibili/GitHub originals → `research` background agent checks official docs or repo git/PR history into `docs/research/*.md`. |
 
 ---
@@ -127,27 +158,27 @@ python skills/agent-fetch/scripts/fetch.py bilibili comments BV1xx411c7mD --limi
 | [`pr`](skills/pr/SKILL.md) | 3-part PR body (Summary visual + Evidence before/after + Merge Danger) | [`EXAMPLES.md`](skills/pr/EXAMPLES.md) |
 | [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | Methodology for writing & auditing agent-consumed docs and skills | [`SKILL-MECHANICS.md`](skills/writing-for-agents/SKILL-MECHANICS.md) |
 
-### User-Invoked Commands (17 — triggered via `/name`, zero standing context cost)
+### User-Invoked Commands (17 — Blue in diagrams · zero standing context cost, invoke explicitly)
 
 | Skill | Purpose |
 |---|---|
-| [`/design-principles`](skills/design-principles/SKILL.md) | Establish, amend, and prune vetoable project-level design principles (`docs/PRINCIPLES.md`) |
-| [`/project-goals`](skills/project-goals/SKILL.md) | Define, calibrate, and `check` two-tier machine-checkable metrics, baselines, and guardrails (`docs/GOALS.md`) |
-| [`/council`](skills/council/SKILL.md) | Parallel multi-perspective deep dive & adversarial cross-examination grounded in primary evidence |
-| [`/arena`](skills/arena/SKILL.md) | Parallel candidate bakeoff for high-lock-in designs or code (blind pick + graft + direct handoff) |
-| [`/to-spec`](skills/to-spec/SKILL.md) | Synthesize grilling & research outputs into Design Block Part B specs (for multi-session work) |
-| [`/to-tickets`](skills/to-tickets/SKILL.md) | Slice specs into vertical tracer-bullet tickets with an explicit DAG |
-| [`/implement`](skills/implement/SKILL.md) | Single-ticket or slice build loop (consumes conversation plans, `/arena` slices, specs, or issues) |
-| [`/implement-spec`](skills/implement-spec/SKILL.md) | Multi-ticket / multi-slice DAG orchestrator (fresh-context subagent per slice, serial by default) |
-| [`/interrogate`](skills/interrogate/SKILL.md) | Read-only empirical interrogation (adversarial repro + blast-radius safety verification) |
-| [`/deslop`](skills/deslop/SKILL.md) | Behavior-preserving AI slop cleanup (comment audit, redundant guards, thin wrappers & `--prose`) |
-| [`/improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Hotspot scan for shallow modules + self-contained HTML report + refactor grilling |
-| [`/glossary`](skills/glossary/SKILL.md) | On-demand terminology conflict resolver maintaining `GLOSSARY.md` (zero standing context cost) |
-| [`/smart-release`](skills/smart-release/SKILL.md) | Sync `CHANGELOG.md`, version files, and releases (`REFERENCE.md` loaded on demand) |
-| [`/human-test-guide`](skills/human-test-guide/SKILL.md) | Generate actionable manual verification checklists for human reviewers |
-| [`/handoff`](skills/handoff/SKILL.md) | Lightweight timestamped session handoff with stale-state verification guard |
-| [`/which-skill`](skills/which-skill/SKILL.md) | Authoritative scenario router (the only command you need to remember) |
-| [`/retro`](skills/retro/SKILL.md) | End-of-session retrospective outputting severity-ranked upgrades (can implement checks & ADRs) |
+| [`design-principles`](skills/design-principles/SKILL.md) | Establish, amend, and prune vetoable project-level design principles (`docs/PRINCIPLES.md`) |
+| [`project-goals`](skills/project-goals/SKILL.md) | Define, calibrate, and `check` two-tier machine-checkable metrics, baselines, and guardrails (`docs/GOALS.md`) |
+| [`council`](skills/council/SKILL.md) | Parallel multi-perspective deep dive & adversarial cross-examination grounded in primary evidence |
+| [`arena`](skills/arena/SKILL.md) | Parallel candidate bakeoff for high-lock-in designs or code (blind pick + graft + direct handoff) |
+| [`to-spec`](skills/to-spec/SKILL.md) | Synthesize grilling & research outputs into Design Block Part B specs (for multi-session work) |
+| [`to-tickets`](skills/to-tickets/SKILL.md) | Slice specs into vertical tracer-bullet tickets with an explicit DAG |
+| [`implement`](skills/implement/SKILL.md) | Single-ticket or slice build loop (consumes conversation plans, `arena` slices, specs, or issues) |
+| [`implement-spec`](skills/implement-spec/SKILL.md) | Multi-ticket / multi-slice DAG orchestrator (fresh-context subagent per slice, serial by default) |
+| [`interrogate`](skills/interrogate/SKILL.md) | Read-only empirical interrogation (adversarial repro + blast-radius safety verification) |
+| [`deslop`](skills/deslop/SKILL.md) | Behavior-preserving AI slop cleanup (comment audit, redundant guards, thin wrappers & `--prose`) |
+| [`improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Hotspot scan for shallow modules + self-contained HTML report + refactor grilling |
+| [`glossary`](skills/glossary/SKILL.md) | On-demand terminology conflict resolver maintaining `GLOSSARY.md` (zero standing context cost) |
+| [`smart-release`](skills/smart-release/SKILL.md) | Sync `CHANGELOG.md`, version files, and releases (`REFERENCE.md` loaded on demand) |
+| [`human-test-guide`](skills/human-test-guide/SKILL.md) | Generate actionable manual verification checklists for human reviewers |
+| [`handoff`](skills/handoff/SKILL.md) | Lightweight timestamped session handoff with stale-state verification guard |
+| [`which-skill`](skills/which-skill/SKILL.md) | Authoritative scenario router (the only command you need to remember) |
+| [`retro`](skills/retro/SKILL.md) | End-of-session retrospective outputting severity-ranked upgrades (can implement checks & ADRs) |
 
 ---
 
@@ -202,8 +233,8 @@ Persistent tracker files maintained in target repositories:
 
 ```text
 docs/
-├── PRINCIPLES.md             # On-demand vetoable design principles (/design-principles)
-├── GOALS.md                  # On-demand two-tier metrics & guardrails (/project-goals)
+├── PRINCIPLES.md             # On-demand vetoable design principles (design-principles)
+├── GOALS.md                  # On-demand two-tier metrics & guardrails (project-goals)
 ├── CHANGELOG.md              # Release changelog (smart-release)
 ├── FEATURE_LIST.md           # Feature index & status (feature-manager)
 ├── features/                 # Versioned design blocks (Part A narrative + Part B spec/tickets)
@@ -212,7 +243,7 @@ docs/
 ├── adr/                      # Anti-regression Architecture Decision Records (adr)
 ├── KNOWN_ISSUES.md           # Active bug index (issue-manager)
 └── ISSUES_ARCHIVED.md        # Archived issues
-GLOSSARY.md                   # On-demand domain glossary (/glossary)
+GLOSSARY.md                   # On-demand domain glossary (glossary)
 .agent/handoff/HANDOFF.md     # Cross-session handoff file (handoff)
 ```
 
@@ -230,7 +261,7 @@ GLOSSARY.md                   # On-demand domain glossary (/glossary)
 ### Upstream Credits ([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md))
 
 - Core engineering skills (`implement`, `implement-spec`, `diagnosing-bugs`, `adr`, `glossary`, `codebase-design`, `improve-codebase-architecture`, throwaway logic/UI recipes inside `empirical-research`, `code-review`, `grilling`, `handoff`, `tdd`, `to-spec`, `to-tickets`, `research`, `pr`, `retro`, `writing-for-agents`) are adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT License).
-- `verify`, `/interrogate`, `/deslop`, `/arena`, and the performance measurement checklist are inspired by anti-slop and real-surface verification ideas from [cursor/plugins](https://github.com/cursor/plugins) (`pstack` & `cursor-team-kit`, MIT License), redesigned to stay model-agnostic, minimal, and self-contained.
-- `/design-principles`, `/project-goals`, and `empirical-research` are inspired by `@poteto` (Lauren Tan)'s elemental skills concept and [frankchu91/elemental-agent-skills](https://github.com/frankchu91/elemental-agent-skills) (MIT License), redesigned around `Subsystem (path/glob)` closed-loop consumption and strict anti-bloat guardrails.
+- `verify`, `interrogate`, `deslop`, `arena`, and the performance measurement checklist are inspired by anti-slop and real-surface verification ideas from [cursor/plugins](https://github.com/cursor/plugins) (`pstack` & `cursor-team-kit`, MIT License), redesigned to stay model-agnostic, minimal, and self-contained.
+- `design-principles`, `project-goals`, and `empirical-research` are inspired by `@poteto` (Lauren Tan)'s elemental skills concept and [frankchu91/elemental-agent-skills](https://github.com/frankchu91/elemental-agent-skills) (MIT License), redesigned around `Subsystem (path/glob)` closed-loop consumption and strict anti-bloat guardrails.
 - `agent-fetch`'s read-only envelope, public-first routing, and error-code state machine are inspired by [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) (MIT License), re-architected around zero-dependency Python stdlib execution and deep Chinese platform support.
-- `/council`'s multi-perspective blind evidence gathering and anonymous cross-examination are inspired by Andrej Karpathy's *LLM Council* and Red-Team Deliberation practices.
+- `council`'s multi-perspective blind evidence gathering and anonymous cross-examination are inspired by Andrej Karpathy's *LLM Council* and Red-Team Deliberation practices.

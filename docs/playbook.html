@@ -25,6 +25,8 @@
     --human-dot: #8B6520;
     --machine-tint: #E4EFEA;
     --machine-ink: #0B463B;
+    --user-cmd-tint: #EEF2FF;
+    --user-cmd-ink: #1D4ED8;
     --warn-ink: #92400E;
     --danger-ink: #991B1B;
     --header-glass: rgba(247, 246, 243, 0.94);
@@ -346,7 +348,7 @@
 
   .level-tabs {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 8px;
     margin: 12px 0;
   }
@@ -356,7 +358,7 @@
     background: var(--surface-page);
     border: 1px solid var(--border-control);
     border-radius: var(--radius-sm);
-    padding: 8px 12px;
+    padding: 8px 8px;
     min-height: 44px;
     text-align: left;
     cursor: pointer;
@@ -937,8 +939,46 @@
   }
 
   .mode-user {
-    background: var(--surface-subtle);
-    color: var(--ink-strong);
+    background: var(--user-cmd-tint);
+    color: var(--user-cmd-ink);
+  }
+
+  .sk-u {
+    color: var(--user-cmd-ink);
+    font-weight: 600;
+  }
+
+  .sk-m {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .skill-legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 8px 12px;
+    background: var(--surface-main);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .skill-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot-u {
+    background: var(--user-cmd-ink);
+  }
+
+  .dot-m {
+    background: var(--accent);
   }
 
   .skill-desc {
@@ -1062,6 +1102,109 @@
     }
   }
 
+  /* 全流程三层节奏 + 动手前 5 选 1 决策罗盘（纯 1px 建筑分栏，零套卡） */
+  .cadence-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    background: var(--surface-main);
+    box-shadow: var(--shadow-sheet);
+    margin-bottom: 20px;
+  }
+
+  .cadence-col {
+    padding: 20px 24px;
+    border-right: 1px solid var(--border-soft);
+  }
+
+  .cadence-col:last-child {
+    border-right: none;
+  }
+
+  .cadence-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: var(--accent-tint);
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  .cadence-col h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .cadence-col p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-body);
+  }
+
+  .precode-compass {
+    background: var(--surface-main);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sheet);
+    padding: 20px 24px;
+  }
+
+  .compass-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 16px;
+  }
+
+  .compass-pills .filter-btn[aria-selected="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--text-on-accent);
+  }
+
+  .compass-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 16px;
+    background: var(--surface-page);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    align-items: start;
+  }
+
+  .compass-detail p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-body);
+  }
+
+  .compass-detail strong {
+    color: var(--ink-strong);
+  }
+
+  @media (max-width: 900px) {
+    .cadence-strip,
+    .compass-detail {
+      grid-template-columns: 1fr;
+    }
+
+    .cadence-col {
+      border-right: none;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .cadence-col:last-child {
+      border-bottom: none;
+    }
+  }
+
   @media (max-width: 640px) {
     .header-inner {
       padding: 8px 16px;
@@ -1123,6 +1266,10 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .level-tab:last-child {
+      grid-column: 1 / -1;
+    }
+
     .evidence-strip {
       grid-template-columns: 1fr;
       gap: 12px;
@@ -1170,6 +1317,7 @@
       </a>
       <nav class="site-nav" aria-label="页面导航">
         <a href="#laws">四大铁律</a>
+        <a href="#lifecycle">全流程节奏</a>
         <a href="#proof">实证解剖</a>
         <a href="#combos">实战组合拳</a>
         <a href="#catalog">31 技能图谱</a>
@@ -1232,6 +1380,10 @@
               <span class="level-code">L3</span>
               <span class="level-name">从零启航</span>
             </button>
+            <button type="button" class="level-tab" role="tab" id="tab-idea" aria-selected="false" aria-controls="route-panel" data-level="idea">
+              <span class="level-code">提案</span>
+              <span class="level-name">验新想法</span>
+            </button>
           </div>
 
           <div id="route-panel" role="tabpanel" aria-labelledby="tab-l2">
@@ -1265,30 +1417,86 @@
         <article class="law-item">
           <span class="law-kicker"><span class="dot dot-machine" aria-hidden="true"></span>上下文与认知减负</span>
           <h3>少即强：14 个原语常驻，17 个命令零负载按需入场</h3>
-          <p>把几十条禁令塞进系统提示词，既烧 token 又压低模型推理智商。CodingSkills 把高频肌肉记忆收成 14 个极短原语，其余 17 个治理与流程命令全部标为手动触发，平时占用零上下文，人敲 <code>/name</code> 才加载。</p>
+          <p>把几十条禁令塞进系统提示词，既烧 token 又压低模型推理智商。CodingSkills 把高频肌肉记忆收成 14 个极短原语（绿字自动触发），其余 17 个治理与流程命令标为手动触发（蓝字零上下文占用，需主动调用才加载；所有 31 个技能在支持斜杠的客户端均可用 <code>/name</code> 触发）。</p>
           <p class="law-proof"><strong>仓内实证：</strong>在 <code>benchmark/implement-spec-timeout.eval.ts</code> 七模型盲评中，仅加 7 字锚点实现 7/7 全胜，而好心写细的 55 字解释在强模型上反而回退。</p>
         </article>
 
         <article class="law-item">
           <span class="law-kicker"><span class="dot dot-human" aria-hidden="true"></span>按不确定性分轨</span>
           <h3>先证伪对齐再写码：小改走快车道，大改过垂直切片 DAG</h3>
-          <p>最贵的返工不是写慢了，而是写错方向。明确单点修复直走 <code>/implement</code>；新想法先用 <code>empirical-research</code> 对照原则与目标跑最低成本实验；盲区多的复杂决策先跑 <code>/council</code>；高锁定成本多路线直接上 <code>/arena</code>；跨多会话大工程走 <code>/to-spec → /to-tickets → /implement-spec</code>。</p>
-          <p class="law-proof"><strong>操作铁律：</strong>平时无需背下 31 个技能名——只要记住 <code>/which-skill</code>，一句话说明处境即可拿到下一步唯一推荐命令。</p>
+          <p>最贵的返工不是写慢了，而是写错方向。明确单点修复直走 <code class="sk-u">implement</code>；新想法先用 <code class="sk-m">empirical-research</code> 对照原则与目标跑最低成本实验；盲区多的复杂决策先跑 <code class="sk-u">council</code>；高锁定成本多路线直接上 <code class="sk-u">arena</code>；跨多会话大工程走 <code class="sk-u">to-spec</code> → <code class="sk-u">to-tickets</code> → <code class="sk-u">implement-spec</code>。</p>
+          <p class="law-proof"><strong>操作铁律：</strong>平时无需背下 31 个技能名——只要记住 <code class="sk-u">which-skill</code>，一句话说明处境即可拿到下一步唯一推荐技能。</p>
         </article>
 
         <article class="law-item">
           <span class="law-kicker"><span class="dot dot-gate" aria-hidden="true"></span>实证与审写分离</span>
           <h3>拒绝代理绿灯：先真实面举证，再先拷问后削脂</h3>
-          <p>编译通过和只测 mock 的浅单测都不是完工证据。每次实现必须经 <code>verify</code> 原语在真实运行面采集输出并联动命中子系统的 <code>GOALS.md</code> 护栏；高风险交付前换独立视角执行黄金顺序——先 <code>/interrogate</code> 只读实跑抓真 Bug 与刷分外溢，修完后再跑 <code>/deslop</code> 行为等价削脂。</p>
-          <p class="law-proof"><strong>分工边界：</strong><code>code-review</code> 查静态规范（含 <code>PRINCIPLES.md</code> Veto 硬检）与 Spec 忠实度，<code>/interrogate</code> 查实跑真病，<code>/deslop</code> 专治 AI 过度工程化。</p>
+          <p>编译通过和只测 mock 的浅单测都不是完工证据。每次实现必须经 <code class="sk-m">verify</code> 原语在真实运行面采集输出并联动命中子系统的 <code>GOALS.md</code> 护栏；高风险交付前换独立视角执行黄金顺序——先 <code class="sk-u">interrogate</code> 只读实跑抓真 Bug 与刷分外溢，修完后再跑 <code class="sk-u">deslop</code> 行为等价削脂。</p>
+          <p class="law-proof"><strong>分工边界：</strong><code class="sk-m">code-review</code> 查静态规范（含 <code>PRINCIPLES.md</code> Veto 硬检）与 Spec 忠实度，<code class="sk-u">interrogate</code> 查实跑真病，<code class="sk-u">deslop</code> 专治 AI 过度工程化。</p>
         </article>
 
         <article class="law-item">
           <span class="law-kicker"><span class="dot dot-machine" aria-hidden="true"></span>仓库级持久记忆</span>
           <h3>对话会压缩，Git 不会忘：把反复踩的坑沉淀为确定性检查</h3>
-          <p>可否决设计原则、两层可机测目标、设计块、缺陷、防误改短 ADR 与交接全部落盘仓库 Markdown，换窗口或新开子代理零失真续接；大项目遇术语冲突再按需敲 <code>/glossary</code>。大迭代结束跑 <code>/retro</code>，把反复踩坑升级成确定性检查并审计治理漂移。</p>
+          <p>可否决设计原则、两层可机测目标、设计块、缺陷、防误改短 ADR 与交接全部落盘仓库 Markdown，换窗口或新开子代理零失真续接；大项目遇术语冲突再按需用 <code class="sk-u">glossary</code>。大迭代结束跑 <code class="sk-u">retro</code>，把反复踩坑升级成确定性检查并审计治理漂移。</p>
           <p class="law-proof"><strong>单一事实源：</strong><code>PRINCIPLES.md</code> · <code>GOALS.md</code> · <code>FEATURE_LIST.md</code> · <code>KNOWN_ISSUES.md</code> · <code>docs/adr/</code> · <code>HANDOFF.md</code>。</p>
         </article>
+      </div>
+    </section>
+
+    <!-- 全流程三层节奏与动手前决策逻辑 -->
+    <section id="lifecycle" class="section" aria-labelledby="lifecycle-title">
+      <div class="section-head">
+        <h2 id="lifecycle-title" class="section-title">全生命周期节奏：立红线与定体检，高频双引擎防返工</h2>
+        <p class="section-desc">不用背 31 个技能菜单：平时说人话自动路由，怕有盲区调 <code class="sk-u">council</code>，验新想法自动进 <code class="sk-m">empirical-research</code>，写代码直走 <code class="sk-u">implement</code>。</p>
+      </div>
+
+      <div class="skill-legend-bar" role="note" aria-label="技能颜色图例">
+        <span class="skill-legend-item"><span class="dot dot-u" aria-hidden="true"></span><strong class="sk-u">蓝字 = 手动命令（17 个，平时零上下文）</strong></span>
+        <span class="skill-legend-item"><span class="dot dot-m" aria-hidden="true"></span><strong class="sk-m">绿字 = 自动原语（14 个，说人话自动触发）</strong></span>
+        <span>注：所有 31 个技能在支持斜杠命令的客户端里均可用 <code>/name</code> 显式调用。</span>
+      </div>
+
+      <div class="cadence-strip" role="region" aria-label="三层执行节奏">
+        <div class="cadence-col">
+          <span class="cadence-tag">01 · 低频立宪（定红线 vs 定体检）</span>
+          <h3>什么时候用原则？什么时候用目标？</h3>
+          <p><strong><code class="sk-u">design-principles</code>（交通法规）</strong>：当你在 PR 里反复纠正同一类取舍（“绝不做什么”）时建，后续由 <code class="sk-m">code-review</code> 自动拦红线。<br><strong><code class="sk-u">project-goals</code>（体检报告）</strong>：当你要做性能、准确率或核心模块长期演进、不想靠嘴说“更快了”时建，后续由 <code class="sk-m">verify</code> 命中路径自动跑命令与护栏。</p>
+        </div>
+        <div class="cadence-col">
+          <span class="cadence-tag">02 · 每日热路径（天天跑）</span>
+          <h3>一条命令自动串联三道底座</h3>
+          <p>明确小改直接 <code class="sk-u">implement</code>（多票用 <code class="sk-u">implement-spec</code>），自动串联 <code class="sk-m">tdd</code> → <code class="sk-m">verify</code>（命中 <code>GOALS.md</code> 子系统路径自动跑护栏）→ <code class="sk-m">code-review</code>（Standards 轴自动查 <code>PRINCIPLES.md</code> Veto 红线），零额外仪式。</p>
+        </div>
+        <div class="cadence-col">
+          <span class="cadence-tag">03 · 阶段反哺（大改收口）</span>
+          <h3>先破拆后削脂，复盘把闭环焊死</h3>
+          <p>高风险改动先 <code class="sk-u">interrogate</code> 破拆护栏再 <code class="sk-u">deslop</code> 削脂，<code class="sk-m">pr</code> 自动带入实测前后对比；阶段末 <code class="sk-u">retro</code> 固化 CI 检查、清理僵尸原则并催补实验 <code>Outcome</code>，随时可跑 <code class="sk-u">project-goals</code> <code>check</code> 巡检。</p>
+        </div>
+      </div>
+
+      <div class="precode-compass" aria-labelledby="compass-heading">
+        <div class="sheet-top">
+          <h3 id="compass-heading" class="sheet-heading">动手前不用背菜单 · 高频双引擎 + 日常自动路由</h3>
+          <span class="route-cost">中大型任务最常用 council 与 empirical-research</span>
+        </div>
+        <div class="compass-pills" role="tablist" aria-label="动手前典型处境">
+          <button type="button" class="filter-btn" role="tab" aria-selected="true" data-compass="council">高频 · 消盲区（council）</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-compass="empirical">高频 · 验新想法（自动）</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-compass="grilling">自动 · 补需求细节</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-compass="research">自动 · 查文档与历史</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-compass="arena">重路线 · 选底座（arena）</button>
+        </div>
+        <div class="compass-detail" id="compass-detail" role="tabpanel">
+          <div>
+            <p><strong>对应技能：</strong><code id="compass-skill"></code></p>
+            <p id="compass-why" style="margin-top: 8px;"></p>
+          </div>
+          <div>
+            <p><strong>产出与下一步：</strong><span id="compass-out"></span></p>
+            <p class="cmd-preview" style="margin-top: 8px;">起手示例：<code id="compass-cmd"></code></p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1328,21 +1536,21 @@
 
               <rect x="184" y="24" width="140" height="74" rx="6" fill="#FFFFFF" stroke="#57534E" stroke-width="1.25"/>
               <text x="254" y="50" text-anchor="middle" font-size="13" font-weight="600" fill="#262522">静态双轴评审</text>
-              <text x="254" y="70" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#262522">code-review</text>
+              <text x="254" y="70" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#0F5C4D">code-review</text>
               <text x="254" y="86" text-anchor="middle" font-size="11" fill="#57534E">规范 + Spec + 复核</text>
 
               <line x1="324" y1="61" x2="356" y2="61" stroke="#0F5C4D" stroke-width="1.5" marker-end="url(#arr-pine)"/>
 
               <rect x="360" y="24" width="124" height="74" rx="6" fill="#E4EFEA" stroke="#0F5C4D" stroke-width="1.5"/>
               <text x="422" y="50" text-anchor="middle" font-size="13" font-weight="600" fill="#0B463B">1. 实证拷问</text>
-              <text x="422" y="70" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#0B463B">/interrogate</text>
+              <text x="422" y="70" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" font-weight="600" fill="#1D4ED8">interrogate</text>
               <text x="422" y="86" text-anchor="middle" font-size="11" fill="#262522">只读抓 Bug 与外溢</text>
 
               <line x1="484" y1="61" x2="508" y2="61" stroke="#0F5C4D" stroke-width="1.5" marker-end="url(#arr-pine)"/>
 
               <rect x="512" y="24" width="112" height="74" rx="6" fill="#E4EFEA" stroke="#0F5C4D" stroke-width="1.5"/>
               <text x="568" y="50" text-anchor="middle" font-size="13" font-weight="600" fill="#0B463B">2. 行为削脂</text>
-              <text x="568" y="70" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#0B463B">/deslop</text>
+              <text x="568" y="70" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" font-weight="600" fill="#1D4ED8">deslop</text>
               <text x="568" y="86" text-anchor="middle" font-size="11" fill="#262522">砍薄包装与废注</text>
 
               <!-- 底部反哺线 -->
@@ -1354,7 +1562,7 @@
               <line x1="16" y1="184" x2="624" y2="184" stroke="#D5D0C7" stroke-width="1"/>
               <text x="16" y="206" font-size="12" font-weight="600" fill="#262522">关键纪律：</text>
               <text x="80" y="206" font-size="12" fill="#3F3D38">只读拷问不改码，修完真问题再削脂；削脂后重跑验证确认行为严格等价。</text>
-              <text x="16" y="226" font-size="12" fill="#57534E">若仅需清理 GPT 过度封装，可直跑 /deslop；若改了公共底层怕炸调用方，优先跑 /interrogate。</text>
+              <text x="16" y="226" font-size="12" fill="#57534E">若仅需清理 GPT 过度封装，可直跑 deslop；若改了公共底层怕炸调用方，优先跑 interrogate。</text>
             </svg>
           </div>
         </div>
@@ -1420,11 +1628,11 @@
             <p class="combo-sub">需要多视角分头深挖一手证据，再互相挑刺质证</p>
           </div>
           <div class="combo-seq">
-            <span class="skill-chip skill-chip-accent">/council</span>
+            <span class="skill-chip mode-user">council</span>
             <span class="arrow-sep">→</span>
-            <span class="skill-chip">/arena 或 /implement</span>
+            <span class="skill-chip mode-user">arena 或 implement</span>
           </div>
-          <p class="combo-why"><code>/council</code> 按互补切面或红蓝对抗并行查证并交叉质证，筛出站住脚的共识、被证伪假设与残余分歧；看清局势后再按需竞标或直推实施。</p>
+          <p class="combo-why"><code class="sk-u">council</code> 按互补切面或红蓝对抗并行查证并交叉质证，筛出站住脚的共识、被证伪假设与残余分歧；看清局势后再按需竞标或直推实施。</p>
         </div>
 
         <div class="combo-row">
@@ -1433,13 +1641,13 @@
             <p class="combo-sub">怕一上来写错方向，或没验证假设就大改架构</p>
           </div>
           <div class="combo-seq">
-            <span class="skill-chip">empirical-research</span>
+            <span class="skill-chip mode-model">empirical-research</span>
             <span class="arrow-sep">→</span>
-            <span class="skill-chip skill-chip-accent">/arena</span>
+            <span class="skill-chip mode-user">arena</span>
             <span class="arrow-sep">→</span>
-            <span class="skill-chip">/implement</span>
+            <span class="skill-chip mode-user">implement</span>
           </div>
-          <p class="combo-why">先用 <code>empirical-research</code> 对照原则/目标跑最小可证伪实验或抛弃式原型定 <code>GO/NO-GO</code>；确定要做且锁定成本高再上 <code>/arena</code> 盲评挑底座直通执行。</p>
+          <p class="combo-why">先用 <code class="sk-m">empirical-research</code> 对照原则/目标跑最小可证伪实验或抛弃式原型定 <code>GO/NO-GO</code>；确定要做且锁定成本高再上 <code class="sk-u">arena</code> 盲评挑底座直通执行。</p>
         </div>
 
         <div class="combo-row">
@@ -1448,11 +1656,11 @@
             <p class="combo-sub">功能是对的，但代码显臃肿，像典型 AI 味</p>
           </div>
           <div class="combo-seq">
-            <span class="skill-chip skill-chip-accent">/deslop</span>
+            <span class="skill-chip mode-user">deslop</span>
             <span class="arrow-sep">→</span>
-            <span class="skill-chip">verify</span>
+            <span class="skill-chip mode-model">verify</span>
           </div>
-          <p class="combo-why"><code>/deslop</code> 专注行为等价削脂：内联单调用方薄包装、删掉复述代码的废注释与多余防御，改完必须重跑验证确认行为零漂移。</p>
+          <p class="combo-why"><code class="sk-u">deslop</code> 专注行为等价削脂：内联单调用方薄包装、删掉复述代码的废注释与多余防御，改完必须重跑验证确认行为零漂移。</p>
         </div>
 
         <div class="combo-row">
@@ -1461,11 +1669,11 @@
             <p class="combo-sub">改动跨多个调用方，单测绿了但不敢直接合</p>
           </div>
           <div class="combo-seq">
-            <span class="skill-chip skill-chip-accent">/interrogate</span>
+            <span class="skill-chip mode-user">interrogate</span>
             <span class="arrow-sep">→</span>
             <span class="skill-chip">修复</span>
             <span class="arrow-sep">→</span>
-            <span class="skill-chip skill-chip-accent">/deslop</span>
+            <span class="skill-chip mode-user">deslop</span>
           </div>
           <p class="combo-why">严格守住先后顺序：先让只读对抗子代理实跑抓真 Bug 与外溢影响，修干净后再做行为等价削脂，避免一边清理一边掩盖缺陷。</p>
         </div>
@@ -1476,11 +1684,11 @@
             <p class="combo-sub">日志看不清根因，容易陷入盲猜改代码循环</p>
           </div>
           <div class="combo-seq">
-            <span class="skill-chip">issue-manager</span>
+            <span class="skill-chip mode-model">issue-manager</span>
             <span class="arrow-sep">→</span>
-            <span class="skill-chip skill-chip-accent">diagnosing-bugs</span>
+            <span class="skill-chip mode-model">diagnosing-bugs</span>
             <span class="arrow-sep">→</span>
-            <span class="skill-chip">/implement</span>
+            <span class="skill-chip mode-user">implement</span>
           </div>
           <p class="combo-why">先建快速反馈循环与最小复现，连续假设落空时强制停下做前提反思；性能问题同步加载 <code>PERF-CHECKLIST.md</code> 先测再改。</p>
         </div>
@@ -1491,7 +1699,7 @@
             <p class="combo-sub">口头提醒失效，需要把教训锁进工具链</p>
           </div>
           <div class="combo-seq">
-            <span class="skill-chip skill-chip-accent">/retro</span>
+            <span class="skill-chip mode-user">retro</span>
             <span class="arrow-sep">→</span>
             <span class="skill-chip">落地确定性检查</span>
             <span class="arrow-sep">→</span>
@@ -1526,7 +1734,7 @@
       <div class="catalog-sheet">
         <div class="catalog-meta">
           <span id="catalog-count">显示 31 / 31 个技能</span>
-          <span>Model 原语自然语言触发 · User 命令敲斜杠触发</span>
+          <span>绿标 = 自动原语 · 蓝标 = 零负载手动命令（均支持 /name 调用）</span>
         </div>
         <div class="skill-grid" id="skill-grid"></div>
         <div class="empty-state" id="catalog-empty" hidden>
@@ -1540,7 +1748,7 @@
     <section id="install" class="install-band" aria-labelledby="install-title">
       <div>
         <h2 id="install-title">30 秒装进你的本机环境</h2>
-        <p>纯 Markdown 与标准库脚本，复制目录即可在 Claude Code、Codex、Cursor、Antigravity 等宿主中使用。平时只需记住一条命令：<code>/which-skill</code>。</p>
+        <p>纯 Markdown 与标准库脚本，复制目录即可在 Claude Code、Codex、Cursor、Antigravity 等宿主中使用。平时只需记住一个技能：<code class="sk-u">which-skill</code>。</p>
       </div>
       <pre class="install-code"><code>git clone https://github.com/icetomoyo/CodingSkills.git
 cp -r CodingSkills/skills/* ~/.agents/skills/
@@ -1559,50 +1767,95 @@ cp -r CodingSkills/skills/* ~/.agents/skills/
         l0: {
           when: "意图清晰、影响局部、改错也易回滚的小改动或单点修复。",
           cost: "跳过设计块与拆票 · 最快闭环",
-          cmd: "/implement 修复登录按钮防连点，并在真实页面验证",
-          guard: "<strong>防翻车提醒：</strong>哪怕改 10 行也要走完真实运行面 <code>verify</code>；若碰到了公共工具或底层状态，交付前补跑一次 <code>/interrogate</code>。",
+          cmd: "implement 修复登录按钮防连点，并在真实页面验证",
+          guard: "<strong>防翻车提醒：</strong>哪怕改 10 行也要走完真实运行面 <code class=\"sk-m\">verify</code>；若碰到了公共工具或底层状态，交付前补跑一次 <code class=\"sk-u\">interrogate</code>。",
           steps: [
-            { owner: "machine", ownerText: "机实证", skill: "/implement", note: "改行为前走 tdd，并在真实面跑 verify 取证" },
+            { owner: "machine", ownerText: "机实证", skill: "implement", note: "改行为前走 tdd，并在真实面跑 verify 取证" },
             { owner: "gate", ownerText: "审写分离", skill: "code-review", note: "提交后双轴静态评审并复核高危 file:line" },
-            { owner: "gate", ownerText: "按需加防", skill: "/interrogate", note: "碰到底层共享代码时只读实跑防外溢" }
+            { owner: "gate", ownerText: "按需加防", skill: "interrogate", note: "碰到底层共享代码时只读实跑防外溢" }
           ]
         },
         l1: {
           when: "需求基本明确但需要补齐边界的常规功能，或难复现的硬 Bug。",
           cost: "单会话直做 · 跨会话才落 Spec",
-          cmd: "先用 grilling 对齐边界，单会话直接 /implement；需留档再走 /to-spec",
-          guard: "<strong>防翻车提醒：</strong>高风险假设或交互手感聊不清时先用 <code>empirical-research</code> 跑最小实验/抛弃式原型；核心模块选错代价高可直接跑 <code>/arena</code>。",
+          cmd: "先用 grilling 对齐边界，单会话直接 implement；需留档再走 to-spec",
+          guard: "<strong>防翻车提醒：</strong>高风险假设或交互手感聊不清时先用 <code class=\"sk-m\">empirical-research</code> 跑最小实验/抛弃式原型；核心模块选错代价高可直接跑 <code class=\"sk-u\">arena</code>。",
           steps: [
             { owner: "human", ownerText: "人拍板", skill: "grilling · empirical-research", note: "前沿轮次对齐边界，未知假设或交互手感先低成本证伪" },
-            { owner: "human", ownerText: "按需留档", skill: "feature-manager · /to-spec", note: "需跨会话追踪时落盘设计块 Part B，单会话跳过" },
-            { owner: "machine", ownerText: "机实证", skill: "/implement", note: "tdd 红绿循环 + verify 真实面与子系统护栏举证" },
+            { owner: "human", ownerText: "按需留档", skill: "feature-manager · to-spec", note: "需跨会话追踪时落盘设计块 Part B，单会话跳过" },
+            { owner: "machine", ownerText: "机实证", skill: "implement", note: "tdd 红绿循环 + verify 真实面与子系统护栏举证" },
             { owner: "gate", ownerText: "审写分离", skill: "pr", note: "输出含视觉摘要、实跑证据与合并风险的 PR 正文" }
           ]
         },
         l2: {
           when: "核心模块改动、跨模块大功能，或高锁定成本/多点外溢的多路线重构。",
           cost: "先证伪再打擂 · 零盲区交付",
-          cmd: "empirical-research 证伪（按需 /council）→ /arena 定底座 → /implement 或 /implement-spec",
-          guard: "<strong>防翻车提醒：</strong>新想法先过 <code>PRINCIPLES.md</code> / <code>GOALS.md</code> 门禁再开工；<code>/arena</code> 已有切片直进执行；交付前严守 <strong>先 <code>/interrogate</code>（专打护栏）后 <code>/deslop</code></strong>。",
+          cmd: "empirical-research 证伪（按需 council）→ arena 定底座 → implement 或 implement-spec",
+          guard: "<strong>防翻车提醒：</strong>新想法先过 <code>PRINCIPLES.md</code> / <code>GOALS.md</code> 门禁再开工；<code class=\"sk-u\">arena</code> 已有切片直进执行；交付前严守 <strong>先 <code class=\"sk-u\">interrogate</code>（专打护栏）后 <code class=\"sk-u\">deslop</code></strong>。",
           steps: [
-            { owner: "human", ownerText: "人拍板", skill: "empirical-research · /council · /arena", note: "低成本证伪新提案，盲区多跑交叉质证，多路线盲评挑底座并记短 ADR" },
-            { owner: "human", ownerText: "跨会话才用", skill: "/to-spec → /to-tickets", note: "4+ 票复杂工程落盘 DAG；arena 已有切片直接跳过" },
-            { owner: "machine", ownerText: "机实证", skill: "/implement · /implement-spec", note: "单会话亲手做或每片派全新上下文子代理 + verify 核子系统目标" },
-            { owner: "gate", ownerText: "审写分离", skill: "/interrogate → /deslop", note: "先只读抓真病与护栏刷分，再行为等价削脂清理" },
-            { owner: "human", ownerText: "人拍板", skill: "pr · /smart-release · /retro", note: "发布版本、回填实验 Outcome 并审计原则与目标漂移" }
+            { owner: "human", ownerText: "人拍板", skill: "empirical-research · council · arena", note: "低成本证伪新提案，盲区多跑交叉质证，多路线盲评挑底座并记短 ADR" },
+            { owner: "human", ownerText: "跨会话才用", skill: "to-spec → to-tickets", note: "4+ 票复杂工程落盘 DAG；arena 已有切片直接跳过" },
+            { owner: "machine", ownerText: "机实证", skill: "implement · implement-spec", note: "单会话亲手做或每片派全新上下文子代理 + verify 核子系统目标" },
+            { owner: "gate", ownerText: "审写分离", skill: "interrogate → deslop", note: "先只读抓真病与护栏刷分，再行为等价削脂清理" },
+            { owner: "human", ownerText: "人拍板", skill: "pr · smart-release · retro", note: "发布版本、回填实验 Outcome 并审计原则与目标漂移" }
           ]
         },
         l3: {
           when: "从零启动的新项目，首要目标是钉牢核心原则与可机测北极星，并打通最窄端到端垂直骨架。",
           cost: "立宪定锚 · 先跑通端到端骨架",
-          cmd: "grilling 对齐边界 → /design-principles + /project-goals → 跑通第一条垂直切片",
-          guard: "<strong>防翻车提醒：</strong>原则严控 ≤9 条且必须可否决具体方案，目标必须指向可执行命令与防刷分护栏；术语冲突出现时再按需敲 <code>/glossary</code>。",
+          cmd: "grilling 对齐边界 → design-principles + project-goals → 跑通第一条垂直切片",
+          guard: "<strong>防翻车提醒：</strong>原则严控 ≤9 条且必须可否决具体方案，目标必须指向可执行命令与防刷分护栏；术语冲突出现时再按需用 <code class=\"sk-u\">glossary</code>。",
           steps: [
-            { owner: "human", ownerText: "人拍板", skill: "grilling · /design-principles · adr", note: "对齐核心边界，定首批可否决权衡原则并锁局部防误改 ADR" },
-            { owner: "human", ownerText: "人拍板", skill: "/project-goals · /arena（可选）", note: "建项目与子系统两层可机测指标与护栏，重路线按需盲评" },
-            { owner: "machine", ownerText: "机实证", skill: "/to-tickets → /implement", note: "先做最窄端到端垂直切片并测出首批真实基线" },
-            { owner: "gate", ownerText: "闭环固化", skill: "/glossary · /retro", note: "术语打架时按需建词汇表，复盘沉淀确定性检查并防治理腐化" }
+            { owner: "human", ownerText: "人拍板", skill: "grilling · design-principles · adr", note: "对齐核心边界，定首批可否决权衡原则并锁局部防误改 ADR" },
+            { owner: "human", ownerText: "人拍板", skill: "project-goals · arena（可选）", note: "建项目与子系统两层可机测指标与护栏，重路线按需盲评" },
+            { owner: "machine", ownerText: "机实证", skill: "to-tickets → implement", note: "先做最窄端到端垂直切片并测出首批真实基线" },
+            { owner: "gate", ownerText: "闭环固化", skill: "glossary · retro", note: "术语打架时按需建词汇表，复盘沉淀确定性检查并防治理腐化" }
           ]
+        },
+        idea: {
+          when: "冒出新功能想法或技术替换提议，还不确定值不值得投入正式开发。",
+          cost: "最低成本证伪 · NO-GO 当场止损",
+          cmd: "用 empirical-research 对照原则与目标跑最小实验，先定 GO / NO-GO",
+          guard: "<strong>防翻车提醒：</strong>实验前先写清可证伪门槛；命中 <code>PRINCIPLES.md</code> 否决红线立即停手亮牌，上线后记得回填 <code>Outcome</code>。",
+          steps: [
+            { owner: "human", ownerText: "契约门禁", skill: "empirical-research", note: "先查 PRINCIPLES.md Veto 与 GOALS.md 指标，命中否决直接止损" },
+            { owner: "machine", ownerText: "机实证", skill: "spike / 基准 / 原型", note: "挑最低成本隔离实验（或单页逻辑 / ?variant= UI 原型）实跑取数" },
+            { owner: "human", ownerText: "明确裁决", skill: "GO / PIVOT / NO-GO", note: "结论与原始输出落盘 docs/research/，临时实验代码移出主干" },
+            { owner: "gate", ownerText: "交付回填", skill: "verify · retro", note: "GO 项交付后对比预测与实测结果，由 retro 审计悬空回填" }
+          ]
+        }
+      };
+
+      const COMPASS = {
+        empirical: {
+          skill: "empirical-research（绿字 · 自动原语）",
+          why: "专门回答“值不值得做 / 核心假设真不真”。先核 docs/PRINCIPLES.md 否决红线与 docs/GOALS.md 目标护栏，再跑最低成本 spike、微基准或抛弃式原型。",
+          out: "唯一裁决（GO / PIVOT / NO-GO / AMEND-PRINCIPLE）落盘 docs/research/，NO-GO 直接止损，GO 进入 to-spec 或 implement。",
+          cmd: "我想引入 Redis 语义缓存降延迟，先帮我用最低成本实验评估值不值得做"
+        },
+        research: {
+          skill: "research + agent-fetch（绿字 · 自动原语）",
+          why: "专门回答客观事实问题（官方文档怎么规定、依赖库源码怎么实现、本仓 git log / PR 为何当初这样设计），严守事实与推论分离。",
+          out: "后台全新上下文子代理产出带 URL 或 file:line 一手引用的 Markdown 笔记，不误升级为实验或改代码。",
+          cmd: "帮我查一下本仓 git 历史，为什么当初删掉了某个旧设计？只要一手出处"
+        },
+        grilling: {
+          skill: "grilling（绿字 · 自动原语）",
+          why: "方向已决定要做，但产品边界、异常处理与交互细节还模糊。把设计树按前沿逐轮提问，每题带推荐答案，事实自己查清、决策才交给人。",
+          out: "纯对话快速收敛共识（默认不写盘），碰见防误改硬约束时收尾提议用 adr 落盘，接着直奔 implement 或 to-spec。",
+          cmd: "帮我 grilling 一下这个新导出功能的边界、错误态和权限策略"
+        },
+        council: {
+          skill: "council（蓝字 · 零负载手动命令）",
+          why: "信息分散、跨模块耦合重，单线程思考容易锚定在第一个假设上。并发派异构独立只读子代理正交取证，再做匿名红队对抗质证。",
+          out: "锁定已证实共识、被证伪假设与决定性分叉（Crux）；若残余分歧可实验证伪则转 empirical-research，多路线实现再转 arena。",
+          cmd: "/council 评估这套状态机迁到事件溯源的隐性风险与外溢代价"
+        },
+        arena: {
+          skill: "arena（蓝字 · 零负载手动命令）",
+          why: "已经确定要做，但有 A/B/C 多条高锁定成本架构或实现路线难拍板。隐藏 Rubric 优先继承原则与目标，隔离并发试做后盲评挑底座并手工嫁接亮点。",
+          out: "产出合成底座、嫁接项与分期切片，确认后直接进 implement 或 implement-spec（真代码打擂直通 code-review），无需重复写 to-spec。",
+          cmd: "/arena 对比三种持久化索引架构方案，盲评挑底座并拆出落地切片"
         }
       };
 
@@ -1622,24 +1875,40 @@ cp -r CodingSkills/skills/* ~/.agents/skills/
         { name: "pr", mode: "model", tags: ["all", "model"], stage: "交付阶段", desc: "输出三段式 PR 正文：视觉摘要、前后实证证据（复用 verify 指标）与合并风险清单。" },
         { name: "writing-for-agents", mode: "model", tags: ["all", "model"], stage: "元方法论", desc: "撰写与审计 agent 消费的文档与技能，严控上下文与认知负载。" },
 
-        { name: "/design-principles", mode: "user", tags: ["all", "user", "research"], stage: "治理宪法", desc: "建立、修订与裁剪项目级可否决设计原则（docs/PRINCIPLES.md，≤9 条，破例须落 ADR）。" },
-        { name: "/project-goals", mode: "user", tags: ["all", "user", "research"], stage: "目标契约", desc: "建立、校准与 check 巡检两层可机测成功指标（docs/GOALS.md，含 path/glob 与防刷分护栏）。" },
-        { name: "/council", mode: "user", tags: ["all", "user"], stage: "并行对抗会审", desc: "多视角并行深挖与交叉对抗讨论：分角取证、互相质证纠偏，收敛共识、证伪假设与残余分歧。" },
-        { name: "/arena", mode: "user", tags: ["all", "user"], stage: "方案与实现打擂", desc: "高锁定成本多候选打擂（Rubric 优先继承原则与目标）：盲评挑底座、嫁接亮点并直通执行。" },
-        { name: "/to-spec", mode: "user", tags: ["all", "user"], stage: "规格阶段", desc: "跨会话需留档时综合质询、原则/目标与实证裁决，写入设计块 Part B。" },
-        { name: "/to-tickets", mode: "user", tags: ["all", "user"], stage: "拆票阶段", desc: "将规格切分为可独立交付的垂直切片票与依赖 DAG。" },
-        { name: "/implement", mode: "user", tags: ["all", "user"], stage: "单票构建", desc: "单票或小中型切片闭环：直接消费对话、/arena 方案、spec 或 issue。" },
-        { name: "/implement-spec", mode: "user", tags: ["all", "user"], stage: "多片编排", desc: "按多切片方案或票图 DAG 调度，每片派全新上下文子代理串行构建。" },
-        { name: "/interrogate", mode: "user", tags: ["all", "user", "quality"], stage: "交付把关", desc: "只读实证拷问：独立对抗子代理实跑破拆抓真 Bug、查外溢并专打防刷分 Guardrail。" },
-        { name: "/deslop", mode: "user", tags: ["all", "user", "quality"], stage: "交付把关", desc: "审写分离削脂：清理废话注释、多余防御、单调用方薄包装与 --prose 文档套话。" },
-        { name: "/improve-codebase-architecture", mode: "user", tags: ["all", "user"], stage: "架构治理", desc: "扫描存量浅模块热点（优先盯未达标子系统），生成 HTML 报告并引导质询重构。" },
-        { name: "/glossary", mode: "user", tags: ["all", "user", "research"], stage: "按需词汇表", desc: "大项目出现真实术语冲突时手动激活维护 GLOSSARY.md（平时零负载）。" },
-        { name: "/smart-release", mode: "user", tags: ["all", "user"], stage: "发布阶段", desc: "同步 CHANGELOG.md、版本文件与版本发布（细则按需读 REFERENCE.md）。" },
-        { name: "/human-test-guide", mode: "user", tags: ["all", "user"], stage: "人工验收", desc: "面向人类测试与评审者生成可执行的手工验收路径清单（与机测 GOALS.md 互补）。" },
-        { name: "/handoff", mode: "user", tags: ["all", "user", "research"], stage: "跨会话交接", desc: "生成带时间戳与过期状态核对警示的轻量交接文档（附原则/目标/实验指针）。" },
-        { name: "/retro", mode: "user", tags: ["all", "user"], stage: "复盘护栏", desc: "会话复盘产出 7 类改进候选并审计僵尸原则、无 ADR 破例、护栏刷分与悬空实验回填。" },
-        { name: "/which-skill", mode: "user", tags: ["all", "user"], stage: "导航入口", desc: "唯一需要记住的命令：一句话描述处境，直接给出下一步最合适技能。" }
+        { name: "design-principles", mode: "user", tags: ["all", "user", "research"], stage: "治理宪法", desc: "建立、修订与裁剪项目级可否决设计原则（docs/PRINCIPLES.md，≤9 条，破例须落 ADR）。" },
+        { name: "project-goals", mode: "user", tags: ["all", "user", "research"], stage: "目标契约", desc: "建立、校准与 check 巡检两层可机测成功指标（docs/GOALS.md，含 path/glob 与防刷分护栏）。" },
+        { name: "council", mode: "user", tags: ["all", "user"], stage: "并行对抗会审", desc: "多视角并行深挖与交叉对抗讨论：分角取证、互相质证纠偏，收敛共识、证伪假设与残余分歧。" },
+        { name: "arena", mode: "user", tags: ["all", "user"], stage: "方案与实现打擂", desc: "高锁定成本多候选打擂（Rubric 优先继承原则与目标）：盲评挑底座、嫁接亮点并直通执行。" },
+        { name: "to-spec", mode: "user", tags: ["all", "user"], stage: "规格阶段", desc: "跨会话需留档时综合质询、原则/目标与实证裁决，写入设计块 Part B。" },
+        { name: "to-tickets", mode: "user", tags: ["all", "user"], stage: "拆票阶段", desc: "将规格切分为可独立交付的垂直切片票与依赖 DAG。" },
+        { name: "implement", mode: "user", tags: ["all", "user"], stage: "单票构建", desc: "单票或小中型切片闭环：直接消费对话、arena 方案、spec 或 issue。" },
+        { name: "implement-spec", mode: "user", tags: ["all", "user"], stage: "多片编排", desc: "按多切片方案或票图 DAG 调度，每片派全新上下文子代理串行构建。" },
+        { name: "interrogate", mode: "user", tags: ["all", "user", "quality"], stage: "交付把关", desc: "只读实证拷问：独立对抗子代理实跑破拆抓真 Bug、查外溢并专打防刷分 Guardrail。" },
+        { name: "deslop", mode: "user", tags: ["all", "user", "quality"], stage: "交付把关", desc: "审写分离削脂：清理废话注释、多余防御、单调用方薄包装与 --prose 文档套话。" },
+        { name: "improve-codebase-architecture", mode: "user", tags: ["all", "user"], stage: "架构治理", desc: "扫描存量浅模块热点（优先盯未达标子系统），生成 HTML 报告并引导质询重构。" },
+        { name: "glossary", mode: "user", tags: ["all", "user", "research"], stage: "按需词汇表", desc: "大项目出现真实术语冲突时手动激活维护 GLOSSARY.md（平时零负载）。" },
+        { name: "smart-release", mode: "user", tags: ["all", "user"], stage: "发布阶段", desc: "同步 CHANGELOG.md、版本文件与版本发布（细则按需读 REFERENCE.md）。" },
+        { name: "human-test-guide", mode: "user", tags: ["all", "user"], stage: "人工验收", desc: "面向人类测试与评审者生成可执行的手工验收路径清单（与机测 GOALS.md 互补）。" },
+        { name: "handoff", mode: "user", tags: ["all", "user", "research"], stage: "跨会话交接", desc: "生成带时间戳与过期状态核对警示的轻量交接文档（附原则/目标/实验指针）。" },
+        { name: "retro", mode: "user", tags: ["all", "user"], stage: "复盘护栏", desc: "会话复盘产出 7 类改进候选并审计僵尸原则、无 ADR 破例、护栏刷分与悬空实验回填。" },
+        { name: "which-skill", mode: "user", tags: ["all", "user"], stage: "导航入口", desc: "唯一需要记住的技能：一句话描述处境，直接给出下一步最合适技能。" }
       ];
+
+      const SKILL_MODE = {};
+      SKILLS.forEach(function (item) { SKILL_MODE[item.name] = item.mode; });
+      const SKILL_NAMES_RE = new RegExp(
+        "(?<![a-z0-9-])(" +
+        Object.keys(SKILL_MODE).sort(function (a, b) { return b.length - a.length; }).join("|") +
+        ")(?![a-z0-9-])",
+        "g"
+      );
+
+      function colorizeSkillText(text) {
+        return text.replace(SKILL_NAMES_RE, function (m) {
+          const cls = SKILL_MODE[m] === "user" ? "sk-u" : "sk-m";
+          return '<span class="' + cls + '">' + m + '</span>';
+        });
+      }
 
       // 渲染风险路由器
       const tabs = Array.from(document.querySelectorAll(".level-tab"));
@@ -1671,7 +1940,7 @@ cp -r CodingSkills/skills/* ~/.agents/skills/
           return (
             '<li class="track-step">' +
               '<span class="step-owner owner-' + s.owner + '">' + s.ownerText + '</span>' +
-              '<span class="step-skill">' + s.skill + '</span>' +
+              '<span class="step-skill">' + colorizeSkillText(s.skill) + '</span>' +
               '<span class="step-note">' + s.note + '</span>' +
             '</li>'
           );
@@ -1711,7 +1980,7 @@ cp -r CodingSkills/skills/* ~/.agents/skills/
       });
 
       // 渲染 31 技能图谱
-      const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+      const filterBtns = Array.from(document.querySelectorAll(".filter-pills .filter-btn"));
       const searchInput = document.getElementById("skill-search");
       const skillGrid = document.getElementById("skill-grid");
       const catalogCount = document.getElementById("catalog-count");
@@ -1741,11 +2010,12 @@ cp -r CodingSkills/skills/* ~/.agents/skills/
         catalogEmpty.hidden = true;
         skillGrid.innerHTML = matched.map(function (item) {
           const badgeClass = item.mode === "model" ? "mode-model" : "mode-user";
-          const badgeText = item.mode === "model" ? "Model 原语" : "User 命令";
+          const nameClass = item.mode === "model" ? "sk-m" : "sk-u";
+          const badgeText = item.mode === "model" ? "自动原语" : "手动命令";
           return (
             '<article class="skill-cell">' +
               '<div class="skill-cell-top">' +
-                '<span class="skill-name">' + item.name + '</span>' +
+                '<span class="skill-name ' + nameClass + '">' + item.name + '</span>' +
                 '<span class="mode-badge ' + badgeClass + '">' + badgeText + '</span>' +
               '</div>' +
               '<p class="skill-desc">' + item.desc + '</p>' +
@@ -1776,7 +2046,43 @@ cp -r CodingSkills/skills/* ~/.agents/skills/
         searchInput.focus();
       });
 
+      // 动手前 5 选 1 决策罗盘
+      const compassBtns = Array.from(document.querySelectorAll("[data-compass]"));
+      const compassSkill = document.getElementById("compass-skill");
+      const compassWhy = document.getElementById("compass-why");
+      const compassOut = document.getElementById("compass-out");
+      const compassCmd = document.getElementById("compass-cmd");
+
+      function renderCompass(key) {
+        const item = COMPASS[key];
+        if (!item) return;
+        compassBtns.forEach(function (b) {
+          const on = b.dataset.compass === key;
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        compassSkill.innerHTML = colorizeSkillText(item.skill);
+        compassWhy.textContent = item.why;
+        compassOut.textContent = item.out;
+        compassCmd.textContent = item.cmd;
+      }
+
+      compassBtns.forEach(function (btn, idx) {
+        btn.addEventListener("click", function () { renderCompass(btn.dataset.compass); });
+        btn.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") {
+            const next = compassBtns[(idx + 1) % compassBtns.length];
+            next.focus();
+            renderCompass(next.dataset.compass);
+          } else if (e.key === "ArrowLeft") {
+            const prev = compassBtns[(idx - 1 + compassBtns.length) % compassBtns.length];
+            prev.focus();
+            renderCompass(prev.dataset.compass);
+          }
+        });
+      });
+
       renderRoute("l2");
+      renderCompass("council");
       renderCatalog();
     })();
   </script>
