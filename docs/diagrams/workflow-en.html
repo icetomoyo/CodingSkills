@@ -37,7 +37,7 @@
            role="img"
            aria-labelledby="wf-en-title wf-en-desc">
         <title id="wf-en-title">CodingSkills End-to-End Delivery Workflow</title>
-        <desc id="wf-en-desc">Shows the 5-stage delivery chain from alignment (/council debate, /arena bakeoff, grilling, adr) and spec slicing through TDD, real-surface verification, review, interrogation, deslop, and release, fed by research and bug diagnosis tracks.</desc>
+        <desc id="wf-en-desc">Shows the 5-stage delivery chain from principles, goals, and alignment (/council, /arena) and spec slicing through TDD, real-surface verification against GOALS.md, Veto-checked review, interrogation, deslop, and release, fed by empirical-research and bug diagnosis tracks.</desc>
         <defs>
           <marker id="wf-en-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#525b6c" />
@@ -58,13 +58,13 @@
         <text x="36" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b" letter-spacing="0.06em">MAIN DELIVERY CHAIN · L0 small fixes enter at Stage 3; larger work runs the full chain</text>
 
         <rect x="24" y="216" width="400" height="144" rx="4" fill="#FDFDFC" stroke="rgba(31,91,143,0.28)" stroke-width="1" stroke-dasharray="4,3" />
-        <text x="36" y="236" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f5b8f" letter-spacing="0.06em">RESEARCH &amp; ARCHAEOLOGY · PRIMARY SOURCES</text>
+        <text x="36" y="236" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f5b8f" letter-spacing="0.06em">RESEARCH &amp; EMPIRICAL · VERDICTS</text>
 
         <rect x="456" y="216" width="400" height="144" rx="4" fill="#FDFDFC" stroke="rgba(24,24,27,0.16)" stroke-width="1" stroke-dasharray="4,3" />
         <text x="468" y="236" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">ISSUE &amp; DIAGNOSIS · ROOT-CAUSE LOOP</text>
 
         <!-- Layer 2: Connectors -->
-        <path d="M 176 112 L 200 112" fill="none" stroke="#1d3b8b" stroke-width="1.5" marker-end="url(#wf-en-arrow-accent)" />
+        <path d="M 180 112 L 200 112" fill="none" stroke="#1d3b8b" stroke-width="1.5" marker-end="url(#wf-en-arrow-accent)" />
         <path d="M 332 112 L 356 112" fill="none" stroke="#1d3b8b" stroke-width="1.5" marker-end="url(#wf-en-arrow-accent)" />
         <path d="M 516 112 L 540 112" fill="none" stroke="#1d3b8b" stroke-width="1.5" marker-end="url(#wf-en-arrow-accent)" />
         <path d="M 692 112 L 716 112" fill="none" stroke="#525b6c" stroke-width="1.5" marker-end="url(#wf-en-arrow)" />
@@ -77,16 +77,17 @@
 
         <!-- Layer 3: Arrow Labels -->
         <rect x="220" y="188" width="88" height="16" rx="2" fill="#f7f6f2" />
-        <text x="264" y="200" text-anchor="middle" font-size="11" fill="#1f5b8f">cited facts</text>
+        <text x="264" y="200" text-anchor="middle" font-size="11" fill="#1f5b8f">verdicts</text>
 
         <rect x="542" y="188" width="124" height="16" rx="2" fill="#f7f6f2" />
         <text x="604" y="200" text-anchor="middle" font-size="11" fill="#525b6c">root-cause fix</text>
 
         <!-- Layer 4: Nodes -->
-        <rect x="40" y="72" width="136" height="80" rx="4" fill="#FFFFFF" stroke="#1f5b8f" stroke-width="1.2" />
-        <text x="108" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">1. Align</text>
-        <text x="108" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f5b8f">/council · /arena</text>
-        <text x="108" y="136" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">grilling · adr</text>
+        <rect x="36" y="72" width="144" height="80" rx="4" fill="#FFFFFF" stroke="#1f5b8f" stroke-width="1.2" />
+        <text x="108" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">1. Align</text>
+        <text x="108" y="110" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b">/design-principles</text>
+        <text x="108" y="126" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b">/project-goals</text>
+        <text x="108" y="142" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1f5b8f">/council · /arena</text>
 
         <rect x="204" y="72" width="128" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="268" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">2. Spec &amp; DAG</text>
@@ -94,19 +95,21 @@
         <text x="268" y="136" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/to-tickets</text>
 
         <rect x="360" y="72" width="156" height="80" rx="4" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
-        <text x="438" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1d3b8b">3. Build &amp; Verify</text>
-        <text x="438" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">/implement(-spec)</text>
-        <text x="438" y="136" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">tdd · verify</text>
+        <text x="438" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1d3b8b">3. Build &amp; Verify</text>
+        <text x="438" y="110" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1f2430">/implement</text>
+        <text x="438" y="126" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1f2430">/implement-spec</text>
+        <text x="438" y="142" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b">tdd · verify</text>
 
         <rect x="544" y="72" width="148" height="80" rx="4" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
-        <text x="618" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1d3b8b">4. Review &amp; Proof</text>
-        <text x="618" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">code-review</text>
-        <text x="618" y="136" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">interrogate · deslop</text>
+        <text x="618" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1d3b8b">4. Review &amp; Proof</text>
+        <text x="618" y="110" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1f2430">code-review</text>
+        <text x="618" y="126" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b">/interrogate</text>
+        <text x="618" y="142" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="10.5" fill="#1d3b8b">/deslop</text>
 
-        <rect x="720" y="72" width="120" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
+        <rect x="716" y="72" width="128" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="780" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">5. Ship &amp; Retro</text>
-        <text x="780" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">pr · /release</text>
-        <text x="780" y="136" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/retro loop</text>
+        <text x="780" y="118" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">pr · /retro</text>
+        <text x="780" y="136" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/smart-release</text>
 
         <!-- Bottom Left -->
         <rect x="40" y="256" width="160" height="80" rx="4" fill="#FFFFFF" stroke="#1f5b8f" stroke-width="1.2" />
@@ -115,8 +118,8 @@
         <text x="120" y="322" text-anchor="middle" font-size="11" fill="#525b6c">WeChat / Zhihu / GH / X</text>
 
         <rect x="240" y="256" width="168" height="80" rx="4" fill="#FFFFFF" stroke="#1f5b8f" stroke-width="1.2" />
-        <text x="324" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">research</text>
-        <text x="324" y="304" text-anchor="middle" font-size="11" fill="#525b6c">Docs + git/PR history</text>
+        <text x="324" y="282" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="12" font-weight="600" fill="#1f2430">empirical-research</text>
+        <text x="324" y="302" text-anchor="middle" font-size="11" fill="#525b6c">research · verdict eval</text>
         <text x="324" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">docs/research/*.md</text>
 
         <!-- Bottom Right -->

@@ -20,3 +20,8 @@
 ## 2027-01-01 — Highlight `/council` Across Hero, Architecture & Workflow Diagrams
 - Refined `hero-{zh,en}`, `architecture-{zh,en}`, and `workflow-{zh,en}` (and re-exported 2x PNG/SVG) so `/council` surfaces alongside `/arena` in Hero `01 ALIGN`, Architecture `Debate, Proof & Cleanup`, and Workflow Stage 1 (`1. Align`), while preserving `maxFocal: 2` and all `.diagsmith/contract.json` invariants.
 - Passed `checks.mjs --strict` (DG-01~DG-14), Chrome CDP `render.mjs --strict` (DV-01~DV-08), and six-dimension visual inspection on all 6 diagrams at `0 error, 0 warning`.
+
+## 2027-01-02 — 31 Skills Refresh (`/design-principles`, `/project-goals`, `empirical-research`)
+- Refined `hero-{zh,en}`, `architecture-{zh,en}`, and `workflow-{zh,en}` (and re-exported 2x PNG/SVG) for 31 Skills (`14 Model Primitives + 17 User Commands`), replacing retired `prototype` with `empirical-research` and surfacing `PRINCIPLES.md` / `GOALS.md` across Hero pills, Architecture layers, and Workflow tracks.
+- Eliminated all abbreviated or non-existent command labels (`/goals`, `/rel`, `/release`, `empirical`, `writing`, `/implement(-spec)`) across all 6 diagrams so every command shown matches its exact `skills/<name>/` identifier verbatim (while styling Hero Pill 3 as concept text `原则 · 目标 · 实证` / `Principles & Goals`).
+- Verified all 6 updated diagrams at `0 error, 0 warning` on both `checks.mjs --strict` (DG-01~DG-14) and Chrome CDP `render.mjs --strict` (DV-01~DV-08), plus six-dimension PNG visual inspection.

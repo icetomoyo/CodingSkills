@@ -111,7 +111,7 @@ Phase 1 完成当循环 **tight** 且**能 red**:你能说出**一条命令**—
 
 **给每条调试日志打唯一前缀标签**,如 `[DEBUG-a4f2]`。结尾清理变成一次 grep。无标签的日志会存活;有标签的会死。
 
-**性能分支。** 对性能回归,日志通常是错的。改用:建立基线测量(timing harness、`performance.now()`、profiler、query plan),再二分。先量后修;汇报或采信性能数字前,按需核对 [PERF-CHECKLIST.md](PERF-CHECKLIST.md)。
+**性能分支。** 对性能回归,日志通常是错的。改用:建立基线测量(timing harness、`performance.now()`、profiler、query plan;若 `docs/GOALS.md` 已登记对应子系统的 `Measure Cmd` 与基线则优先复用),再二分。先量后修;汇报或采信性能数字前,按需核对 [PERF-CHECKLIST.md](PERF-CHECKLIST.md)。
 
 ## Phase 5 — 修 + 回归测试(Fix + regression test)
 

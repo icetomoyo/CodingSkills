@@ -53,6 +53,9 @@ argument-hint: "[session-ref]"
 - `docs/features/v{VERSION}.md` 设计块:Part A / Part B 是否还描述真实接口,还是已和实现漂移。
 - `.agent/handoff/HANDOFF.md`:上次交接的"下一步 / 避坑墓碑"这次是否真被用上;完全没读到它,是**导航**候选。
 - `docs/adr/`:会话中是否因隐性防线缺失导致 AI 误改；若有，提议用 `adr` 补 1 条短 ADR（配代码行内指针）。
+- `docs/PRINCIPLES.md`（若存在）:是否存在长期未触发的僵尸原则、反复被绕过却无 `adr` 留痕的破例，或可晋升为全局原则的重复 ADR（提议用 `/design-principles` 修订或裁剪）。
+- `docs/GOALS.md`（若存在）:是否存在无可执行 `Measure Cmd`/失真的目标，或主指标绿但体验退化的刷分信号（提议用 `/project-goals` 补强 `Guardrail`、校准或退役）。
+- `docs/research/`（若存在带 `Verdict:` 的实验笔记）:关联功能已交付却仍为 `Outcome: pending` 的悬空回填项，或超时未决的搁置实验。
 - `AGENTS.md` / `CLAUDE.md`:是否在膨胀;有没有该下沉到 `CODING_STANDARDS.md`、docs 或 skill 的内容。
 
 ## 完成判据

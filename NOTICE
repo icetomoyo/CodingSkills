@@ -46,9 +46,9 @@ THIRD_PARTY_NOTICES.md for full attributions and license details:
    - Upstream: https://github.com/mattpocock/skills
    - Scope: Core engineering skill adaptations (`implement`, `implement-spec`,
      `diagnosing-bugs`, `adr`, `glossary`, `codebase-design`,
-     `improve-codebase-architecture`, `prototype`, `code-review`, `grilling`,
-     `handoff`, `tdd`, `to-spec`, `to-tickets`, `research`, `pr`, `retro`,
-     `writing-for-agents`).
+     `improve-codebase-architecture`, throwaway logic/UI recipes inside
+     `empirical-research`, `code-review`, `grilling`, `handoff`, `tdd`,
+     `to-spec`, `to-tickets`, `research`, `pr`, `retro`, `writing-for-agents`).
 
 2. cursor/plugins (`pstack` & `cursor-team-kit`, MIT License)
    - Upstream: https://github.com/cursor/plugins
@@ -63,3 +63,10 @@ THIRD_PARTY_NOTICES.md for full attributions and license details:
      public-first routing, and error-code state machine, re-architected from
      scratch around zero-dependency Python 3.10+ stdlib execution and deep
      Chinese platform support.
+
+4. frankchu91/elemental-agent-skills (MIT License)
+   - Upstream: https://github.com/frankchu91/elemental-agent-skills
+   - Scope: Conceptual inspiration (alongside `@poteto` / Lauren Tan's
+     elemental skills post) for `/design-principles`, `/project-goals`, and
+     `empirical-research`, redesigned from scratch around `Subsystem
+     (path/glob)` closed-loop hooks and zero external scripts.

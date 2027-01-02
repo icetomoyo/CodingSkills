@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 1. **只综合,不访谈。** 从已有对话与代码现状中提炼。能自查的事实(代码结构、现有接口、领域词汇)自己查掉。
 2. **关键决策才问人。** 遇到真正的决策分叉(选 A 还是 B、要不要做 X),仅就该分叉加载并执行 `grilling` skill 收口即返,不重开整树访谈。
-3. **用领域语言。** 若项目有 `GLOSSARY.md`(领域词汇表),先读它,让 spec 词汇匹配项目领域语言;尊重涉及区域的 ADR。
+3. **用领域语言并尊重契约。** 若项目存在 `GLOSSARY.md`、`docs/PRINCIPLES.md`、`docs/GOALS.md`、触碰区域的 ADR 或相关 `docs/research/` 实证裁决，先读取对齐：术语匹配领域语言，目标测量命令与护栏承接进 Testing Decisions，原则否决边界与已否决路线记入 Out of Scope。
 
 ## 测试 seam 前置确认
 
@@ -72,7 +72,7 @@ spec 综合完毕的标志(全部满足):
 
 - `grilling`:遇到局部决策分叉时加载以收口该分叉,收口后立即回到写 spec。
 - `codebase-design`:需要规划深模块接口或决定 seam 落点时,参考其深模块词汇与原则。
-- `prototype`:文字聊不清状态手感或 UI 结构时,先跑抛弃式原型再把精炼决策收进 Implementation Decisions。
+- `empirical-research`:文字聊不清状态手感、UI 结构或存在高风险未证假设时,先跑最小可证伪实验/抛弃式原型再把精炼决策收进 Implementation Decisions。
 - `tdd`:Testing Decisions 涉及的 seam 概念,以 tdd skill 的定义为准。
 - `to-tickets`:把 spec 进一步拆成可执行的追踪弹票。
 - `implement` / `implement-spec`:消费 spec + tickets 作为构建依据(单票/小功能用 `implement`,多票 DAG 用 `implement-spec`)。

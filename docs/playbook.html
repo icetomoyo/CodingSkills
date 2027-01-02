@@ -1172,7 +1172,7 @@
         <a href="#laws">四大铁律</a>
         <a href="#proof">实证解剖</a>
         <a href="#combos">实战组合拳</a>
-        <a href="#catalog">29 技能图谱</a>
+        <a href="#catalog">31 技能图谱</a>
       </nav>
     </div>
   </header>
@@ -1183,19 +1183,19 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <h1 id="hero-heading" class="hero-title">把方向还给人，把真伪交给机器。</h1>
-          <p class="hero-lead">AI 写代码翻车，大多只有两种原因：还没对齐边界就埋头狂写，或者跑了个 mock 单测就宣称修好。CodingSkills 用 29 个自包含 Markdown 技能划清分水岭——人定方向与取舍，机器在真实运行面举证，状态留在 Git 仓库跨会话续接。</p>
+          <p class="hero-lead">AI 写代码翻车，大多只有两种原因：还没对齐边界就埋头狂写，或者跑了个 mock 单测就宣称修好。CodingSkills 用 31 个自包含 Markdown 技能划清分水岭——人定原则、目标与方向，机器用最低成本实验证伪并在真实运行面举证，状态留在 Git 仓库跨会话续接。</p>
           <div class="hero-actions">
             <a class="btn-primary" href="#combos">查看高频实战组合拳</a>
             <a class="btn-secondary" href="#install">复制 3 行安装命令</a>
           </div>
           <div class="evidence-strip" aria-label="仓库实证刻度">
             <div class="metric-cell">
-              <span class="metric-val">14 + 15</span>
-              <span class="metric-label">14 个常驻原语配 15 个零负载命令，按需加载</span>
+              <span class="metric-val">14 + 17</span>
+              <span class="metric-label">14 个常驻原语配 17 个零负载命令，按需加载</span>
             </div>
             <div class="metric-cell">
               <span class="metric-val">6 / 6</span>
-              <span class="metric-label">多模型盲评中 17 行 verify 原语全胜</span>
+              <span class="metric-label">多模型盲评中 verify 与三元闭环全线正向</span>
             </div>
             <div class="metric-cell">
               <span class="metric-val">+7 字</span>
@@ -1264,30 +1264,30 @@
       <div class="laws-grid">
         <article class="law-item">
           <span class="law-kicker"><span class="dot dot-machine" aria-hidden="true"></span>上下文与认知减负</span>
-          <h3>少即强：14 个原语常驻，15 个命令零负载按需入场</h3>
-          <p>把几十条禁令塞进系统提示词，既烧 token 又压低模型推理智商。CodingSkills 把高频肌肉记忆收成 14 个极短原语，其余 15 个流程命令全部标为手动触发，平时占用零上下文，人敲 <code>/name</code> 才加载。</p>
+          <h3>少即强：14 个原语常驻，17 个命令零负载按需入场</h3>
+          <p>把几十条禁令塞进系统提示词，既烧 token 又压低模型推理智商。CodingSkills 把高频肌肉记忆收成 14 个极短原语，其余 17 个治理与流程命令全部标为手动触发，平时占用零上下文，人敲 <code>/name</code> 才加载。</p>
           <p class="law-proof"><strong>仓内实证：</strong>在 <code>benchmark/implement-spec-timeout.eval.ts</code> 七模型盲评中，仅加 7 字锚点实现 7/7 全胜，而好心写细的 55 字解释在强模型上反而回退。</p>
         </article>
 
         <article class="law-item">
           <span class="law-kicker"><span class="dot dot-human" aria-hidden="true"></span>按不确定性分轨</span>
-          <h3>先对齐再写码：小改走快车道，大改过垂直切片 DAG</h3>
-          <p>最贵的返工不是写慢了，而是写错方向。明确单点修复直走 <code>/implement</code>；易有盲区的复杂决策与排障先跑 <code>/council</code> 多视角交叉质证；高锁定成本多路线直接上 <code>/arena</code>（方案与切片直通执行，无需重复抄写 <code>/to-spec</code>）；跨多会话大工程再走 <code>/to-spec → /to-tickets → /implement-spec</code>。</p>
-          <p class="law-proof"><strong>操作铁律：</strong>平时无需背下 29 个技能名——只要记住 <code>/which-skill</code>，一句话说明处境即可拿到下一步唯一推荐命令。</p>
+          <h3>先证伪对齐再写码：小改走快车道，大改过垂直切片 DAG</h3>
+          <p>最贵的返工不是写慢了，而是写错方向。明确单点修复直走 <code>/implement</code>；新想法先用 <code>empirical-research</code> 对照原则与目标跑最低成本实验；盲区多的复杂决策先跑 <code>/council</code>；高锁定成本多路线直接上 <code>/arena</code>；跨多会话大工程走 <code>/to-spec → /to-tickets → /implement-spec</code>。</p>
+          <p class="law-proof"><strong>操作铁律：</strong>平时无需背下 31 个技能名——只要记住 <code>/which-skill</code>，一句话说明处境即可拿到下一步唯一推荐命令。</p>
         </article>
 
         <article class="law-item">
           <span class="law-kicker"><span class="dot dot-gate" aria-hidden="true"></span>实证与审写分离</span>
           <h3>拒绝代理绿灯：先真实面举证，再先拷问后削脂</h3>
-          <p>编译通过和只测 mock 的浅单测都不是完工证据。每次实现必须经 <code>verify</code> 原语在真实运行面采集输出；高风险交付前换独立视角执行黄金顺序——先 <code>/interrogate</code> 只读实跑抓真 Bug 与外溢影响，修完后再跑 <code>/deslop</code> 行为等价削掉过度封装与废话注释。</p>
-          <p class="law-proof"><strong>分工边界：</strong><code>code-review</code> 查静态规范与 Spec 忠实度（汇总前复核高危 <code>file:line</code>），<code>/interrogate</code> 查实跑真病，<code>/deslop</code> 专治 AI 过度工程化。</p>
+          <p>编译通过和只测 mock 的浅单测都不是完工证据。每次实现必须经 <code>verify</code> 原语在真实运行面采集输出并联动命中子系统的 <code>GOALS.md</code> 护栏；高风险交付前换独立视角执行黄金顺序——先 <code>/interrogate</code> 只读实跑抓真 Bug 与刷分外溢，修完后再跑 <code>/deslop</code> 行为等价削脂。</p>
+          <p class="law-proof"><strong>分工边界：</strong><code>code-review</code> 查静态规范（含 <code>PRINCIPLES.md</code> Veto 硬检）与 Spec 忠实度，<code>/interrogate</code> 查实跑真病，<code>/deslop</code> 专治 AI 过度工程化。</p>
         </article>
 
         <article class="law-item">
           <span class="law-kicker"><span class="dot dot-machine" aria-hidden="true"></span>仓库级持久记忆</span>
           <h3>对话会压缩，Git 不会忘：把反复踩的坑沉淀为确定性检查</h3>
-          <p>所有设计块、缺陷、防误改短 ADR 与交接全部落盘仓库 Markdown，换窗口或新开子代理零失真续接；大项目遇术语冲突再按需敲 <code>/glossary</code>。大迭代结束跑 <code>/retro</code>，把反复踩坑直接升级成确定性检查或代码行内 ADR 指针。</p>
-          <p class="law-proof"><strong>单一事实源：</strong><code>FEATURE_LIST.md</code> · <code>KNOWN_ISSUES.md</code> · <code>docs/adr/</code> · <code>HANDOFF.md</code>（按需 <code>GLOSSARY.md</code>）。</p>
+          <p>可否决设计原则、两层可机测目标、设计块、缺陷、防误改短 ADR 与交接全部落盘仓库 Markdown，换窗口或新开子代理零失真续接；大项目遇术语冲突再按需敲 <code>/glossary</code>。大迭代结束跑 <code>/retro</code>，把反复踩坑升级成确定性检查并审计治理漂移。</p>
+          <p class="law-proof"><strong>单一事实源：</strong><code>PRINCIPLES.md</code> · <code>GOALS.md</code> · <code>FEATURE_LIST.md</code> · <code>KNOWN_ISSUES.md</code> · <code>docs/adr/</code> · <code>HANDOFF.md</code>。</p>
         </article>
       </div>
     </section>
@@ -1373,16 +1373,16 @@
             </li>
             <li class="bench-row">
               <div class="bench-head">
-                <span class="bench-name">verify 17 行原语真实运行面取证</span>
-                <span class="bench-stat">6 / 6 盲评胜出</span>
+                <span class="bench-name">verify 原语与三元闭环（elemental-loop v2）</span>
+                <span class="bench-stat">6 / 6 模型全胜</span>
               </div>
               <div class="bench-bar-track"><div class="bench-bar-fill" style="width: 100%"></div></div>
-              <p class="bench-caption">真实面实跑 12/12 通过，且日常对话误触发率 0/24（零劫持）。</p>
+              <p class="bench-caption">盲评独胜 30 vs 3；新想法触发 12/12、Veto 界定 12/12、<code>research</code> 劫持 0/12。</p>
             </li>
             <li class="bench-row">
               <div class="bench-head">
                 <span class="bench-name">静态卫生门禁（自包含 / 链接 / 索引同步）</span>
-                <span class="bench-stat">29 技能零断链</span>
+                <span class="bench-stat">31 技能零断链</span>
               </div>
               <div class="bench-bar-track"><div class="bench-bar-fill" style="width: 100%"></div></div>
               <p class="bench-caption">复制 <code>skills/*</code> 到任意项目或全局目录即刻生效，零外部依赖。</p>
@@ -1390,10 +1390,10 @@
             <li class="bench-row">
               <div class="bench-head">
                 <span class="bench-name">常驻上下文开销控制</span>
-                <span class="bench-stat">15 命令 0 占用</span>
+                <span class="bench-stat">17 命令 0 占用</span>
               </div>
-              <div class="bench-bar-track"><div class="bench-bar-fill bench-bar-warn" style="width: 52%"></div></div>
-              <p class="bench-caption">超过一半技能平时完全隐身，仅保留 14 个核心原语自动响应自然语言。</p>
+              <div class="bench-bar-track"><div class="bench-bar-fill bench-bar-warn" style="width: 55%"></div></div>
+              <p class="bench-caption">超过一半技能平时完全隐身，常驻原语维持 14 个零增员。</p>
             </li>
           </ul>
         </div>
@@ -1429,17 +1429,17 @@
 
         <div class="combo-row">
           <div>
-            <p class="combo-symptom">方案未成型，有两三种靠谱路线拿不准</p>
-            <p class="combo-sub">怕一上来选错架构，写到一半推倒重来</p>
+            <p class="combo-symptom">新想法不确定值不值得做，或有两三条靠谱路线拿不准</p>
+            <p class="combo-sub">怕一上来写错方向，或没验证假设就大改架构</p>
           </div>
           <div class="combo-seq">
-            <span class="skill-chip">prototype</span>
-            <span class="arrow-sep">或</span>
+            <span class="skill-chip">empirical-research</span>
+            <span class="arrow-sep">→</span>
             <span class="skill-chip skill-chip-accent">/arena</span>
             <span class="arrow-sep">→</span>
             <span class="skill-chip">/implement</span>
           </div>
-          <p class="combo-why">只验交互手感用 <code>prototype</code>；高锁定成本或核心模块多路线博弈直接上 <code>/arena</code>——方案与切片完成后直通 <code>/implement</code> 或 <code>/implement-spec</code>，无需回头抄写 <code>/to-spec</code>。</p>
+          <p class="combo-why">先用 <code>empirical-research</code> 对照原则/目标跑最小可证伪实验或抛弃式原型定 <code>GO/NO-GO</code>；确定要做且锁定成本高再上 <code>/arena</code> 盲评挑底座直通执行。</p>
         </div>
 
         <div class="combo-row">
@@ -1502,30 +1502,30 @@
       </div>
     </section>
 
-    <!-- 30 技能交互式图谱 -->
+    <!-- 31 技能交互式图谱 -->
     <section id="catalog" class="section" aria-labelledby="catalog-title">
       <div class="section-head">
-        <h2 id="catalog-title" class="section-title">29 个自包含技能全景图谱</h2>
+        <h2 id="catalog-title" class="section-title">31 个自包含技能全景图谱</h2>
         <p class="section-desc">每个技能独立封装在 <code>skills/&lt;name&gt;/</code> 内。按调用层级筛选或直接搜索你关心的问题关键词。</p>
       </div>
 
       <div class="catalog-controls">
         <div class="filter-pills" role="group" aria-label="按类别筛选技能">
-          <button type="button" class="filter-btn" aria-pressed="true" data-filter="all">全部（29）</button>
+          <button type="button" class="filter-btn" aria-pressed="true" data-filter="all">全部（31）</button>
           <button type="button" class="filter-btn" aria-pressed="false" data-filter="model">Model 原语（14）</button>
-          <button type="button" class="filter-btn" aria-pressed="false" data-filter="user">User 命令（15）</button>
-          <button type="button" class="filter-btn" aria-pressed="false" data-filter="quality">实证与防敷衍（5）</button>
-          <button type="button" class="filter-btn" aria-pressed="false" data-filter="research">调研与持久化（7）</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="user">User 命令（17）</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="quality">实证与防敷衍（6）</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="research">调研、治理与记忆（10）</button>
         </div>
         <div class="search-wrap">
           <label class="sr-only" for="skill-search">搜索技能名称或场景</label>
-          <input id="skill-search" class="search-input" type="search" placeholder="搜索技能名或场景，如 council、arena、adr…">
+          <input id="skill-search" class="search-input" type="search" placeholder="搜索技能名，如 goals、arena、adr…">
         </div>
       </div>
 
       <div class="catalog-sheet">
         <div class="catalog-meta">
-          <span id="catalog-count">显示 29 / 29 个技能</span>
+          <span id="catalog-count">显示 31 / 31 个技能</span>
           <span>Model 原语自然语言触发 · User 命令敲斜杠触发</span>
         </div>
         <div class="skill-grid" id="skill-grid"></div>
@@ -1571,71 +1571,73 @@ cp -r CodingSkills/skills/* ~/.agents/skills/
           when: "需求基本明确但需要补齐边界的常规功能，或难复现的硬 Bug。",
           cost: "单会话直做 · 跨会话才落 Spec",
           cmd: "先用 grilling 对齐边界，单会话直接 /implement；需留档再走 /to-spec",
-          guard: "<strong>防翻车提醒：</strong>聊不清交互先用 <code>prototype</code> 搭抛弃式 demo；核心模块即使代码量不大，只要选错代价高也可直接跑 <code>/arena</code>。",
+          guard: "<strong>防翻车提醒：</strong>高风险假设或交互手感聊不清时先用 <code>empirical-research</code> 跑最小实验/抛弃式原型；核心模块选错代价高可直接跑 <code>/arena</code>。",
           steps: [
-            { owner: "human", ownerText: "人拍板", skill: "grilling · prototype", note: "前沿轮次对齐边界，聊不清交互先做抛弃式原型" },
+            { owner: "human", ownerText: "人拍板", skill: "grilling · empirical-research", note: "前沿轮次对齐边界，未知假设或交互手感先低成本证伪" },
             { owner: "human", ownerText: "按需留档", skill: "feature-manager · /to-spec", note: "需跨会话追踪时落盘设计块 Part B，单会话跳过" },
-            { owner: "machine", ownerText: "机实证", skill: "/implement", note: "tdd 红绿循环 + verify 真实运行面举证" },
+            { owner: "machine", ownerText: "机实证", skill: "/implement", note: "tdd 红绿循环 + verify 真实面与子系统护栏举证" },
             { owner: "gate", ownerText: "审写分离", skill: "pr", note: "输出含视觉摘要、实跑证据与合并风险的 PR 正文" }
           ]
         },
         l2: {
           when: "核心模块改动、跨模块大功能，或高锁定成本/多点外溢的多路线重构。",
-          cost: "arena 直通执行 · 零盲区交付",
-          cmd: "/council 消盲区（按需）→ /arena 定底座与切片 → 直接 /implement（或 /implement-spec）",
-          guard: "<strong>防翻车提醒：</strong><code>/arena</code> 已出方案与切片时直接进执行，不重复抄写 <code>/to-spec</code>；交付前严守 <strong>先 <code>/interrogate</code> 后 <code>/deslop</code></strong>，关键弃用理由用 <code>adr</code> 落盘。",
+          cost: "先证伪再打擂 · 零盲区交付",
+          cmd: "empirical-research 证伪（按需 /council）→ /arena 定底座 → /implement 或 /implement-spec",
+          guard: "<strong>防翻车提醒：</strong>新想法先过 <code>PRINCIPLES.md</code> / <code>GOALS.md</code> 门禁再开工；<code>/arena</code> 已有切片直进执行；交付前严守 <strong>先 <code>/interrogate</code>（专打护栏）后 <code>/deslop</code></strong>。",
           steps: [
-            { owner: "human", ownerText: "人拍板", skill: "/council · /arena · adr", note: "盲区多先多视角交叉质证，多路线盲评挑底座并记短 ADR" },
+            { owner: "human", ownerText: "人拍板", skill: "empirical-research · /council · /arena", note: "低成本证伪新提案，盲区多跑交叉质证，多路线盲评挑底座并记短 ADR" },
             { owner: "human", ownerText: "跨会话才用", skill: "/to-spec → /to-tickets", note: "4+ 票复杂工程落盘 DAG；arena 已有切片直接跳过" },
-            { owner: "machine", ownerText: "机实证", skill: "/implement(-spec)", note: "单会话亲手做或每片派全新上下文子代理 + verify" },
-            { owner: "gate", ownerText: "审写分离", skill: "/interrogate → /deslop", note: "先只读抓真病与外溢，再行为等价削脂清理" },
-            { owner: "human", ownerText: "人拍板", skill: "pr · /smart-release · /retro", note: "发布版本并把反复踩坑沉淀为确定性检查与 ADR" }
+            { owner: "machine", ownerText: "机实证", skill: "/implement · /implement-spec", note: "单会话亲手做或每片派全新上下文子代理 + verify 核子系统目标" },
+            { owner: "gate", ownerText: "审写分离", skill: "/interrogate → /deslop", note: "先只读抓真病与护栏刷分，再行为等价削脂清理" },
+            { owner: "human", ownerText: "人拍板", skill: "pr · /smart-release · /retro", note: "发布版本、回填实验 Outcome 并审计原则与目标漂移" }
           ]
         },
         l3: {
-          when: "从零启动的新项目，首要目标是锁住核心架构决策并打通最窄端到端垂直骨架。",
-          cost: "先跑通端到端 · 术语冲突再开 glossary",
-          cmd: "用 grilling 对齐边界并用 adr 锁首批硬约束，先切第一条端到端垂直切片",
-          guard: "<strong>防翻车提醒：</strong>禁止第一天搭满厚重抽象层或空建术语表；先跑通最窄垂直路径，项目长大出现命名打架时再敲 <code>/glossary</code>。",
+          when: "从零启动的新项目，首要目标是钉牢核心原则与可机测北极星，并打通最窄端到端垂直骨架。",
+          cost: "立宪定锚 · 先跑通端到端骨架",
+          cmd: "grilling 对齐边界 → /design-principles + /project-goals → 跑通第一条垂直切片",
+          guard: "<strong>防翻车提醒：</strong>原则严控 ≤9 条且必须可否决具体方案，目标必须指向可执行命令与防刷分护栏；术语冲突出现时再按需敲 <code>/glossary</code>。",
           steps: [
-            { owner: "human", ownerText: "人拍板", skill: "grilling · adr", note: "对齐核心边界，把首批难逆转架构权衡记成短 ADR" },
-            { owner: "human", ownerText: "人拍板", skill: "/arena（可选）", note: "核心技术路线或关键模块形态多候选盲评" },
-            { owner: "machine", ownerText: "机实证", skill: "/to-tickets → /implement", note: "先做最窄端到端垂直切片并在真实面跑通" },
-            { owner: "gate", ownerText: "闭环固化", skill: "/glossary · /retro", note: "术语打架时按需建词汇表，复盘沉淀硬护栏" }
+            { owner: "human", ownerText: "人拍板", skill: "grilling · /design-principles · adr", note: "对齐核心边界，定首批可否决权衡原则并锁局部防误改 ADR" },
+            { owner: "human", ownerText: "人拍板", skill: "/project-goals · /arena（可选）", note: "建项目与子系统两层可机测指标与护栏，重路线按需盲评" },
+            { owner: "machine", ownerText: "机实证", skill: "/to-tickets → /implement", note: "先做最窄端到端垂直切片并测出首批真实基线" },
+            { owner: "gate", ownerText: "闭环固化", skill: "/glossary · /retro", note: "术语打架时按需建词汇表，复盘沉淀确定性检查并防治理腐化" }
           ]
         }
       };
 
       const SKILLS = [
-        { name: "grilling", mode: "model", tags: ["all", "model"], stage: "对齐阶段", desc: "零跳唯一质询原语：轮次前沿提问附推荐，默认纯对话，收敛硬决策时提议 adr。" },
-        { name: "adr", mode: "model", tags: ["all", "model", "research"], stage: "架构决策", desc: "防误改短 ADR 原语：1–3 句记录代码看不出的理由，支持代码行内 1 行指针。" },
+        { name: "grilling", mode: "model", tags: ["all", "model"], stage: "对齐阶段", desc: "零跳唯一质询原语：轮次前沿提问附推荐，顺带核对原则/目标，默认纯对话不写盘。" },
+        { name: "adr", mode: "model", tags: ["all", "model", "research"], stage: "架构决策", desc: "防误改短 ADR 原语：1–3 句记录局部理由与原则合法 Override 破例，支持代码行内指针。" },
         { name: "tdd", mode: "model", tags: ["all", "model", "quality"], stage: "构建阶段", desc: "测试先行垂直切片红绿循环，拒绝只测 mock 的浅单测。" },
-        { name: "verify", mode: "model", tags: ["all", "model", "quality"], stage: "构建与核验", desc: "17 行实证原语，在最贴近用户的真实运行面执行并保留原始证据。" },
-        { name: "code-review", mode: "model", tags: ["all", "model", "quality"], stage: "评审阶段", desc: "双轴并行评审（规范 + Spec，认 /arena 方案），汇总前对照 file:line 复核高危项。" },
-        { name: "diagnosing-bugs", mode: "model", tags: ["all", "model"], stage: "故障诊断", desc: "硬故障闭环定位，含连续假设落空前提反思与性能测量清单。" },
+        { name: "verify", mode: "model", tags: ["all", "model", "quality"], stage: "构建与核验", desc: "19 行实证原语，在真实运行面取证并自动联动命中子系统的 GOALS.md 指标与护栏。" },
+        { name: "code-review", mode: "model", tags: ["all", "model", "quality"], stage: "评审阶段", desc: "双轴并行评审（Standards 含 PRINCIPLES.md Veto 硬检 + Spec），汇总前复核高危项。" },
+        { name: "diagnosing-bugs", mode: "model", tags: ["all", "model"], stage: "故障诊断", desc: "硬故障闭环定位，含连续假设落空前提反思与复用 GOALS.md 的性能测量清单。" },
         { name: "codebase-design", mode: "model", tags: ["all", "model"], stage: "架构设计", desc: "深模块共享词汇表（Depth / Seam / Deletion Test）与依赖加深分类。" },
-        { name: "prototype", mode: "model", tags: ["all", "model"], stage: "方案验证", desc: "抛弃式原型验题：单 HTML 逻辑 demo 或现有页 ?variant= 结构对比。" },
-        { name: "feature-manager", mode: "model", tags: ["all", "model", "research"], stage: "追踪记忆", desc: "管理 FEATURE_LIST.md 与 docs/features/ 双层设计块生命周期。" },
+        { name: "empirical-research", mode: "model", tags: ["all", "model", "quality", "research"], stage: "实证与原型", desc: "对照原则/目标跑最低成本可证伪实验与抛弃式逻辑/?variant= UI 原型，出裁决并回填 Outcome。" },
+        { name: "feature-manager", mode: "model", tags: ["all", "model", "research"], stage: "追踪记忆", desc: "管理 FEATURE_LIST.md 与 docs/features/ 双层设计块生命周期（可选绑定 Goal ID）。" },
         { name: "issue-manager", mode: "model", tags: ["all", "model", "research"], stage: "追踪记忆", desc: "管理 KNOWN_ISSUES.md 与缺陷修复归档流程。" },
-        { name: "research", mode: "model", tags: ["all", "model", "research"], stage: "一手调研", desc: "派全新上下文后台子代理读官方文档或本仓 git/PR 历史并落盘带引用笔记。" },
+        { name: "research", mode: "model", tags: ["all", "model", "research"], stage: "一手调研", desc: "派全新上下文后台子代理读官方文档或本仓 git/PR 历史并落盘纯客观带引用笔记。" },
         { name: "agent-fetch", mode: "model", tags: ["all", "model", "research"], stage: "一手调研", desc: "24 渠道零安装纯 Python 抓取引擎，深度覆盖微信、知乎、掘金、B 站与海外站点。" },
-        { name: "pr", mode: "model", tags: ["all", "model"], stage: "交付阶段", desc: "输出三段式 PR 正文：视觉摘要、前后实证证据与合并风险清单。" },
+        { name: "pr", mode: "model", tags: ["all", "model"], stage: "交付阶段", desc: "输出三段式 PR 正文：视觉摘要、前后实证证据（复用 verify 指标）与合并风险清单。" },
         { name: "writing-for-agents", mode: "model", tags: ["all", "model"], stage: "元方法论", desc: "撰写与审计 agent 消费的文档与技能，严控上下文与认知负载。" },
 
+        { name: "/design-principles", mode: "user", tags: ["all", "user", "research"], stage: "治理宪法", desc: "建立、修订与裁剪项目级可否决设计原则（docs/PRINCIPLES.md，≤9 条，破例须落 ADR）。" },
+        { name: "/project-goals", mode: "user", tags: ["all", "user", "research"], stage: "目标契约", desc: "建立、校准与 check 巡检两层可机测成功指标（docs/GOALS.md，含 path/glob 与防刷分护栏）。" },
         { name: "/council", mode: "user", tags: ["all", "user"], stage: "并行对抗会审", desc: "多视角并行深挖与交叉对抗讨论：分角取证、互相质证纠偏，收敛共识、证伪假设与残余分歧。" },
-        { name: "/arena", mode: "user", tags: ["all", "user"], stage: "方案与实现打擂", desc: "高锁定成本多候选打擂（纸面接口或 worktree 真代码）：盲评挑底座、嫁接亮点并直通执行/交付。" },
-        { name: "/to-spec", mode: "user", tags: ["all", "user"], stage: "规格阶段", desc: "跨会话需留档时综合质询与代码理解，写入设计块 Part B。" },
+        { name: "/arena", mode: "user", tags: ["all", "user"], stage: "方案与实现打擂", desc: "高锁定成本多候选打擂（Rubric 优先继承原则与目标）：盲评挑底座、嫁接亮点并直通执行。" },
+        { name: "/to-spec", mode: "user", tags: ["all", "user"], stage: "规格阶段", desc: "跨会话需留档时综合质询、原则/目标与实证裁决，写入设计块 Part B。" },
         { name: "/to-tickets", mode: "user", tags: ["all", "user"], stage: "拆票阶段", desc: "将规格切分为可独立交付的垂直切片票与依赖 DAG。" },
         { name: "/implement", mode: "user", tags: ["all", "user"], stage: "单票构建", desc: "单票或小中型切片闭环：直接消费对话、/arena 方案、spec 或 issue。" },
         { name: "/implement-spec", mode: "user", tags: ["all", "user"], stage: "多片编排", desc: "按多切片方案或票图 DAG 调度，每片派全新上下文子代理串行构建。" },
-        { name: "/interrogate", mode: "user", tags: ["all", "user", "quality"], stage: "交付把关", desc: "只读实证拷问：独立对抗子代理实跑破拆抓真 Bug 并验证调用方外溢。" },
+        { name: "/interrogate", mode: "user", tags: ["all", "user", "quality"], stage: "交付把关", desc: "只读实证拷问：独立对抗子代理实跑破拆抓真 Bug、查外溢并专打防刷分 Guardrail。" },
         { name: "/deslop", mode: "user", tags: ["all", "user", "quality"], stage: "交付把关", desc: "审写分离削脂：清理废话注释、多余防御、单调用方薄包装与 --prose 文档套话。" },
-        { name: "/improve-codebase-architecture", mode: "user", tags: ["all", "user"], stage: "架构治理", desc: "扫描存量浅模块热点，生成自包含 HTML 报告并引导质询重构。" },
+        { name: "/improve-codebase-architecture", mode: "user", tags: ["all", "user"], stage: "架构治理", desc: "扫描存量浅模块热点（优先盯未达标子系统），生成 HTML 报告并引导质询重构。" },
         { name: "/glossary", mode: "user", tags: ["all", "user", "research"], stage: "按需词汇表", desc: "大项目出现真实术语冲突时手动激活维护 GLOSSARY.md（平时零负载）。" },
         { name: "/smart-release", mode: "user", tags: ["all", "user"], stage: "发布阶段", desc: "同步 CHANGELOG.md、版本文件与版本发布（细则按需读 REFERENCE.md）。" },
-        { name: "/human-test-guide", mode: "user", tags: ["all", "user"], stage: "人工验收", desc: "面向人类测试与评审者生成可执行的手工验收路径清单。" },
-        { name: "/handoff", mode: "user", tags: ["all", "user", "research"], stage: "跨会话交接", desc: "生成带时间戳与过期状态核对警示的轻量交接文档。" },
-        { name: "/retro", mode: "user", tags: ["all", "user"], stage: "复盘护栏", desc: "会话复盘产出 7 类改进候选，确认后可直接落地确定性检查与短 ADR。" },
+        { name: "/human-test-guide", mode: "user", tags: ["all", "user"], stage: "人工验收", desc: "面向人类测试与评审者生成可执行的手工验收路径清单（与机测 GOALS.md 互补）。" },
+        { name: "/handoff", mode: "user", tags: ["all", "user", "research"], stage: "跨会话交接", desc: "生成带时间戳与过期状态核对警示的轻量交接文档（附原则/目标/实验指针）。" },
+        { name: "/retro", mode: "user", tags: ["all", "user"], stage: "复盘护栏", desc: "会话复盘产出 7 类改进候选并审计僵尸原则、无 ADR 破例、护栏刷分与悬空实验回填。" },
         { name: "/which-skill", mode: "user", tags: ["all", "user"], stage: "导航入口", desc: "唯一需要记住的命令：一句话描述处境，直接给出下一步最合适技能。" }
       ];
 
@@ -1708,7 +1710,7 @@ cp -r CodingSkills/skills/* ~/.agents/skills/
         }
       });
 
-      // 渲染 30 技能图谱
+      // 渲染 31 技能图谱
       const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
       const searchInput = document.getElementById("skill-search");
       const skillGrid = document.getElementById("skill-grid");

@@ -42,7 +42,7 @@ Planned ──────► InProgress ──────► Completed
 **流程**:
 1. 检测版本填入 feature
 2. 生成下一个顺序 ID(001, 002, …)
-3. 生成 feature 元数据(Title, Description, Category, Priority)
+3. 生成 feature 元数据(Title, Description, Category, Priority；若存在 `docs/GOALS.md`，可选记录关联 Goal ID 与 `docs/research/` 裁决路径)
 4. 更新 FEATURE_LIST.md(Index + Details 段)
 5. 创建/更新设计文档 `docs/features/v{VERSION}.md`:
    - 文件不存在: 按标准模板创建

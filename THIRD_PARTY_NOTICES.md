@@ -24,9 +24,10 @@ attributions and license notices are preserved below.
 - Upstream: https://github.com/mattpocock/skills
 - Scope of adaptation: Core engineering skills (`implement`, `implement-spec`,
   `diagnosing-bugs` including `hitl-loop.template.sh`, `adr`, `glossary`,
-  `codebase-design`, `improve-codebase-architecture`, `prototype`,
-  `code-review`, `grilling`, `handoff`, `tdd`, `to-spec`, `to-tickets`,
-  `research`, `pr`, `retro`, `writing-for-agents`).
+  `codebase-design`, `improve-codebase-architecture`, throwaway logic/UI
+  experiment recipes in `empirical-research`, `code-review`, `grilling`,
+  `handoff`, `tdd`, `to-spec`, `to-tickets`, `research`, `pr`, `retro`,
+  `writing-for-agents`).
 
 ```text
 MIT License
@@ -66,6 +67,16 @@ SOFTWARE.
   error-code state machine concepts behind `agent-fetch`, re-architected from
   scratch around zero-dependency Python 3.10+ standard library execution and
   deep Chinese platform support.
+
+### 1.4 frankchu91/elemental-agent-skills (MIT)
+
+- Upstream: https://github.com/frankchu91/elemental-agent-skills
+- Scope of inspiration: Conceptual inspiration (alongside `@poteto` / Lauren
+  Tan's 3 elemental skills post) for vetoable project principles
+  (`/design-principles`), two-tier machine-checkable goals with guardrails
+  (`/project-goals`), and falsifiable low-cost proposal verdicts
+  (`empirical-research`), redesigned from scratch with `Subsystem (path/glob)`
+  closed-loop hooks and zero external scripts.
 
 ---
 

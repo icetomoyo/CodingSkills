@@ -11,7 +11,7 @@ argument-hint: "[module-or-area]"
 
 本 skill 建立在统一架构语言与项目领域模型之上:
 - 先调用 `codebase-design` skill,取得架构词汇(**module**、**interface**、**depth**、**seam**、**adapter**、**leverage**、**locality**)与原则(Deletion Test、"接口即测试面"、"单 adapter 假想 / 双 adapter 为真")。全程严格使用这些词。
-- 若项目存在 `GLOSSARY.md` 和 `docs/adr/`,先读取:词汇表提供好 seam 的命名,ADR 记录已拍板的约束。
+- 若项目存在 `GLOSSARY.md`、`docs/adr/`、`docs/PRINCIPLES.md` 或 `docs/GOALS.md`，先读取：词汇表提供好 seam 命名，ADR 与原则框定已拍板约束，未达标的子系统目标优先作为热点线索。
 
 ## 流程
 

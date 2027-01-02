@@ -4,7 +4,7 @@
        role="img"
        aria-labelledby="hero-zh-title hero-zh-desc">
     <title id="hero-zh-title">CodingSkills — 面向 AI 编程代理的工程纪律与实证交付体系</title>
-    <desc id="hero-zh-desc">CodingSkills 横幅：29 个自包含双层调用技能、多视角对抗会审、多候选打擂台、真实运行面核验、只读实证拷问、代码脱脂、防误改 ADR 与 24 渠道零安装抓取引擎。</desc>
+    <desc id="hero-zh-desc">CodingSkills 横幅：31 个自包含双层调用技能（14 原语 + 17 命令）、可否决设计原则、两层可机测目标、低成本实证评估、多视角对抗会审、多候选打擂台、真实运行面核验、只读实证拷问、代码脱脂、防误改 ADR 与 24 渠道零安装抓取引擎。</desc>
 
     <!-- Archival paper base -->
     <rect x="0" y="0" width="960" height="240" rx="8" fill="#f7f6f2" stroke="rgba(24,24,27,0.14)" stroke-width="1.2" />
@@ -20,13 +20,13 @@
 
     <!-- Crisp spec pills -->
     <rect x="48" y="164" width="108" height="32" rx="4" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.2" />
-    <text x="102" y="184" text-anchor="middle" font-family="Cascadia Mono, PingFang SC, Microsoft YaHei, monospace" font-size="12" fill="#1d3b8b" font-weight="600">29 Skills</text>
+    <text x="102" y="184" text-anchor="middle" font-family="Cascadia Mono, PingFang SC, Microsoft YaHei, monospace" font-size="12" fill="#1d3b8b" font-weight="600">31 Skills</text>
 
     <rect x="168" y="164" width="144" height="32" rx="4" fill="#FDFDFC" stroke="rgba(24,24,27,0.16)" stroke-width="1" />
-    <text x="240" y="184" text-anchor="middle" font-family="Cascadia Mono, PingFang SC, Microsoft YaHei, monospace" font-size="12" fill="#1f2430">14 原语 + 15 命令</text>
+    <text x="240" y="184" text-anchor="middle" font-family="Cascadia Mono, PingFang SC, Microsoft YaHei, monospace" font-size="12" fill="#1f2430">14 原语 + 17 命令</text>
 
     <rect x="324" y="164" width="160" height="32" rx="4" fill="#FDFDFC" stroke="#1f5b8f" stroke-width="1" />
-    <text x="404" y="184" text-anchor="middle" font-family="Cascadia Mono, PingFang SC, Microsoft YaHei, monospace" font-size="12" fill="#1f5b8f">verify · interrogate</text>
+    <text x="404" y="184" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12" fill="#1f5b8f" font-weight="600">原则 · 目标 · 实证</text>
 
     <rect x="496" y="164" width="132" height="32" rx="4" fill="#FDFDFC" stroke="rgba(24,24,27,0.16)" stroke-width="1" />
     <text x="562" y="184" text-anchor="middle" font-family="Cascadia Mono, PingFang SC, Microsoft YaHei, monospace" font-size="12" fill="#525b6c">24 渠道零安装</text>
@@ -38,10 +38,10 @@
     <line x1="668" y1="166" x2="932" y2="166" stroke="rgba(24,24,27,0.08)" stroke-width="1" />
 
     <text x="684" y="55" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1d3b8b" font-weight="600">01 ALIGN</text>
-    <text x="760" y="55" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1f2430">/council · /arena · spec</text>
+    <text x="760" y="55" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1f2430">/council · /arena</text>
 
     <text x="684" y="101" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1f2430" font-weight="600">02 BUILD</text>
-    <text x="760" y="101" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#525b6c">/implement(-spec) · tdd</text>
+    <text x="760" y="101" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#525b6c">/implement · tdd</text>
 
     <text x="684" y="147" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1f5b8f" font-weight="600">03 PROVE</text>
     <text x="760" y="147" font-family="Cascadia Mono, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1f2430">verify · /interrogate</text>

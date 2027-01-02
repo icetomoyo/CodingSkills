@@ -11,7 +11,7 @@ argument-hint: "[下一会话的聚焦方向]"
 
 只保留续接真正需要的信息（原始意图、当前进度与下一步、已踩坑或关键取舍），并附一节 **建议 skills**，点名下个 agent 该调用哪些 skill。
 
-已有产物（spec、设计块、`FEATURE_LIST.md`、`KNOWN_ISSUES.md`、ADR、commit、diff）**只引路径或链接，不复制正文**。移除一切密钥、令牌或个人隐私。
+已有产物（spec、设计块、`FEATURE_LIST.md`、`KNOWN_ISSUES.md`、`docs/PRINCIPLES.md`、`docs/GOALS.md`、未闭环 `docs/research/`、ADR、commit、diff）**只引路径或链接，不复制正文**。移除一切密钥、令牌或个人隐私。
 
 若用户传入参数，将其视为下一会话的聚焦方向并据此裁剪交接重点。
 

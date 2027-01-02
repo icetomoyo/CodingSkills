@@ -29,7 +29,7 @@
 </head>
 <body>
   <main class="diagram-shell">
-    <p class="eyebrow">ARCHITECTURE · TWO-LAYER INVOCATION (29 SKILLS)</p>
+    <p class="eyebrow">ARCHITECTURE · TWO-LAYER INVOCATION (31 SKILLS)</p>
     <h1>CodingSkills Two-Layer Invocation &amp; Persistent State</h1>
     <div class="svg-frame">
       <svg xmlns="http://www.w3.org/2000/svg"
@@ -37,7 +37,7 @@
            role="img"
            aria-labelledby="arch-en-title arch-en-desc">
         <title id="arch-en-title">CodingSkills Two-Layer Invocation Architecture</title>
-        <desc id="arch-en-desc">Shows 15 zero-standing-cost user-invoked commands (including /council adversarial debate, /arena bakeoff, /interrogate, and /deslop) orchestrating 14 model-invoked primitives that persist state to Markdown trackers in Git.</desc>
+        <desc id="arch-en-desc">Shows 17 zero-standing-cost user-invoked commands (including /design-principles, /project-goals, /council, /arena, /interrogate, and /deslop) orchestrating 14 model-invoked primitives (including empirical-research and verify) that persist state to Markdown trackers including PRINCIPLES.md and GOALS.md in Git.</desc>
         <defs>
           <marker id="arch-en-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#525b6c" />
@@ -55,7 +55,7 @@
 
         <!-- Layer 1: Zones -->
         <rect x="24" y="24" width="232" height="336" rx="4" fill="#FDFDFC" stroke="rgba(24,24,27,0.16)" stroke-width="1" stroke-dasharray="4,3" />
-        <text x="36" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">01 · USER-INVOKED (15)</text>
+        <text x="36" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c" letter-spacing="0.06em">01 · USER-INVOKED (17)</text>
 
         <rect x="312" y="24" width="256" height="336" rx="4" fill="#FDFDFC" stroke="rgba(29,59,139,0.34)" stroke-width="1" stroke-dasharray="4,3" />
         <text x="324" y="44" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b" letter-spacing="0.06em">02 · MODEL PRIMITIVES (14)</text>
@@ -99,9 +99,9 @@
         <text x="140" y="226" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">/interrogate · /deslop</text>
 
         <rect x="40" y="256" width="200" height="76" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
-        <text x="140" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Routing &amp; Retro</text>
-        <text x="140" y="304" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/which-skill · /glossary</text>
-        <text x="140" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">/handoff · /retro · /release</text>
+        <text x="140" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Principles, Goals &amp; Retro</text>
+        <text x="140" y="304" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">/design-principles · /retro</text>
+        <text x="140" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">/project-goals · /glossary</text>
 
         <!-- Col 2: Model Primitives -->
         <rect x="328" y="64" width="224" height="80" rx="4" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
@@ -110,14 +110,14 @@
         <text x="440" y="128" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">grilling · diagnosing-bugs</text>
 
         <rect x="328" y="160" width="224" height="80" rx="4" fill="#e7eaf1" stroke="#1d3b8b" stroke-width="1.5" />
-        <text x="440" y="186" text-anchor="middle" font-size="13" font-weight="600" fill="#1d3b8b">Fetch, Research &amp; Design</text>
-        <text x="440" y="206" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">agent-fetch (24 Channels)</text>
-        <text x="440" y="224" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">research · design · adr</text>
+        <text x="440" y="186" text-anchor="middle" font-size="13" font-weight="600" fill="#1d3b8b">Fetch, Empirical &amp; Design</text>
+        <text x="440" y="206" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1f2430">agent-fetch · research</text>
+        <text x="440" y="224" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">empirical-research · adr</text>
 
         <rect x="328" y="256" width="224" height="76" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="440" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Lifecycle &amp; Meta</text>
         <text x="440" y="304" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">feature-manager · issue-manager</text>
-        <text x="440" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">pr · prototype · writing</text>
+        <text x="440" y="322" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">writing-for-agents · pr</text>
 
         <!-- Col 3: Tracker Memory -->
         <rect x="640" y="64" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
@@ -125,8 +125,9 @@
         <text x="740" y="116" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">FEATURE_LIST.md · features/</text>
 
         <rect x="640" y="160" width="200" height="80" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
-        <text x="740" y="192" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Knowledge &amp; Domain</text>
-        <text x="740" y="212" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">docs/research/ · docs/adr/</text>
+        <text x="740" y="186" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Principles, Goals &amp; ADR</text>
+        <text x="740" y="206" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#1d3b8b">PRINCIPLES.md · GOALS.md</text>
+        <text x="740" y="224" text-anchor="middle" font-family="Cascadia Mono, Menlo, monospace" font-size="11" fill="#525b6c">docs/research/ · docs/adr/</text>
 
         <rect x="640" y="256" width="200" height="76" rx="4" fill="#FFFFFF" stroke="#1f2430" stroke-width="1.2" />
         <text x="740" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2430">Issues &amp; Handoff</text>

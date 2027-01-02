@@ -31,5 +31,6 @@ argument-hint: "[决策主题]"
   仅在确有价值时追加 `## Considered Options`（防重提的被否决方案）或 `## Consequences`（非显而易见的下游影响）。
 - **就近代码指针（可选）**：若该 ADR 守护某段易被误改的具体防线，在对应代码行补 1 行指针注释（如 `// See docs/adr/0003-keep-prefix-for-kv-cache.md`），让未来 AI 读代码即命中，不往 `AGENTS.md` 堆规则。
 - **替代即删**：决策演进偏离旧 ADR 时，写新 ADR（将旧方案与放弃理由记入 `Considered Options`）并**直接删除旧 ADR**（Git 留史）；不再满足三门槛的旧 ADR 同样删除。
+- **与原则联动**：局部合法破例 `docs/PRINCIPLES.md` 的 `Override` 条款时，由本 skill 记下破例理由与作用域；同类权衡跨模块反复出现时，提议提升至 `/design-principles`。
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) — domain-modeling (ADR) skill.

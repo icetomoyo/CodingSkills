@@ -167,10 +167,22 @@ describe('CodingSkills Layer 1 static hygiene', () => {
     );
 
     const byName = new Map(skills.map((s) => [s.dirName, s]));
-    for (const retired of ['grill-me', 'grill-with-docs', 'domain-modeling', 'wait-what']) {
+    for (const retired of ['grill-me', 'grill-with-docs', 'domain-modeling', 'wait-what', 'prototype']) {
       assert.ok(!byName.has(retired), `Retired skill "${retired}" must not exist under skills/`);
     }
-    for (const concise of ['verify', 'interrogate', 'deslop', 'arena', 'council', 'adr', 'glossary', 'grilling']) {
+    for (const concise of [
+      'verify',
+      'interrogate',
+      'deslop',
+      'arena',
+      'council',
+      'adr',
+      'glossary',
+      'grilling',
+      'design-principles',
+      'project-goals',
+      'empirical-research',
+    ]) {
       const s = byName.get(concise);
       assert.ok(s, `Expected skill "${concise}" to exist`);
       assert.ok(s.lines <= 55, `Skill "${concise}" should stay concise <= 55 lines (got ${s.lines})`);
@@ -179,7 +191,7 @@ describe('CodingSkills Layer 1 static hygiene', () => {
     assert.ok(smartRelease && smartRelease.lines <= 75, `smart-release SKILL.md should stay slim <= 75 lines (got ${smartRelease?.lines})`);
 
     // Ensure no orphan references to retired skills or DESIGN-IT-TWICE.md remain inside skills/
-    const orphanRe = /\b(grill-me|grill-with-docs|domain-modeling|wait-what)\b|DESIGN-IT-TWICE\.md/;
+    const orphanRe = /\b(grill-me|grill-with-docs|domain-modeling|wait-what)\b|`prototype`|skills\/prototype|DESIGN-IT-TWICE\.md/;
     const mdFiles: string[] = [];
     (function walk(dir: string) {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
