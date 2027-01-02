@@ -4,7 +4,7 @@
 
 **简体中文** &ensp;·&ensp; [English](README.en.md)
 
-![Version v1.0.1](https://img.shields.io/badge/Version-v1.0.1-1d3b8b?style=flat-square)
+![Version v1.1.0](https://img.shields.io/badge/Version-v1.1.0-1d3b8b?style=flat-square)
 ![31 Skills](https://img.shields.io/badge/Skills-31%20(14%20Primitives%20%2B%2017%20Cmds)-1f2430?style=flat-square)
 ![agent-fetch 24 Channels](https://img.shields.io/badge/agent--fetch-24%20Channels%20Zero--Install-1f5b8f?style=flat-square)
 [![MPL-2.0 License](https://img.shields.io/badge/License-MPL--2.0-525b6c?style=flat-square)](LICENSE)

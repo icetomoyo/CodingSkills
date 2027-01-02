@@ -9,6 +9,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.0] - 2027-01-02
+
+引入「原则 × 目标 × 实证」三元治理闭环（总计 **31 个自包含 Skill：14 Model 原语零增员 + 17 User 零负载命令**），完成 6 模型 Layer 2 盲评验证、全生命周期三层节奏图与全仓无 `/` 蓝绿配色统一。
+
+### Added
+- **design-principles skill**（user-invoked，零常驻负载，52 行）：建立、修订与裁剪项目级可否决设计原则（`docs/PRINCIPLES.md`，严控 ≤9 条、要求“选 A 舍 B”可否决句式，合法破例通过 `Override` 指向防误改短 ADR）
+- **project-goals skill**（user-invoked，零常驻负载，54 行）：建立、校准与 `check` 巡检项目及子系统两层可机测成功指标（`docs/GOALS.md`，含 `Subsystem (path/glob)`、真实测量命令、基线与防刷分 `Guardrail`）
+- **empirical-research skill**（model-invoked，51 行，替代下线的 `prototype` 并保留 `EXPERIMENTS-LOGIC.md` / `EXPERIMENTS-UI.md` 配方）：先过 `PRINCIPLES.md` / `GOALS.md` 门禁，再以最低成本可证伪实验或抛弃式逻辑/`?variant=` UI 原型输出唯一裁决（`GO / PIVOT / NO-GO / AMEND-PRINCIPLE`）并追踪交付后 `Outcome` 回填
+- **三元闭环多模型盲评套件与 ADR**：新增 `benchmark/elemental-loop.eval.ts`（6 模型全胜、盲评独胜 30 vs 3、新想法触发 12/12、Veto 界定 12/12、`research` 零劫持 0/12）与 `docs/adr/0001-elemental-loop-replace-prototype-keep-research.md`
+- **双语全生命周期节奏与闭环飞轮图**：新增 `docs/diagrams/lifecycle-{zh,en}.html` 及 2x 导出资产 `docs/assets/lifecycle-{zh,en}.{png,svg}`，直观展示「低频立宪（定红线 vs 定体检）× 每日热路径（高频双引擎 `council` + `empirical-research` → `implement`）× `retro` 反哺闭环」
+
+### Changed
+- **全链路自动消费闭环接线**：`verify` 命中 `GOALS.md` 子系统 `path/glob` 时自动跑测量命令与护栏；`code-review` Standards 轴自动执行 `PRINCIPLES.md` Veto 硬检；`interrogate` 专打防刷分护栏；`retro` 新增僵尸原则、无 ADR 破例、护栏刷分与悬空实验 `Outcome` 防腐审计；同步更新 `grilling`、`arena`、`research`、`adr`、`to-spec`、`diagnosing-bugs`、`improve-codebase-architecture`、`feature-manager`、`implement-spec`、`pr`、`handoff`、`which-skill`
+- **council 精炼强化**：明确盲态独立取证、假共识反制与围绕决定性分叉（Crux）收敛，并打通到 `empirical-research` / `arena` 的接力出口
+- **全仓无 `/` 命名与蓝/绿双色视觉统一**：全部 8 张双语示意图（`hero`、`architecture`、`workflow`、`lifecycle`）、中英文 `README` 与 `docs/playbook.html` 统一移除技能名前缀 `/`（并在图例与说明框注明所有 31 技能均支持 `/name` 触发），改用**蓝色（零负载手动命令）** vs **绿色（常驻自动原语）**直觉区分；同步修复 `docs/playbook.html` 罗盘按钮共享 `.filter-btn` 误触目录筛选的问题
+- **NOTICE / THIRD_PARTY_NOTICES / skills-hygiene.test.ts**：补齐 `@poteto` 与 `frankchu91/elemental-agent-skills`（MIT）洁净室溯源，卫生单测升级至 31 技能与下线 `prototype` 守门
+
+### Removed
+- 下线 `skills/prototype/`（逻辑/UI 抛弃式原型配方完整并入 `skills/empirical-research/`，维持 14 个常驻原语零增员）
+
+---
+
 ## [1.0.1] - 2027-01-01
 
 ### Changed
@@ -417,7 +439,8 @@ CodingSkills 首个正式大版本（**29 个自包含 Skill：14 Model 原语 +
 
 ---
 
-[Unreleased]: https://github.com/icetomoyo/CodingSkills/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/icetomoyo/CodingSkills/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/icetomoyo/CodingSkills/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/icetomoyo/CodingSkills/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.10.0...v1.0.0
 [0.10.0]: https://github.com/icetomoyo/CodingSkills/compare/v0.9.0...v0.10.0
